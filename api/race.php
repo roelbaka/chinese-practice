@@ -1,11 +1,17 @@
 <?php
 /*
  * Word race API (see server/race.php). All calls: POST JSON {a: action, …}, or GET ?a=state&c=CODE.
- *   create  {dir, lesson, target, mix:{zh_py,zh_en,en_zh,en_py}}  → {code, host}
+ *   create  {dir, lesson, target, mix:{zh_py,zh_en,en_zh,en_py,zh_tone}}  → {code, host}
  *   join    {c, name}                                            → {pid, token}
  *   start   {c, host}          restart {c, host}
  *   state   {c, pid?, token?}  → race, standings, and your question when you're playing
  *   answer  {c, pid, token, n, choice}                           → right?, the word, your next question
+ *
+ * Speed round (mode "speed", create also takes count and seconds): everyone answers the same
+ * question; state carries the phase (question / reveal), the time left and, after each question,
+ * the right answer, how many chose each option and the scores. The starter moves on with
+ *   next    {c, host}           (question → reveal → next question … → finished)
+ * and in a speed round `answer` takes n = the question number (qi) and only says it was received.
  */
 require __DIR__ . '/../server/race.php';
 
@@ -26,6 +32,7 @@ if ($action === 'create' && $method === 'POST') {
     $found = race_lesson_words($dir, $lesson);
     if (!$found || count($found['words']) < 4) json_out(['error' => 'This lesson has too few words for a race.'], 400);
     $target = max(3, min(50, (int)($in['target'] ?? 12)));
+    $mode = ($in['mode'] ?? '') === 'speed' ? 'speed' : 'streak';
     $mix = [];
     foreach (RACE_TYPES as $t) $mix[$t] = max(0, min(100, (int)($in['mix'][$t] ?? 0)));
     if (array_sum($mix) !== 100) json_out(['error' => 'The question mix must add up to 100%.'], 400);
@@ -38,6 +45,9 @@ if ($action === 'create' && $method === 'POST') {
         'words' => $found['words'],
         'target' => $target,
         'mix' => $mix,
+        'mode' => $mode,
+        'count' => max(3, min(30, (int)($in['count'] ?? 10))),
+        'seconds' => max(5, min(60, (int)($in['seconds'] ?? 15))),
         'status' => 'lobby',
         'round' => 1,
         'createdAt' => time(),
@@ -98,16 +108,54 @@ switch ($action) {
                 race_save_player($code, $pid, $p);
             }
         }
+        if (($meta['mode'] ?? '') === 'speed') {
+            if ($action === 'start' && $meta['status'] !== 'lobby') json_out(['ok' => true]); // double click
+            foreach (race_players($code) as $pid => $p) {
+                $p['score'] = 0;
+                $p['ans'] = new stdClass();
+                race_save_player($code, $pid, $p);
+            }
+            $meta['qs'] = speed_questions($meta);
+            $meta['qi'] = 0;
+            $meta['phase'] = 'question';
+            $meta['qAt'] = microtime(true);
+        }
         $meta['status'] = 'running';
         $meta['startedAt'] = time();
         unset($meta['finishedAt'], $meta['winner']);
         race_save_meta($meta);
         json_out(['ok' => true]);
 
+    case 'next':
+        if ($method !== 'POST') break;
+        host_or_fail($meta, $in);
+        if (($meta['mode'] ?? '') !== 'speed' || $meta['status'] !== 'running') json_out(['ok' => true]);
+        if ($meta['phase'] === 'question') {
+            $meta['phase'] = 'reveal'; // "show the answer" before the time is up
+        } elseif ($meta['qi'] + 1 >= count($meta['qs'])) {
+            $meta['status'] = 'finished';
+            $meta['finishedAt'] = time();
+            $players = race_players($code);
+            $top = null;
+            foreach ($players as $pid => $p) if ($top === null || ($p['score'] ?? 0) > ($players[$top]['score'] ?? 0)) $top = $pid;
+            $meta['winner'] = $top;
+            if ($top !== null) {
+                try { race_record_result($meta, $players, $top); } catch (Throwable $e) { error_log('race result: ' . $e->getMessage()); }
+            }
+        } else {
+            $meta['qi']++;
+            $meta['phase'] = 'question';
+            $meta['qAt'] = microtime(true);
+        }
+        race_save_meta($meta);
+        json_out(['ok' => true]);
+
     case 'state':
         $players = race_players($code);
+        $meta = speed_maybe_reveal($meta, $players);
         $out = [
             'code' => $code,
+            'mode' => $meta['mode'] ?? 'streak',
             'title' => $meta['title'],
             'dir' => $meta['dir'],
             'lesson' => $meta['lesson'],
@@ -120,7 +168,34 @@ switch ($action) {
             'players' => race_public_players($players),
         ];
         $pid = (string)($in['pid'] ?? '');
-        if ($pid !== '' && isset($players[$pid]) && hash_equals($players[$pid]['token'], (string)($in['token'] ?? ''))) {
+        $isYou = $pid !== '' && isset($players[$pid]) && hash_equals($players[$pid]['token'], (string)($in['token'] ?? ''));
+        if (($meta['mode'] ?? '') === 'speed') {
+            $out['count'] = $meta['count'];
+            $out['seconds'] = $meta['seconds'];
+            if ($meta['status'] === 'running') {
+                $qi = (string)$meta['qi'];
+                $q = $meta['qs'][$meta['qi']];
+                $out['qi'] = $meta['qi'];
+                $out['phase'] = $meta['phase'];
+                $out['remaining'] = max(0, (int)round(($meta['qAt'] + $meta['seconds'] - microtime(true)) * 1000));
+                $out['question'] = race_public_question($meta, $q);
+                $out['answered'] = count(array_filter($players, fn($p) => isset($p['ans'][$qi])));
+                if ($meta['phase'] === 'reveal') {
+                    $counts = array_fill(0, count($out['question']['options']), 0);
+                    foreach ($players as $p) {
+                        $c = $p['ans'][$qi]['c'] ?? -1;
+                        if (isset($counts[$c])) $counts[$c]++;
+                    }
+                    $out['reveal'] = ['right' => race_right_index($q), 'word' => $meta['words'][$q['w']], 'counts' => $counts];
+                    $last = [];
+                    foreach ($players as $id => $p) $last[$id] = $p['ans'][$qi]['p'] ?? 0;
+                    foreach ($out['players'] as &$row) $row['last'] = $last[$row['id']] ?? 0;
+                    unset($row);
+                }
+                if ($isYou) $out['yourAnswer'] = $players[$pid]['ans'][$qi] ?? null;
+            }
+            if ($isYou) $out['you'] = $pid;
+        } elseif ($isYou) {
             $out['you'] = $pid;
             if ($meta['status'] === 'running') $out['question'] = race_public_question($meta, $players[$pid]['q']);
         }
@@ -131,13 +206,32 @@ switch ($action) {
         if ($method !== 'POST') break;
         [$pid, $p] = player_or_fail($code, $in);
         if ($meta['status'] !== 'running') json_out(['error' => 'The race is not running.', 'status' => $meta['status']], 409);
+        if (($meta['mode'] ?? '') === 'speed') {
+            $qi = (int)($in['n'] ?? -1);
+            if ($qi !== $meta['qi'] || $meta['phase'] !== 'question') json_out(['late' => true]);
+            $ans = (array)($p['ans'] ?? []);
+            if (isset($ans[(string)$qi])) json_out(['accepted' => true]); // already answered
+            $elapsed = microtime(true) - $meta['qAt'];
+            if ($elapsed > $meta['seconds'] + 1) json_out(['late' => true]); // 1 s grace for slow phones
+            $choice = (int)($in['choice'] ?? -1);
+            $q = $meta['qs'][$qi];
+            $ok = race_is_right($q, $choice);
+            $pts = $ok ? speed_points($elapsed, $meta['seconds']) : 0;
+            $ans[(string)$qi] = ['c' => $choice, 'ok' => $ok, 'ms' => (int)round($elapsed * 1000), 'p' => $pts];
+            $p['ans'] = $ans;
+            $p['score'] = ($p['score'] ?? 0) + $pts;
+            $p[$ok ? 'right' : 'wrong']++;
+            race_save_player($code, $pid, $p);
+            speed_maybe_reveal($meta, race_players($code));
+            json_out(['accepted' => true]);
+        }
         $q = $p['q'];
         if ((int)($in['n'] ?? 0) !== $q['n']) {
             // A double tap or an old screen: just hand out the current question again.
             json_out(['stale' => true, 'question' => race_public_question($meta, $q), 'streak' => $p['streak']]);
         }
         $choice = (int)($in['choice'] ?? -1);
-        $right = ($q['o'][$choice] ?? -1) === $q['w'];
+        $right = race_is_right($q, $choice);
         if ($right) {
             $p['streak']++;
             $p['right']++;
@@ -160,11 +254,12 @@ switch ($action) {
             try { race_record_result($meta, race_players($code), $pid); } catch (Throwable $e) { error_log('race result: ' . $e->getMessage()); }
         }
         $word = $meta['words'][$q['w']];
-        $chosen = $meta['words'][$q['o'][$choice] ?? $q['w']] ?? $word;
+        $chosen = isset($q['t']) ? null : ($meta['words'][$q['o'][$choice] ?? $q['w']] ?? $word);
         json_out([
             'right' => $right,
             'word' => $word,
             'chosen' => $right ? null : $chosen,
+            'chosenText' => !$right && isset($q['t']) ? ($q['t'][$choice] ?? null) : null,
             'streak' => $p['streak'],
             'won' => $won,
             'status' => $meta['status'],

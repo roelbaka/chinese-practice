@@ -75,6 +75,12 @@
 
   .mode-bar button:hover { color: var(--text); }
   .mode-bar button.active { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+  .mode-bar button { white-space: nowrap; }
+  @media (max-width: 600px) {
+    /* five modes on a phone: smaller buttons, all on one row */
+    .mode-bar { gap: .3rem; padding-left: .5rem; padding-right: .5rem; }
+    .mode-bar button { padding: .4rem .5rem; font-size: .78rem; flex: 1 1 auto; }
+  }
 
   main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 
@@ -357,6 +363,7 @@
   <button data-mode="flashcard">Flashcards</button>
   <button data-mode="quiz">Quiz</button>
   <button data-mode="cloze">Fill in</button>
+  <button data-mode="build">Build</button>
 </div>
 
 <nav id="topicNav">
@@ -368,6 +375,8 @@
 
 <script src="../nav.js"></script>
 <script src="../progress.js"></script>
+<script src="../build.js"></script>
+<script src="../roleplay.js"></script>
 <script>
 let DATA = [];
 let currentCat = "all";    // "all" or a CATEGORIES key
@@ -611,7 +620,9 @@ function renderNav() {
 function gridOpen(section) {
   const words = section && typeof Topics !== "undefined" && Topics.categoryOf(section) === "words";
   if (isTextSection(section)) {
-    return `<div class="card-grid as-text${chatSides(section) ? " chat" : ""}"><button type="button" class="play-all">&#9654; Listen to the whole text</button>`;
+    const chat = chatSides(section);
+    return `<div class="card-grid as-text${chat ? " chat" : ""}"><button type="button" class="play-all">&#9654; Listen to the whole text</button>` +
+      (chat && typeof RolePlay !== "undefined" ? `<button type="button" class="play-all play-role" data-topic="${esc(section.topic)}">🎭 Role play</button>` : "");
   }
   return words
     ? `<div class="card-grid as-table"><div class="table-head"><span>Character</span><span>Pinyin</span><span>Meaning</span><span></span></div>`
@@ -725,8 +736,15 @@ function renderBrowse() {
     });
   });
 
+  // 🎭 Role play on a conversation (roleplay.js): it takes over this block until you close it.
+  app.querySelectorAll(".play-role").forEach(btn => btn.addEventListener("click", e => {
+    e.stopImmediatePropagation();
+    const section = visibleSections().find(s => s.topic === btn.dataset.topic);
+    if (section) RolePlay.start(btn.parentElement, section, { onClose: render });
+  }));
+
   // Read a whole text aloud: its sentences one after another, without the speakers' names.
-  app.querySelectorAll(".play-all").forEach(btn => btn.addEventListener("click", () => {
+  app.querySelectorAll(".play-all:not(.play-role)").forEach(btn => btn.addEventListener("click", () => {
     const lines = [...btn.parentElement.querySelectorAll(".card:not(.w)")]
       .map(c => c.dataset.zh.replace(SPEAKER_ZH, "").trim()).filter(Boolean);
     speak(lines.map(l => /[。！？!?.…]$/.test(l) ? l : l + "。").join(""));
@@ -1135,6 +1153,11 @@ function render() {
   else if (currentMode === "flashcard") renderFlashcard();
   else if (currentMode === "quiz") renderQuiz();
   else if (currentMode === "cloze") renderCloze();
+  else if (currentMode === "build") {
+    const app = document.getElementById("app");
+    app.classList.remove("hide-py", "hide-en");
+    Build.render(app, visibleSections(), { rerender: render });
+  }
 }
 
 document.querySelectorAll(".mode-bar button").forEach(btn => {
