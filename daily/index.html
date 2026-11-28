@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../theme.css">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>每日挑战 · Daily challenge · 学习</title>
+<style>
+  :root {
+    --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560; --accent2: #0f3460;
+    --text: #eee; --text-muted: #999; --border: #2a2a4a; --pinyin: #f0c040; --english: #80d0ff; --success: #4caf50; --danger: #f44336;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  main { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-weight: 300; font-size: 2rem; letter-spacing: 2px; text-align: center; margin: .5rem 0 .3rem; }
+  h1 span { color: var(--accent); font-weight: 600; }
+  .sub { text-align: center; color: var(--text-muted); margin-bottom: 1.2rem; }
+  .classes { display: flex; justify-content: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .classes button { font: inherit; font-size: .88rem; padding: .4rem .9rem; border-radius: 999px; cursor: pointer; background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .classes button:hover { color: var(--text); border-color: var(--accent); }
+  .classes button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; }
+  .panel h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .8rem; }
+  .intro { text-align: center; }
+  .intro .big { font-size: 1.25rem; margin-bottom: .4rem; }
+  .muted { color: var(--text-muted); }
+  .streak { display: inline-block; margin-top: .6rem; padding: .3rem .8rem; border-radius: 999px; background: color-mix(in srgb, #ff9800 18%, var(--card)); color: #ffb74d; font-weight: 600; }
+  button.btn { font: inherit; font-size: 1rem; padding: .75rem 1.4rem; border-radius: 12px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); }
+  button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  a.signin { color: var(--accent); }
+  .row { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+
+  .prog { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: .4rem; }
+  .prog span { height: 8px; border-radius: 4px; background: var(--border); }
+  .prog span.ok { background: var(--success); } .prog span.bad { background: var(--danger); } .prog span.now { background: var(--accent); }
+  .progline { display: flex; justify-content: space-between; color: var(--text-muted); font-size: .85rem; margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
+  .qcard { text-align: center; }
+  .qcard .ask { color: var(--text-muted); font-size: .8rem; letter-spacing: .5px; text-transform: uppercase; }
+  .qcard .prompt { margin: .5rem 0 1.1rem; }
+  .qcard .prompt.zh { font-size: 3.2rem; } .qcard .prompt.en { font-size: 1.45rem; color: var(--english); }
+  .opts { display: grid; gap: .55rem; }
+  .opt { font: inherit; font-size: 1.12rem; padding: .9rem 1rem; border-radius: 14px; cursor: pointer; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .opt:hover { border-color: var(--accent); }
+  .opt.zh { font-size: 1.65rem; } .opt.py { color: var(--pinyin); }
+  .opt.right { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--bg)); }
+  .opt.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 18%, var(--bg)); }
+  .opt:disabled { cursor: default; }
+  .opts.answered .opt:not(.right):not(.wrong) { display: none; }
+  .fb { margin-top: .9rem; padding: 1rem; border-radius: 14px; border: 1px solid var(--border); text-align: center; }
+  .fb.ok { border-color: var(--success); } .fb.bad { border-color: var(--danger); }
+  .fb .v { font-weight: 700; } .fb.ok .v { color: var(--success); } .fb.bad .v { color: var(--danger); }
+  .fb .z { font-size: 2.4rem; margin-top: .3rem; } .fb .p { color: var(--pinyin); font-size: 1.15rem; } .fb .e { color: var(--english); }
+  .fb button { margin-top: .8rem; }
+
+  .score { text-align: center; }
+  .score .num { font-size: 3rem; font-weight: 700; }
+  .score .num small { font-size: 1.3rem; color: var(--text-muted); font-weight: 400; }
+  .tabs { display: flex; gap: .4rem; margin-bottom: .8rem; }
+  .tabs button { font: inherit; font-size: .85rem; padding: .35rem .85rem; border-radius: 999px; cursor: pointer; background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .tabs button.on { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+  .board { display: grid; gap: .35rem; }
+  .board .r { display: grid; grid-template-columns: 2rem 1fr auto auto; gap: .8rem; align-items: center; padding: .5rem .85rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+  .board .r.me { border-color: var(--accent); }
+  .board .pos { font-weight: 700; color: var(--text-muted); }
+  .board .pts { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .board .t { color: var(--text-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--text-muted); text-align: center; padding: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>每日挑战 <span>Daily challenge</span></h1>
+  <p class="sub">Ten questions a day — the same for everyone in your class. Come back every day to keep your 🔥 streak.</p>
+  <div class="classes" id="classes"></div>
+  <div id="view"></div>
+  <div id="boards"></div>
+</main>
+
+<script src="../nav.js"></script>
+<script src="../progress.js"></script>
+<script>
+const CLASSES = [["beginners", "Beginners"], ["improvers", "Improvers"], ["hsk1", "HSK 1"], ["hsk2", "HSK 2"], ["hsk3", "HSK 3"]];
+const ASK = { py: "Choose the pinyin", en: "Choose the meaning", zh: "Choose the character" };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const view = document.getElementById("view"), boards = document.getElementById("boards");
+let cls = (() => { try { return localStorage.getItem("dailyClass") || "hsk1"; } catch (e) { return "hsk1"; } })();
+let today = null, game = null, boardTab = "day";
+
+async function api(a, body = {}) {
+  const r = await fetch("/api/daily", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a, cls, ...body }) });
+  if (!(r.headers.get("content-type") || "").includes("json")) throw new Error("The daily challenge only works on xuexi.nl.");
+  const j = await r.json();
+  if (!r.ok) { const e = new Error(j.error || "Something went wrong."); e.data = j; throw e; }
+  return j;
+}
+const fmtTime = ms => { const s = Math.round((ms || 0) / 1000); return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${s}s`; };
+
+function renderClasses() {
+  document.getElementById("classes").innerHTML = CLASSES.map(([k, n]) => `<button type="button" data-c="${k}" class="${k === cls ? "on" : ""}">${n}</button>`).join("");
+  document.querySelectorAll("#classes button").forEach(b => b.onclick = () => {
+    if (game && !game.finished && Object.keys(game.answered).length && !confirm("Leave this challenge? You can finish it later today.")) return;
+    cls = b.dataset.c;
+    try { localStorage.setItem("dailyClass", cls); } catch (e) {}
+    game = null;
+    load();
+  });
+}
+
+function renderBoards() {
+  if (!today) { boards.innerHTML = ""; return; }
+  const rows = boardTab === "day" ? today.board : today.week;
+  boards.innerHTML = `<div class="panel"><h2>🏆 Leaderboard · ${esc(today.clsName)}</h2>
+    <div class="tabs"><button type="button" data-t="day" class="${boardTab === "day" ? "on" : ""}">Today</button><button type="button" data-t="week" class="${boardTab === "week" ? "on" : ""}">This week</button></div>
+    ${rows.length ? `<div class="board">${rows.map((r, i) => `<div class="r ${r.me ? "me" : ""}"><span class="pos">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
+      <span>${esc(r.name)}${r.me ? " (you)" : ""}${boardTab === "week" ? ` <span class="t">· ${r.days} ${r.days === 1 ? "day" : "days"}</span>` : ""}</span>
+      <span class="t">${fmtTime(r.ms)}</span><span class="pts">${r.right}${boardTab === "day" ? "/10" : ""}</span></div>`).join("")}</div>`
+      : `<div class="empty">Nobody yet${boardTab === "day" ? " today" : " this week"} — be the first!</div>`}
+    ${today.you.signedIn ? "" : `<p class="muted" style="margin-top:.7rem;font-size:.85rem"><a class="signin" href="/auth/login?return=${encodeURIComponent("/daily/")}">Sign in</a> to get on the leaderboard and keep a streak.</p>`}</div>`;
+  boards.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { boardTab = b.dataset.t; renderBoards(); });
+}
+
+function renderIntro() {
+  const y = today.you;
+  if (y.played) { renderResult(y.played); return; }
+  view.innerHTML = `<div class="panel intro">
+    <div class="big">Today's ${today.count} questions for <b>${esc(today.clsName)}</b></div>
+    <p class="muted">Words from ${today.covered ? `the ${today.lessons} ${today.lessons === 1 ? "lesson" : "lessons"} your class has done` : `all ${today.lessons} lessons`} · meanings, characters, pinyin and tones</p>
+    ${y.signedIn ? (y.streak ? `<span class="streak">🔥 ${y.streak} ${y.streak === 1 ? "day" : "days"} in a row</span>` : "") :
+      `<p class="muted" style="margin-top:.6rem">You're not signed in: you can play, but your score isn't saved.</p>`}
+    <div class="row"><button class="btn primary" id="go">${y.started ? "Carry on" : "Start"}</button></div></div>`;
+  document.getElementById("go").onclick = start;
+}
+
+async function start() {
+  try {
+    const r = await api("start");
+    game = { qs: r.questions, answered: r.answered || {}, stored: r.stored, finished: false };
+    game.i = game.qs.findIndex((q, i) => !game.answered[i]);
+    if (game.i < 0) game.i = game.qs.length - 1;
+    renderQuestion();
+  } catch (e) {
+    if (e.data && e.data.result) renderResult(e.data.result); else view.innerHTML = `<div class="panel intro">${esc(e.message)}</div>`;
+  }
+}
+
+function progHtml() {
+  return `<div id="pw"><div class="prog">${game.qs.map((q, i) => {
+    const a = game.answered[i];
+    return `<span class="${a ? (a.ok ? "ok" : "bad") : i === game.i ? "now" : ""}"></span>`;
+  }).join("")}</div>
+  <div class="progline"><span>Question ${game.i + 1} / ${game.qs.length}</span><span>${Object.values(game.answered).filter(a => a.ok).length} right</span></div></div>`;
+}
+
+function renderQuestion() {
+  const q = game.qs[game.i];
+  view.innerHTML = `${progHtml()}<div class="panel qcard">
+    <div class="ask">${esc(q.type === "zh_tone" ? "Choose the right tones" : ASK[q.to])}</div>
+    <div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>
+    <div class="opts">${q.options.map((o, i) => `<button class="opt ${q.to}" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+    <div id="fb"></div></div>`;
+  view.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.i)));
+}
+
+async function answer(choice) {
+  view.querySelectorAll(".opt").forEach(b => (b.disabled = true));
+  let r;
+  try { r = await api("answer", { i: game.i, choice }); }
+  catch (e) { if (e.data && e.data.result) { renderResult(e.data.result); return; } view.querySelector("#fb").innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  const ok = r.dupe ? r.okBefore : r.ok;
+  game.answered[game.i] = { c: choice, ok };
+  const btns = view.querySelectorAll(".opt");
+  btns[r.right].classList.add("right");
+  if (!r.ok) btns[choice].classList.add("wrong");
+  view.querySelector(".opts").classList.add("answered");
+  try { Progress.record(r.word, r.ok, "每日挑战 · Daily challenge"); } catch (e) {}
+  const last = Object.keys(game.answered).length >= game.qs.length;
+  view.querySelector("#fb").innerHTML = `<div class="fb ${r.ok ? "ok" : "bad"}"><div class="v">${r.ok ? "✓ Right" : "✗ Wrong"}</div>
+    <div class="z">${esc(r.word.zh)}</div><div class="p">${esc(r.word.py)}</div><div class="e">${esc(r.word.en)}</div>
+    <button class="btn" id="nx">${last ? "See your score" : "Next →"}</button></div>`;
+  document.getElementById("pw").outerHTML = progHtml();
+  const next = () => {
+    clearTimeout(game.auto);
+    if (last) {
+      game.finished = true;
+      if (r.result) { renderResult(r.result); load(true); }
+      else renderResult({ right: Object.values(game.answered).filter(a => a.ok).length, count: game.qs.length, anonymous: true });
+      return;
+    }
+    game.i = game.qs.findIndex((q, i) => !game.answered[i]);
+    renderQuestion();
+  };
+  view.querySelector("#nx").onclick = next;
+  if (!last) game.auto = setTimeout(next, r.ok ? 1500 : 3000);
+}
+
+function renderResult(res) {
+  const pct = res.right / (res.count || 10);
+  const msg = pct === 1 ? "Perfect! 完美！" : pct >= .8 ? "Great job! 很好！" : pct >= .5 ? "Not bad! 不错！" : "Keep practising! 加油！";
+  view.innerHTML = `<div class="panel score"><div class="muted">Today's challenge · ${esc(today ? today.clsName : "")}</div>
+    <div class="num">${res.right}<small> / ${res.count || 10}</small></div><div class="big">${msg}</div>
+    ${res.anonymous ? `<p class="muted" style="margin-top:.6rem"><a class="signin" href="/auth/login?return=${encodeURIComponent("/daily/")}">Sign in</a> to save your score, join the leaderboard and start a streak.</p>`
+      : `<p class="muted" style="margin-top:.4rem">${fmtTime(res.ms)} · place ${res.rank} of ${res.of} today</p>
+         ${res.streak ? `<span class="streak">🔥 ${res.streak} ${res.streak === 1 ? "day" : "days"} in a row</span>` : ""}
+         <p class="muted" style="margin-top:.8rem">New questions tomorrow.</p>`}
+    <div class="row"><a href="../mistakes/lesson.html?id=mistakes" style="color:var(--accent)">Practise your mistakes →</a></div></div>`;
+}
+
+async function load(keepView = false) {
+  renderClasses();
+  try { today = await api("today"); }
+  catch (e) { today = null; view.innerHTML = `<div class="panel intro">${esc(e.message)}</div>`; renderBoards(); return; }
+  if (!keepView) renderIntro();
+  renderBoards();
+}
+load();
+</script>
+</body>
+</html>

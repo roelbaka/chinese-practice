@@ -558,7 +558,8 @@
     const overlay = el(`<div class="snav" role="dialog" aria-modal="true" aria-label="Site menu">
       <div class="snav-top">
         <a class="snav-home" href="${esc(ROOT.href)}"><img src="${esc(new URL("logo.svg", ROOT).href)}" alt="学习 · Home"></a>
-        <a class="snav-journal" href="${esc(new URL("race/", ROOT).href)}">比赛 · Race</a>
+        <a class="snav-journal" href="${esc(new URL("daily/", ROOT).href)}">每日 · Daily</a>
+        <a class="snav-journal snav-mistakes" href="${esc(new URL("race/", ROOT).href)}">比赛 · Race</a>
         <a class="snav-journal snav-mistakes" href="${esc(new URL("homework/", ROOT).href)}">作业 · Homework</a>
         <a class="snav-journal snav-mistakes" href="${esc(new URL("journal/", ROOT).href)}">课堂笔记 · Class journal</a>
         <a class="snav-journal snav-mistakes" href="${esc(new URL("mistakes/lesson.html?id=mistakes", ROOT).href)}">错题 · Mistakes<span class="snav-count"></span></a>

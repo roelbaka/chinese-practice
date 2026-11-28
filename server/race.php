@@ -136,7 +136,7 @@ function race_tone_of(string $ch): ?array
  * Up to $count variants of a pinyin with other tones: every marked vowel (one per syllable) gets a
  * random tone, at least one differs. A word without marks gets one on its main vowel (a/e/ou rule).
  */
-function race_tone_variants(string $py, int $count = 3): array
+function race_tone_variants(string $py, int $count = 3, ?callable $rand = null): array
 {
     $chars = mb_str_split($py);
     $marks = [];
@@ -172,7 +172,7 @@ function race_tone_variants(string $py, int $count = 3): array
         $v = $chars;
         foreach ($marks as $i) {
             $base = race_tone_of($chars[$i])[0] ?? $chars[$i];
-            $v[$i] = RACE_TONE_VOWELS[$base][random_int(1, 4)];
+            $v[$i] = RACE_TONE_VOWELS[$base][($rand ?? 'random_int')(1, 4)];
         }
         $s = implode('', $v);
         if ($s !== $py && !in_array($s, $out, true)) $out[] = $s;
