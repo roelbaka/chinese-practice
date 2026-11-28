@@ -44,6 +44,11 @@ write_files:
         root * /srv/site
         encode gzip
 
+        # Browsers must check for a newer version before using a cached page or script (unchanged
+        # files just get a 304), so a phone never keeps showing an old menu after a deploy.
+        @pages path / */ *.html *.js *.css *.json *.svg
+        header @pages Cache-Control "no-cache"
+
         # Never serve the repo's infra, server code and git files.
         @private path /infra/* /server/* /.git/* /.github/* *.md
         handle @private {
