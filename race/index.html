@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../theme.css">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>比赛 · Word race · 学习</title>
+<style>
+  :root {
+    --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560; --accent2: #0f3460;
+    --text: #eee; --text-muted: #999; --border: #2a2a4a; --pinyin: #f0c040; --english: #80d0ff; --success: #4caf50; --danger: #f44336;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  main { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  main.wide { max-width: 1200px; }
+  h1 { font-weight: 300; font-size: 2rem; letter-spacing: 2px; text-align: center; margin: .5rem 0 .3rem; }
+  h1 span { color: var(--accent); font-weight: 600; }
+  .sub { text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; }
+  .panel h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .9rem; }
+  label.field { display: grid; gap: .35rem; font-size: .85rem; color: var(--text-muted); margin-bottom: .9rem; }
+  select, input[type=text], input[type=number] {
+    font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: .6rem .8rem; width: 100%;
+  }
+  select:focus, input:focus { outline: none; border-color: var(--accent); }
+  .row { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .row > * { flex: 1; min-width: 12rem; }
+  button.btn {
+    font: inherit; font-size: 1rem; padding: .7rem 1.3rem; border-radius: 12px; cursor: pointer;
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+  }
+  button.btn:hover { border-color: var(--accent); }
+  button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.btn.primary:disabled { opacity: .5; cursor: default; }
+  button.btn.big { width: 100%; font-size: 1.1rem; padding: .9rem; }
+  .err { color: var(--danger); font-size: .9rem; margin-top: .6rem; min-height: 1.2em; }
+  .muted { color: var(--text-muted); }
+
+  /* ---- question mix ---- */
+  .mixbar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--border); margin-bottom: 1rem; }
+  .mixbar span { transition: width .2s; }
+  .mixrow { display: grid; grid-template-columns: 1.1rem 12rem 1fr 4.2rem; align-items: center; gap: .7rem; margin-bottom: .65rem; }
+  .mixrow .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .mixrow .lbl { font-size: .95rem; }
+  .mixrow .lbl small { display: block; color: var(--text-muted); font-size: .75rem; }
+  .mixrow input[type=range] { width: 100%; accent-color: var(--accent); }
+  .mixrow .pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .mixfoot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .4rem; }
+  .presets { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .presets button { font: inherit; font-size: .78rem; padding: .3rem .7rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer; }
+  .presets button:hover { color: var(--text); border-color: var(--accent); }
+  .total { font-size: .85rem; color: var(--success); font-weight: 600; }
+  .stepper { display: flex; align-items: center; gap: .5rem; }
+  .stepper button { width: 2.6rem; height: 2.6rem; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+  .stepper input { text-align: center; width: 5rem; }
+  @media (max-width: 560px) { .mixrow { grid-template-columns: 1rem 1fr 3.4rem; } .mixrow input[type=range] { grid-column: 2 / 4; grid-row: 2; } }
+
+  /* ---- host screen ---- */
+  .lobby { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: 1.5rem; align-items: start; }
+  .qr { background: #fff; border-radius: 16px; padding: .6rem; line-height: 0; }
+  .qr svg { width: 100%; height: auto; }
+  .code { font-size: 3.2rem; font-weight: 700; letter-spacing: .4rem; text-align: center; margin: .6rem 0 .1rem; font-variant-numeric: tabular-nums; }
+  .joinurl { text-align: center; color: var(--text-muted); font-size: .9rem; word-break: break-all; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1.2rem; }
+  .chip { padding: .45rem .9rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-weight: 500; animation: pop .25s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (max-width: 760px) { .lobby { grid-template-columns: 1fr; } .qr { max-width: 300px; margin: 0 auto; } }
+
+  .track { display: grid; gap: .55rem; }
+  .lane { display: grid; grid-template-columns: minmax(6rem, 11rem) 1fr 4.5rem; gap: .8rem; align-items: center; }
+  .lane .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lane .nm.me::after { content: " (you)"; color: var(--text-muted); font-weight: 400; font-size: .8rem; }
+  .road { position: relative; height: 34px; border-radius: 17px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+  .road .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 25%, transparent), color-mix(in srgb, var(--accent) 60%, transparent)); transition: width .35s ease; }
+  .road .best { position: absolute; top: 4px; bottom: 4px; width: 2px; background: var(--pinyin); opacity: .7; transition: left .35s; }
+  .road .runner { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 1.3rem; transition: left .35s ease; }
+  .road .finish { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 1rem; }
+  .road.flash { animation: flash .6s; }
+  @keyframes flash { 0% { box-shadow: inset 0 0 0 999px rgba(244,67,54,.35); } 100% { box-shadow: none; } }
+  .lane .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; }
+  .lane .num small { display: block; font-weight: 400; font-size: .7rem; color: var(--text-muted); }
+  .wide .lane { grid-template-columns: minmax(8rem, 14rem) 1fr 5rem; }
+  .wide .road { height: 44px; border-radius: 22px; }
+  .wide .road .runner { font-size: 1.7rem; }
+  .wide .lane .nm { font-size: 1.25rem; }
+  .hostbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .minijoin { display: flex; align-items: center; gap: .8rem; color: var(--text-muted); font-size: .85rem; }
+  .minijoin .qr { width: 92px; padding: .25rem; border-radius: 8px; }
+  .minijoin b { color: var(--text); font-size: 1.4rem; letter-spacing: .2rem; }
+
+  .winner { text-align: center; padding: 1.5rem 1rem; }
+  .winner .trophy { font-size: 4rem; animation: pop .4s ease-out; }
+  .winner h2 { font-size: 2rem; font-weight: 600; margin: .4rem 0; }
+  .podium { display: flex; justify-content: center; align-items: flex-end; gap: .8rem; margin: 1.4rem 0; }
+  .podium div { width: 8rem; text-align: center; border-radius: 12px 12px 0 0; background: var(--card); border: 1px solid var(--border); padding: .6rem .4rem; }
+  .podium div b { display: block; font-size: 1.6rem; }
+  .podium .p1 { height: 9rem; border-color: var(--pinyin); }
+  .podium .p2 { height: 7rem; }
+  .podium .p3 { height: 5.5rem; }
+
+  /* ---- player screen ---- */
+  .mystreak { display: grid; gap: 4px; margin-bottom: 1rem; }
+  .mystreak span { height: 10px; border-radius: 5px; background: var(--border); transition: background .25s; }
+  .mystreak span.on { background: var(--accent); }
+  .mystreak-label { display: flex; justify-content: space-between; font-size: .85rem; color: var(--text-muted); margin-bottom: .35rem; }
+  .mystreak-label b { color: var(--text); }
+  .qcard { text-align: center; padding: 1.4rem 1rem 1rem; }
+  .qcard .ask { color: var(--text-muted); font-size: .85rem; letter-spacing: .5px; text-transform: uppercase; }
+  .qcard .prompt { margin: .6rem 0 1.2rem; line-height: 1.3; }
+  .qcard .prompt.zh { font-size: 3.2rem; }
+  .qcard .prompt.en { font-size: 1.5rem; color: var(--english); }
+  .opts { display: grid; gap: .6rem; }
+  .opt {
+    font: inherit; font-size: 1.15rem; padding: .95rem 1rem; border-radius: 14px; cursor: pointer; text-align: center;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); transition: transform .1s, border-color .15s;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt:active { transform: scale(.98); }
+  .opt.zh { font-size: 1.7rem; }
+  .opt.py { color: var(--pinyin); }
+  .opt.right { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--bg)); }
+  .opt.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 18%, var(--bg)); }
+  .opt:disabled { cursor: default; }
+  /* after answering only the right (and your wrong) answer stay, so the explanation fits on a phone */
+  .opts.answered .opt:not(.right):not(.wrong) { display: none; }
+  .feedback { text-align: center; padding: 1.2rem 1rem; border-radius: 16px; margin-top: 1rem; border: 1px solid var(--border); }
+  .feedback.ok { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--card)); }
+  .feedback.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--card)); }
+  .feedback .verdict { font-weight: 700; font-size: 1.1rem; }
+  .feedback.ok .verdict { color: var(--success); }
+  .feedback.bad .verdict { color: var(--danger); }
+  .feedback .w-zh { font-size: 2.8rem; margin-top: .5rem; }
+  .feedback .w-py { color: var(--pinyin); font-size: 1.2rem; }
+  .feedback .w-en { color: var(--english); font-size: 1.05rem; margin-top: .1rem; }
+  .feedback .chose { color: var(--text-muted); font-size: .85rem; margin-top: .5rem; }
+  .feedback button { margin-top: .9rem; }
+  .others h3 { font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin: 1.4rem 0 .6rem; }
+  .others .road { height: 22px; }
+  .others .road .runner { font-size: .95rem; }
+  .others .lane { grid-template-columns: minmax(4.5rem, 8rem) 1fr 2.4rem; gap: .5rem; font-size: .9rem; }
+  .others .lane .num { font-size: .95rem; }
+  .center { text-align: center; }
+  .wait { text-align: center; padding: 2rem 1rem; }
+  .wait .big { font-size: 1.4rem; margin-bottom: .5rem; }
+  .pulse { display: inline-block; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <h1>比赛 <span>Word race</span></h1>
+  <p class="sub">First to get them right in a row wins — one mistake and you're back to 0.</p>
+  <div id="view"></div>
+</main>
+
+<script src="../nav.js"></script>
+<script src="../progress.js"></script>
+<script src="qr.js"></script>
+<script>
+/*
+ * The race page. Views: home (start or join), create, host (big screen: QR, lobby, track, podium),
+ * join (your name), play (question, answer feedback, everyone's position). The server (api/race.php)
+ * owns the race: it picks the questions and checks the answers; this page polls it every second.
+ */
+const CLASSES = [
+  { dir: "beginners", name: "初级 · Beginners" },
+  { dir: "improvers", name: "中级 · Improvers" },
+  { dir: "hsk1", name: "HSK 1" },
+  { dir: "hsk2", name: "HSK 2" },
+  { dir: "hsk3", name: "HSK 3" },
+];
+const TYPES = [
+  { key: "zh_py", from: "汉字 Character", to: "Pinyin", color: "#f0c040" },
+  { key: "zh_en", from: "汉字 Character", to: "English", color: "#80d0ff" },
+  { key: "en_zh", from: "English", to: "汉字 Character", color: "#e94560" },
+  { key: "en_py", from: "English", to: "Pinyin", color: "#4caf50" },
+];
+const ASK = { py: "Choose the pinyin", en: "Choose the meaning", zh: "Choose the character" };
+const RUNNERS = ["🐉", "🐼", "🐯", "🐒", "🐎", "🐇", "🐓", "🐕", "🐖", "🐂", "🐑", "🐀", "🦊", "🐢", "🦄", "🐧"];
+const POLL_MS = 1000;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const view = document.getElementById("view");
+const params = new URLSearchParams(location.search);
+const code = (params.get("c") || "").toUpperCase().replace(/[^2-9A-Z]/g, "").slice(0, 4);
+const store = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const hostToken = code ? (store.get("race.host." + code) || null) : null;
+let me = code ? store.get("race.player." + code) : null; // {pid, token}
+let timer = null;
+
+async function api(action, body = {}) {
+  const r = await fetch("/api/race", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ a: action, ...body }),
+  });
+  const ct = r.headers.get("content-type") || "";
+  if (!ct.includes("json")) throw new Error("Races only work on xuexi.nl.");
+  const j = await r.json();
+  if (!r.ok && !j.stale) { const e = new Error(j.error || "Something went wrong."); e.status = r.status; throw e; }
+  return j;
+}
+const runnerFor = id => RUNNERS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % RUNNERS.length];
+const joinUrl = c => `${location.origin}/race/?c=${c}`;
+
+// ---------- the track (host screen, and small on phones) ----------
+// Lanes stay in join order, like a real track; only the runners move.
+const byJoin = players => [...players].sort((a, b) => a.joined - b.joined);
+const runnerLeft = pct => `max(16px, min(${pct}%, calc(100% - 28px)))`;
+function lanesHtml(players, target, you) {
+  if (!players.length) return `<p class="muted center">Nobody yet.</p>`;
+  return `<div class="track">${byJoin(players).map(p => {
+    const pct = Math.min(100, p.streak / target * 100);
+    const best = Math.min(100, p.best / target * 100);
+    return `<div class="lane" data-id="${esc(p.id)}">
+      <div class="nm ${p.id === you ? "me" : ""}">${esc(p.name)}</div>
+      <div class="road"><div class="fill" style="width:${pct}%"></div>${p.best ? `<div class="best" style="left:calc(${best}% - 1px)" title="best streak ${p.best}"></div>` : ""}
+        <div class="runner" style="left:${runnerLeft(pct)}">${runnerFor(p.id)}</div><div class="finish">🏁</div></div>
+      <div class="num">${p.streak}<small>best ${p.best}</small></div>
+    </div>`;
+  }).join("")}</div>`;
+}
+/** Move the runners in place (so they glide); rebuild only when someone joined. */
+function updateLanes(box, players, target, you) {
+  const have = [...box.querySelectorAll(".lane")].map(l => l.dataset.id).join();
+  if (have !== byJoin(players).map(p => p.id).join()) { box.innerHTML = lanesHtml(players, target, you); return; }
+  players.forEach(p => {
+    const lane = box.querySelector(`.lane[data-id="${CSS.escape(p.id)}"]`);
+    const pct = Math.min(100, p.streak / target * 100);
+    lane.querySelector(".fill").style.width = pct + "%";
+    lane.querySelector(".runner").style.left = runnerLeft(pct);
+    lane.querySelector(".num").innerHTML = `${p.streak}<small>best ${p.best}</small>`;
+    if (p.best) {
+      let b = lane.querySelector(".best");
+      if (!b) { b = document.createElement("div"); b.className = "best"; lane.querySelector(".road").prepend(b); }
+      b.style.left = `calc(${Math.min(100, p.best / target * 100)}% - 1px)`;
+    }
+  });
+}
+
+/** Shake a lane red when someone just fell back to 0. */
+function flashResets(prev, players) {
+  players.forEach(p => {
+    const before = prev[p.id];
+    if (before && before.streak > 0 && p.streak === 0 && p.wrong > before.wrong) {
+      document.querySelectorAll(`.lane[data-id="${CSS.escape(p.id)}"] .road`).forEach(r => { r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash"); });
+    }
+  });
+  return Object.fromEntries(players.map(p => [p.id, p]));
+}
+/** Final ranking: the winner first, then by best streak. */
+const ranked = (players, winner) => [...players].sort((a, b) => (b.id === winner) - (a.id === winner) || b.best - a.best || b.streak - a.streak);
+function podiumHtml(players, winner) {
+  const top = ranked(players, winner).slice(0, 3);
+  const order = [top[1], top[0], top[2]];
+  const cls = ["p2", "p1", "p3"];
+  return `<div class="podium">${order.map((p, i) => p ? `<div class="${cls[i]}"><b>${["🥈", "🥇", "🥉"][i]}</b>${esc(p.name)}<br><span class="muted">best ${p.best}</span></div>` : "").join("")}</div>`;
+}
+
+// ---------- home ----------
+function renderHome() {
+  view.innerHTML = `
+    <div class="panel"><h2>Join a race</h2>
+      <div class="row"><input type="text" id="jcode" placeholder="Code, e.g. K7P2" maxlength="4" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2rem">
+      <button class="btn primary" id="jgo" style="flex:0">Join</button></div>
+      <p class="muted" style="margin-top:.6rem;font-size:.85rem">Or scan the QR code on the screen of whoever started the race.</p></div>
+    <div class="panel"><h2>Start a race</h2><div id="create"></div></div>`;
+  const go = () => { const c = document.getElementById("jcode").value.toUpperCase().trim(); if (c) location.href = `?c=${encodeURIComponent(c)}`; };
+  document.getElementById("jgo").onclick = go;
+  document.getElementById("jcode").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  renderCreate(document.getElementById("create"));
+}
+
+// ---------- create: lesson, target, question mix ----------
+const lessonCache = {};
+async function lessonsOf(dir) {
+  if (!lessonCache[dir]) {
+    lessonCache[dir] = fetch(`../${dir}/`).then(r => r.text()).then(html => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return [...doc.querySelectorAll("a.lesson-card")].map(a => {
+        const id = new URL(a.getAttribute("href"), location.origin + `/${dir}/`).searchParams.get("id");
+        const num = a.querySelector(".lesson-num")?.textContent.trim() || "";
+        const title = a.querySelector("h3")?.textContent.trim() || id;
+        return { id, label: `${num ? num + " · " : ""}${title}` };
+      }).filter(l => l.id);
+    });
+  }
+  return lessonCache[dir];
+}
+
+function renderCreate(box) {
+  const saved = store.get("race.create") || {};
+  let mix = saved.mix || { zh_py: 25, zh_en: 25, en_zh: 25, en_py: 25 };
+  box.innerHTML = `
+    <div class="row">
+      <label class="field">Class<select id="cdir">${CLASSES.map(c => `<option value="${c.dir}">${esc(c.name)}</option>`).join("")}</select></label>
+      <label class="field">Lesson<select id="clesson"><option>Loading…</option></select></label>
+    </div>
+    <label class="field">Right in a row to win
+      <div class="stepper"><button type="button" data-step="-1">−</button><input type="number" id="ctarget" min="3" max="50" value="${saved.target || 12}"><button type="button" data-step="1">+</button></div>
+    </label>
+    <div class="field" style="margin-bottom:.4rem">Question mix</div>
+    <div class="mixbar" id="mixbar"></div>
+    <div id="mixrows"></div>
+    <div class="mixfoot">
+      <div class="presets">
+        <button type="button" data-preset="25,25,25,25">Even</button>
+        <button type="button" data-preset="0,100,0,0">Character → English</button>
+        <button type="button" data-preset="50,50,0,0">From characters</button>
+        <button type="button" data-preset="0,0,50,50">From English</button>
+        <button type="button" data-preset="50,0,0,50">Pinyin only</button>
+      </div>
+      <span class="total" id="mixtotal">Total 100%</span>
+    </div>
+    <button class="btn primary big" id="cgo" style="margin-top:1.2rem">Start the race</button>
+    <div class="err" id="cerr"></div>`;
+
+  const dirSel = box.querySelector("#cdir"), lessonSel = box.querySelector("#clesson");
+  const loadLessons = async () => {
+    lessonSel.innerHTML = `<option>Loading…</option>`;
+    try {
+      const ls = await lessonsOf(dirSel.value);
+      lessonSel.innerHTML = ls.map(l => `<option value="${esc(l.id)}">${esc(l.label)}</option>`).join("");
+      if (saved.dir === dirSel.value && ls.some(l => l.id === saved.lesson)) lessonSel.value = saved.lesson;
+    } catch (e) { lessonSel.innerHTML = `<option value="">Couldn't load the lessons</option>`; }
+  };
+  if (saved.dir) dirSel.value = saved.dir;
+  dirSel.onchange = loadLessons;
+  loadLessons();
+
+  const target = box.querySelector("#ctarget");
+  box.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    target.value = Math.max(3, Math.min(50, (parseInt(target.value, 10) || 12) + Number(b.dataset.step)));
+  });
+
+  // The mix always adds up to 100: moving one slider shares the rest over the others in proportion.
+  const rows = box.querySelector("#mixrows");
+  rows.innerHTML = TYPES.map(t => `
+    <div class="mixrow">
+      <span class="dot" style="background:${t.color}"></span>
+      <span class="lbl">${esc(t.from)} → ${esc(t.to)}</span>
+      <input type="range" min="0" max="100" step="5" data-k="${t.key}" aria-label="${esc(t.from)} to ${esc(t.to)}">
+      <span class="pct" data-pct="${t.key}"></span>
+    </div>`).join("");
+  const paint = () => {
+    TYPES.forEach(t => {
+      rows.querySelector(`[data-k="${t.key}"]`).value = mix[t.key];
+      rows.querySelector(`[data-pct="${t.key}"]`).textContent = mix[t.key] + "%";
+    });
+    box.querySelector("#mixbar").innerHTML = TYPES.map(t => `<span style="width:${mix[t.key]}%;background:${t.color}" title="${esc(t.from)} → ${esc(t.to)}: ${mix[t.key]}%"></span>`).join("");
+    box.querySelector("#mixtotal").textContent = `Total ${TYPES.reduce((s, t) => s + mix[t.key], 0)}%`;
+  };
+  const setOne = (key, value) => {
+    value = Math.max(0, Math.min(100, Math.round(value / 5) * 5));
+    const others = TYPES.map(t => t.key).filter(k => k !== key);
+    const rest = 100 - value;
+    const sumOthers = others.reduce((s, k) => s + mix[k], 0);
+    const next = { [key]: value };
+    let given = 0;
+    others.forEach((k, i) => {
+      const share = sumOthers > 0 ? mix[k] / sumOthers : 1 / others.length;
+      next[k] = Math.round(rest * share / 5) * 5;
+      given += next[k];
+    });
+    // Fix rounding so the total is exactly 100: adjust the biggest other share.
+    const diff = rest - given;
+    if (diff) {
+      const k = others.reduce((a, b) => (next[b] > next[a] ? b : a));
+      next[k] = Math.max(0, next[k] + diff);
+    }
+    mix = next;
+    paint();
+  };
+  rows.querySelectorAll("input[type=range]").forEach(r => r.addEventListener("input", () => setOne(r.dataset.k, Number(r.value))));
+  box.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+    const v = b.dataset.preset.split(",").map(Number);
+    mix = Object.fromEntries(TYPES.map((t, i) => [t.key, v[i]]));
+    paint();
+  });
+  paint();
+
+  box.querySelector("#cgo").onclick = async () => {
+    const err = box.querySelector("#cerr");
+    err.textContent = "";
+    const body = { dir: dirSel.value, lesson: lessonSel.value, target: parseInt(target.value, 10) || 12, mix };
+    store.set("race.create", body);
+    try {
+      const r = await api("create", body);
+      store.set("race.host." + r.code, r.host);
+      location.href = `?c=${r.code}&host`;
+    } catch (e) { err.textContent = e.message; }
+  };
+}
+
+// ---------- host: the big screen ----------
+let prevPlayers = {}, hostKey = "";
+async function renderHost() {
+  document.getElementById("main").classList.add("wide");
+  let s;
+  try { s = await api("state", { c: code, host: hostToken }); } catch (e) { view.innerHTML = `<div class="panel center">${esc(e.message)}<br><br><a href="./" style="color:var(--accent)">New race</a></div>`; return; }
+  const key = s.status + s.round + JSON.stringify(s.players);
+  if (key === hostKey) return;
+  const shown = hostKey.split("[")[0];
+  hostKey = key;
+  if (s.status === "running" && shown === "running" + s.round && document.getElementById("hostlanes")) {
+    updateLanes(document.getElementById("hostlanes"), s.players, s.target);
+    prevPlayers = flashResets(prevPlayers, s.players);
+    return;
+  }
+  const titleLine = `<p class="sub" style="margin-top:-.8rem">${esc(s.title)} · first to <b>${s.target}</b> right in a row · ${s.words} words</p>`;
+  if (s.status === "lobby") {
+    view.innerHTML = `${titleLine}
+      <div class="lobby">
+        <div class="panel"><div class="qr">${QR.svg(joinUrl(code))}</div><div class="code">${code}</div><div class="joinurl">${esc(location.host)}/race · code ${code}</div></div>
+        <div class="panel"><h2>${s.players.length} ${s.players.length === 1 ? "player" : "players"} ready</h2>
+          <div class="chips">${s.players.map(p => `<span class="chip">${runnerFor(p.id)} ${esc(p.name)}</span>`).join("") || `<span class="muted pulse">Waiting for players to scan the code…</span>`}</div>
+          <button class="btn primary big" id="hstart" ${s.players.length ? "" : "disabled"}>Start!</button>
+          <p class="muted" style="font-size:.85rem;margin-top:.8rem">Want to race too? Scan the code with your phone.</p></div>
+      </div>`;
+    view.querySelector("#hstart").onclick = async () => { await api("start", { c: code, host: hostToken }); hostKey = ""; tick(); };
+  } else if (s.status === "running") {
+    view.innerHTML = `${titleLine}
+      <div class="hostbar"><div class="minijoin"><div class="qr">${QR.svg(joinUrl(code))}</div><div>Join late?<br><b>${code}</b></div></div></div>
+      <div class="panel" id="hostlanes">${lanesHtml(s.players, s.target)}</div>`;
+    prevPlayers = flashResets(prevPlayers, s.players);
+  } else {
+    const w = s.players.find(p => p.id === s.winner);
+    view.innerHTML = `${titleLine}
+      <div class="panel winner"><div class="trophy">🏆</div><h2>${esc(w ? w.name : "We have a winner")}</h2>
+        <p class="muted">${s.target} right in a row!</p>${podiumHtml(s.players, s.winner)}
+        <div class="row" style="justify-content:center"><button class="btn primary" id="again" style="flex:0;white-space:nowrap">Race again</button><button class="btn" id="newrace" style="flex:0;white-space:nowrap">New race</button></div></div>
+      <div class="panel">${lanesHtml(s.players, s.target)}</div>`;
+    view.querySelector("#again").onclick = async () => { await api("restart", { c: code, host: hostToken }); hostKey = ""; tick(); };
+    view.querySelector("#newrace").onclick = () => { location.href = "./"; };
+  }
+}
+
+// ---------- player ----------
+let play = { round: null, question: null, busy: false, showing: false, streak: 0, status: null, lastState: null };
+
+function renderJoin(error = "") {
+  const name = store.get("race.name") || "";
+  view.innerHTML = `<div class="panel"><h2>Join race ${esc(code)}</h2>
+    <label class="field">Your name<input type="text" id="pname" maxlength="20" value="${esc(name)}" autocomplete="nickname"></label>
+    <button class="btn primary big" id="pgo">Join</button><div class="err" id="perr">${esc(error)}</div></div>`;
+  const input = view.querySelector("#pname");
+  if (!name && window.Account) Account.ready.then(({ user }) => { if (user && !input.value) input.value = (user.name || "").split(" ")[0]; });
+  const go = async () => {
+    try {
+      const r = await api("join", { c: code, name: input.value });
+      me = { pid: r.pid, token: r.token };
+      store.set("race.player." + code, me);
+      store.set("race.name", input.value.trim());
+      tick();
+    } catch (e) { view.querySelector("#perr").textContent = e.message; }
+  };
+  view.querySelector("#pgo").onclick = go;
+  input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  input.focus();
+}
+
+function streakBar(streak, target) {
+  return `<div class="mystreak-label"><span>Right in a row: <b>${streak}</b> / ${target}</span><span>${target - streak} to go</span></div>
+    <div class="mystreak" style="grid-template-columns:repeat(${target},1fr)">${Array.from({ length: target }, (_, i) => `<span class="${i < streak ? "on" : ""}"></span>`).join("")}</div>`;
+}
+
+function renderQuestion(s) {
+  const q = play.question;
+  const others = s.players;
+  view.innerHTML = `
+    <div id="mybar">${streakBar(play.streak, s.target)}</div>
+    <div class="panel qcard">
+      <div class="ask">${esc(ASK[q.to])}</div>
+      <div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>
+      <div class="opts">${q.options.map((o, i) => `<button class="opt ${q.to}" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+      <div id="fb"></div>
+    </div>
+    <div class="others"><h3>Everyone</h3><div id="lanes">${lanesHtml(others, s.target, me.pid)}</div></div>`;
+  view.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.i), b));
+}
+
+async function answer(i, btn) {
+  if (play.busy || play.showing) return;
+  play.busy = true;
+  const q = play.question;
+  view.querySelectorAll(".opt").forEach(b => (b.disabled = true));
+  let r;
+  try { r = await api("answer", { c: code, pid: me.pid, token: me.token, n: q.n, choice: i }); }
+  catch (e) { play.busy = false; if (e.status === 409) { tick(); return; } view.querySelector("#fb").innerHTML = `<div class="err">${esc(e.message)}</div>`; view.querySelectorAll(".opt").forEach(b => (b.disabled = false)); return; }
+  play.busy = false;
+  if (r.stale) { play.question = r.question; play.streak = r.streak; renderQuestion(play.lastState); return; }
+
+  // Everything about the word, right or wrong: character, pinyin, meaning.
+  btn.classList.add(r.right ? "right" : "wrong");
+  if (!r.right) {
+    view.querySelectorAll(".opt").forEach(b => { if (b.textContent === r.word[q.to]) b.classList.add("right"); });
+  }
+  try { Progress.record({ zh: r.word.zh, py: r.word.py, en: r.word.en }, r.right, "比赛 · Word race"); } catch (e) {}
+  view.querySelector(".opts").classList.add("answered");
+  play.streak = r.streak;
+  play.showing = true;
+  const next = () => {
+    if (!play.showing) return;
+    play.showing = false;
+    clearTimeout(play.auto);
+    if (r.status !== "running" || !r.question) { tick(); return; }
+    play.question = r.question;
+    renderQuestion(play.lastState);
+  };
+  view.querySelector("#mybar").innerHTML = streakBar(r.streak, play.lastState.target);
+  view.querySelector("#fb").innerHTML = `<div class="feedback ${r.right ? "ok" : "bad"}">
+    <div class="verdict">${r.right ? (r.won ? "🏆 You won!" : "✓ Right") : "✗ Wrong — back to 0"}</div>
+    <div class="w-zh">${esc(r.word.zh)}</div><div class="w-py">${esc(r.word.py)}</div><div class="w-en">${esc(r.word.en)}</div>
+    ${r.chosen ? `<div class="chose">You chose ${esc(r.chosen.zh)} · ${esc(r.chosen.py)} · ${esc(r.chosen.en)}</div>` : ""}
+    <button class="btn" id="nextq">Next →</button></div>`;
+  view.querySelector("#nextq").onclick = next;
+  play.auto = setTimeout(next, r.right ? 1400 : 3200);
+}
+
+async function renderPlayer() {
+  let s;
+  try { s = await api("state", { c: code, pid: me.pid, token: me.token }); }
+  catch (e) { view.innerHTML = `<div class="panel center">${esc(e.message)}<br><br><a href="./" style="color:var(--accent)">Back</a></div>`; return; }
+  if (!s.you) { me = null; renderJoin(); return; } // our seat is gone (e.g. race restarted elsewhere)
+  play.lastState = s;
+  const mine = s.players.find(p => p.id === me.pid);
+  const key = s.status + s.round + JSON.stringify(s.players);
+  if (s.status !== "running" && key === play.key) return;
+  play.key = key;
+  const header = `<p class="sub" style="margin-top:-.8rem">${esc(s.title)} · first to <b>${s.target}</b> in a row</p>`;
+
+  if (s.status === "lobby") {
+    view.innerHTML = `${header}<div class="panel wait"><div class="big">${runnerFor(me.pid)} You're in, ${esc(mine?.name || "")}!</div>
+      <div class="muted pulse">Waiting for the start…</div>
+      <div class="chips" style="justify-content:center">${s.players.map(p => `<span class="chip">${runnerFor(p.id)} ${esc(p.name)}</span>`).join("")}</div></div>`;
+    play.question = null;
+    return;
+  }
+  if (s.status === "finished") {
+    const w = s.players.find(p => p.id === s.winner);
+    const place = ranked(s.players, s.winner).findIndex(p => p.id === me.pid) + 1;
+    view.innerHTML = `${header}<div class="panel winner"><div class="trophy">${s.winner === me.pid ? "🏆" : "🏁"}</div>
+      <h2>${s.winner === me.pid ? "You won!" : esc((w?.name || "Someone") + " won")}</h2>
+      <p class="muted">You: best streak ${mine?.best ?? 0} · ${mine?.right ?? 0} right, ${mine?.wrong ?? 0} wrong${place ? ` · place ${place}` : ""}</p>
+      ${podiumHtml(s.players, s.winner)}<p class="muted pulse">Waiting for the next race…</p></div>
+      <div class="others"><h3>Everyone</h3>${lanesHtml(s.players, s.target, me.pid)}</div>`;
+    play.question = null; play.showing = false;
+    return;
+  }
+  // running
+  if (play.round !== s.round || !play.question) {
+    play.round = s.round;
+    play.question = s.question;
+    play.streak = mine?.streak ?? 0;
+    play.showing = false;
+    renderQuestion(s);
+    return;
+  }
+  const lanes = document.getElementById("lanes");
+  if (lanes) { updateLanes(lanes, s.players, s.target, me.pid); prevPlayers = flashResets(prevPlayers, s.players); }
+}
+
+// ---------- the loop ----------
+async function tick() {
+  clearTimeout(timer);
+  if (!code) { renderHome(); return; }
+  if (params.has("host") && hostToken) await renderHost();
+  else if (!me) { renderJoin(); return; }
+  else if (!play.busy) await renderPlayer();
+  timer = setTimeout(tick, POLL_MS);
+}
+tick();
+</script>
+</body>
+</html>
