@@ -3,6 +3,252 @@
   "subtitle": "Lesson 6 — 你的生日是几月几号 · When is your birthday?",
   "data": [
     {
+      "topic": "课上要点 · Class notes (28 Nov 2026)",
+      "classNotesFirst": true,
+      "browseOnly": true,
+      "items": [
+        {
+          "zh": "总览 · What this class was about (28 Nov 2026)",
+          "py": "",
+          "en": "A warm-up with last week's words (支, 本子, nationalities, 住在, 在/去), then Lesson 6: reading the new words for their tones, word groups (晚上好, 看电视, 听音乐, 书店), letters and messages (信, 短信, 微信), Black Friday and 打折, 去年 vs 昨天, big numbers, birthdays and age (几 / 多少 / 多大), dates without 是, and talking about what you do when."
+        },
+        {
+          "zh": "1 · Warm-up · Lesson 5 again",
+          "py": "",
+          "en": "支 is the measure word for pens: 老师有八支笔. 我的本子 = my notebook. Nationalities: 他是西班牙人 (Spanish), 意大利人 (Italian), 葡萄牙人 (Portuguese). 住在 = live in: Joseph住在鹿特丹. 在 = be at, 去 = go to: 我们在中文学校 · 明天我们去中文学校.",
+          "see": [
+            "词汇 · Extra Words (Class discussion)"
+          ]
+        },
+        {
+          "zh": "老师有八支笔。",
+          "py": "Lǎoshī yǒu bā zhī bǐ.",
+          "en": "The teacher has eight pens."
+        },
+        {
+          "zh": "我们在中文学校。",
+          "py": "Wǒmen zài Zhōngwén xuéxiào.",
+          "en": "We are at the Chinese school."
+        },
+        {
+          "zh": "明天我们去中文学校。",
+          "py": "Míngtiān wǒmen qù Zhōngwén xuéxiào.",
+          "en": "Tomorrow we go to the Chinese school."
+        },
+        {
+          "zh": "2 · Tones · neutral tone and 妈 / 马 / 骂",
+          "py": "",
+          "en": "A neutral-tone syllable (the 上 of 晚上, the 西 of 东西) has no tone of its own: it sounds a little different after each tone. Two third tones in a row: the first becomes rising (你好 ní hǎo); a third tone before another tone becomes a \"half third\" (上午 shàngwǔ, 电影 diànyǐng). Tones change the meaning: 妈 mā mother, 马 mǎ horse, 骂 mà to scold — 妈妈骂马, mum scolds the horse.",
+          "see": [
+            "生词 · New Words"
+          ]
+        },
+        {
+          "zh": "妈妈骂马。",
+          "py": "Māma mà mǎ.",
+          "en": "Mum scolds the horse."
+        },
+        {
+          "zh": "晚上 · 东西 · 上午 · 电影",
+          "py": "wǎnshang · dōngxi · shàngwǔ · diànyǐng",
+          "en": "evening · thing · morning · film"
+        },
+        {
+          "zh": "3 · Word groups",
+          "py": "",
+          "en": "Make new words longer: 晚上好 good evening, 晚上见 see you tonight, 上午见, 下午好 good afternoon, 今天上午, 明天下午. 看电视 watch TV, 买电视 buy a TV. 听音乐 listen to music: 我喜欢音乐. 看书 read, 买书 buy books, 书店 bookshop, 图书馆 library. 星期天 and 星期日 both mean Sunday.",
+          "see": [
+            "生词 · New Words",
+            "星期 · Days of the Week"
+          ]
+        },
+        {
+          "zh": "晚上好！",
+          "py": "Wǎnshang hǎo!",
+          "en": "Good evening!"
+        },
+        {
+          "zh": "下午好！",
+          "py": "Xiàwǔ hǎo!",
+          "en": "Good afternoon!"
+        },
+        {
+          "zh": "我喜欢听音乐。",
+          "py": "Wǒ xǐhuan tīng yīnyuè.",
+          "en": "I like listening to music."
+        },
+        {
+          "zh": "我去书店买书。",
+          "py": "Wǒ qù shūdiàn mǎi shū.",
+          "en": "I go to the bookshop to buy books."
+        },
+        {
+          "zh": "4 · 信 · 短信 · 微信",
+          "py": "",
+          "en": "信 = a letter: 写信 write a letter. A love letter is 情书 (not 情信). A text message is 短信 (短 = short), and WeChat is 微信 (微 = tiny). 发 = send: 发短信, 发微信. 谁有微信？",
+          "see": [
+            "练习 · Practice (信 · 短信 · 微信 · 打折 Class words)"
+          ]
+        },
+        {
+          "zh": "我给我爱人写信。",
+          "py": "Wǒ gěi wǒ àirén xiě xìn.",
+          "en": "I write a letter to my partner."
+        },
+        {
+          "zh": "我给你发微信。",
+          "py": "Wǒ gěi nǐ fā Wēixìn.",
+          "en": "I'll send you a WeChat message."
+        },
+        {
+          "zh": "5 · Black Friday and 打折",
+          "py": "",
+          "en": "Black Friday is 黑色星期五. 打折 = on sale. Careful: 打六折 means you pay 60%, so 40% off; 打九折 is only 10% off — one student in China was thrilled by a big 9 in a shop window. 我要买新手机。什么时候买？",
+          "see": [
+            "练习 · Practice (信 · 短信 · 微信 · 打折 Class words)"
+          ]
+        },
+        {
+          "zh": "手机打六折。",
+          "py": "Shǒujī dǎ liù zhé.",
+          "en": "Phones are 40% off (you pay 60%)."
+        },
+        {
+          "zh": "我要买新手机。",
+          "py": "Wǒ yào mǎi xīn shǒujī.",
+          "en": "I want to buy a new phone."
+        },
+        {
+          "zh": "6 · 去年 · 今年 · 明年",
+          "py": "",
+          "en": "Days and years mostly match: 今天 / 今年, 明天 / 明年. Only \"last\" is different: yesterday is 昨天 but last year is 去年 (去 = gone: the year that went), not 昨年.",
+          "see": [
+            "生词 · New Words"
+          ]
+        },
+        {
+          "zh": "去年 · 今年 · 明年",
+          "py": "qùnián · jīnnián · míngnián",
+          "en": "last year · this year · next year"
+        },
+        {
+          "zh": "7 · Big numbers",
+          "py": "",
+          "en": "十 ten, 百 hundred, 千 thousand, and then 万 = ten thousand — a unit Dutch and English don't have. So 十万 = 100,000, 百万 = 1,000,000, 千万 = 10,000,000."
+        },
+        {
+          "zh": "一万",
+          "py": "yí wàn",
+          "en": "ten thousand"
+        },
+        {
+          "zh": "十万",
+          "py": "shí wàn",
+          "en": "a hundred thousand"
+        },
+        {
+          "zh": "8 · Birthdays · 祝你生日快乐",
+          "py": "",
+          "en": "你的生日是几月几号？— 我的生日是二月五号. 祝 = to wish: 祝你生日快乐! 快乐 goes with every celebration: 新年快乐, 圣诞节快乐, 周末快乐.",
+          "see": [
+            "练习 · Practice (几月几号 · 星期几 · 生日)",
+            "语法 · Grammar"
+          ]
+        },
+        {
+          "zh": "你的生日是几月几号？",
+          "py": "Nǐ de shēngrì shì jǐ yuè jǐ hào?",
+          "en": "When is your birthday?"
+        },
+        {
+          "zh": "我的生日是二月五号。",
+          "py": "Wǒ de shēngrì shì èr yuè wǔ hào.",
+          "en": "My birthday is on 5 February."
+        },
+        {
+          "zh": "祝你生日快乐！",
+          "py": "Zhù nǐ shēngrì kuàilè!",
+          "en": "Happy birthday!"
+        },
+        {
+          "zh": "9 · 几 or 多少? How old?",
+          "py": "",
+          "en": "几 asks about a small number or one with a known maximum: 几月几号 (12 months, 31 days), 星期几, 几口人, and 你几岁 to a child (under ten). For bigger or open numbers use 多少: 你的电话号码是多少？ Age: 你今年多大？ (adults), 您多大年纪？ (people of 60, 70+). Answer without 是: 我十五岁. Use 是 only to stress or correct: 我是四十五岁，不是四十九岁.",
+          "see": [
+            "练习 · Practice (几 / 多少 / 多大 How old, how many)",
+            "语法 · Grammar"
+          ]
+        },
+        {
+          "zh": "你今年多大？",
+          "py": "Nǐ jīnnián duō dà?",
+          "en": "How old are you (this year)?"
+        },
+        {
+          "zh": "你几岁？",
+          "py": "Nǐ jǐ suì?",
+          "en": "How old are you? (to a child)"
+        },
+        {
+          "zh": "你的电话号码是多少？",
+          "py": "Nǐ de diànhuà hàomǎ shì duōshao?",
+          "en": "What's your phone number?"
+        },
+        {
+          "zh": "我是四十五岁，不是四十九岁。",
+          "py": "Wǒ shì sìshíwǔ suì, bú shì sìshíjiǔ suì.",
+          "en": "I'm forty-five, not forty-nine."
+        },
+        {
+          "zh": "10 · Dates without 是",
+          "py": "",
+          "en": "For days, dates, time and age you usually leave out 是: 今天星期六 · 今天十一月二十八号 · 现在十点. In the negative 是 comes back: 今天不是星期天，今天是星期六.",
+          "see": [
+            "练习 · Practice (几月几号 · 星期几 · 生日)",
+            "语法 · Grammar"
+          ]
+        },
+        {
+          "zh": "今天星期六。",
+          "py": "Jīntiān xīngqīliù.",
+          "en": "Today is Saturday."
+        },
+        {
+          "zh": "今天十一月二十八号。",
+          "py": "Jīntiān shíyī yuè èrshíbā hào.",
+          "en": "Today is 28 November."
+        },
+        {
+          "zh": "今天不是星期天，今天是星期六。",
+          "py": "Jīntiān bú shì xīngqītiān, jīntiān shì xīngqīliù.",
+          "en": "Today isn't Sunday, it's Saturday."
+        },
+        {
+          "zh": "11 · 做 · What do you do when?",
+          "py": "",
+          "en": "做 = do or make: 做饭 cook, 做作业 do homework, 做家务 do the housework. 买东西 = go shopping (东西 has a neutral tone). Put the time first, then what you do: 你下午做什么？我们晚上去酒吧。 Chinese verbs never change with time — yesterday, today or next week, the verb stays the same; the time word does the work.",
+          "see": [
+            "练习 · Practice (时间 + 做什么 What do you do when?)"
+          ]
+        },
+        {
+          "zh": "你下午做什么？",
+          "py": "Nǐ xiàwǔ zuò shénme?",
+          "en": "What are you doing this afternoon?"
+        },
+        {
+          "zh": "我们晚上去酒吧喝啤酒。",
+          "py": "Wǒmen wǎnshang qù jiǔbā hē píjiǔ.",
+          "en": "In the evening we go to a bar for a beer."
+        },
+        {
+          "zh": "你十一月三十号做什么？",
+          "py": "Nǐ shíyī yuè sānshí hào zuò shénme?",
+          "en": "What are you doing on 30 November?"
+        }
+      ]
+    },
+    {
       "topic": "生词 · New Words",
       "items": [
         {
@@ -654,6 +900,396 @@
           "zh": "十二月",
           "py": "shí'èr yuè",
           "en": "December"
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (几月几号 · 星期几 · 生日)",
+      "items": [
+        {
+          "zh": "今天几月几号？",
+          "py": "Jīntiān jǐ yuè jǐ hào?",
+          "en": "What's the date today?"
+        },
+        {
+          "zh": "今天十一月二十八号。",
+          "py": "Jīntiān shíyī yuè èrshíbā hào.",
+          "en": "Today is 28 November."
+        },
+        {
+          "zh": "今天星期几？",
+          "py": "Jīntiān xīngqī jǐ?",
+          "en": "What day is it today?"
+        },
+        {
+          "zh": "今天星期六。",
+          "py": "Jīntiān xīngqīliù.",
+          "en": "Today is Saturday."
+        },
+        {
+          "zh": "明天星期天。",
+          "py": "Míngtiān xīngqītiān.",
+          "en": "Tomorrow is Sunday."
+        },
+        {
+          "zh": "昨天星期五。",
+          "py": "Zuótiān xīngqīwǔ.",
+          "en": "Yesterday was Friday."
+        },
+        {
+          "zh": "今天不是星期天，今天是星期六。",
+          "py": "Jīntiān bú shì xīngqītiān, jīntiān shì xīngqīliù.",
+          "en": "Today isn't Sunday, it's Saturday."
+        },
+        {
+          "zh": "你的生日是几月几号？",
+          "py": "Nǐ de shēngrì shì jǐ yuè jǐ hào?",
+          "en": "When is your birthday?"
+        },
+        {
+          "zh": "我的生日是十二月二十五号。",
+          "py": "Wǒ de shēngrì shì shí'èr yuè èrshíwǔ hào.",
+          "en": "My birthday is on 25 December."
+        },
+        {
+          "zh": "你妈妈的生日是几月几号？",
+          "py": "Nǐ māma de shēngrì shì jǐ yuè jǐ hào?",
+          "en": "When is your mother's birthday?"
+        },
+        {
+          "zh": "祝你生日快乐！",
+          "py": "Zhù nǐ shēngrì kuàilè!",
+          "en": "Happy birthday!"
+        },
+        {
+          "zh": "新年快乐！",
+          "py": "Xīnnián kuàilè!",
+          "en": "Happy New Year!"
+        },
+        {
+          "zh": "圣诞节快乐！",
+          "py": "Shèngdàn Jié kuàilè!",
+          "en": "Merry Christmas!"
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (几 / 多少 / 多大 How old, how many)",
+      "items": [
+        {
+          "zh": "你今年多大？",
+          "py": "Nǐ jīnnián duō dà?",
+          "en": "How old are you this year?"
+        },
+        {
+          "zh": "我今年三十岁。",
+          "py": "Wǒ jīnnián sānshí suì.",
+          "en": "I'm thirty this year."
+        },
+        {
+          "zh": "你几岁？",
+          "py": "Nǐ jǐ suì?",
+          "en": "How old are you? (to a child)"
+        },
+        {
+          "zh": "我七岁。",
+          "py": "Wǒ qī suì.",
+          "en": "I'm seven."
+        },
+        {
+          "zh": "您多大年纪？",
+          "py": "Nín duō dà niánjì?",
+          "en": "How old are you? (polite, to an older person)"
+        },
+        {
+          "zh": "你女儿几岁？",
+          "py": "Nǐ nǚ'ér jǐ suì?",
+          "en": "How old is your daughter?"
+        },
+        {
+          "zh": "你家有几口人？",
+          "py": "Nǐ jiā yǒu jǐ kǒu rén?",
+          "en": "How many people are there in your family?"
+        },
+        {
+          "zh": "你的电话号码是多少？",
+          "py": "Nǐ de diànhuà hàomǎ shì duōshao?",
+          "en": "What's your phone number?"
+        },
+        {
+          "zh": "我是四十五岁，不是四十九岁。",
+          "py": "Wǒ shì sìshíwǔ suì, bú shì sìshíjiǔ suì.",
+          "en": "I'm forty-five, not forty-nine."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (时间 + 做什么 What do you do when?)",
+      "items": [
+        {
+          "zh": "你上午做什么？",
+          "py": "Nǐ shàngwǔ zuò shénme?",
+          "en": "What are you doing this morning?"
+        },
+        {
+          "zh": "你下午做什么？",
+          "py": "Nǐ xiàwǔ zuò shénme?",
+          "en": "What are you doing this afternoon?"
+        },
+        {
+          "zh": "你晚上做什么？",
+          "py": "Nǐ wǎnshang zuò shénme?",
+          "en": "What are you doing this evening?"
+        },
+        {
+          "zh": "我们晚上去酒吧。",
+          "py": "Wǒmen wǎnshang qù jiǔbā.",
+          "en": "We're going to a bar tonight."
+        },
+        {
+          "zh": "你星期天做什么？",
+          "py": "Nǐ xīngqītiān zuò shénme?",
+          "en": "What are you doing on Sunday?"
+        },
+        {
+          "zh": "星期天我在家看电视。",
+          "py": "Xīngqītiān wǒ zài jiā kàn diànshì.",
+          "en": "On Sunday I watch TV at home."
+        },
+        {
+          "zh": "你十一月三十号做什么？",
+          "py": "Nǐ shíyī yuè sānshí hào zuò shénme?",
+          "en": "What are you doing on 30 November?"
+        },
+        {
+          "zh": "下个星期三你做什么？",
+          "py": "Xià ge xīngqīsān nǐ zuò shénme?",
+          "en": "What are you doing next Wednesday?"
+        },
+        {
+          "zh": "我去超市买东西。",
+          "py": "Wǒ qù chāoshì mǎi dōngxi.",
+          "en": "I'm going to the supermarket to do some shopping."
+        },
+        {
+          "zh": "我在家做饭，做作业。",
+          "py": "Wǒ zài jiā zuò fàn, zuò zuòyè.",
+          "en": "I cook and do my homework at home."
+        },
+        {
+          "zh": "晚上我上网，听音乐。",
+          "py": "Wǎnshang wǒ shàng wǎng, tīng yīnyuè.",
+          "en": "In the evening I go online and listen to music."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (信 · 短信 · 微信 · 打折 Class words)",
+      "items": [
+        {
+          "zh": "我写信。",
+          "py": "Wǒ xiě xìn.",
+          "en": "I write a letter."
+        },
+        {
+          "zh": "这是一封情书。",
+          "py": "Zhè shì yì fēng qíngshū.",
+          "en": "This is a love letter."
+        },
+        {
+          "zh": "我给你发短信。",
+          "py": "Wǒ gěi nǐ fā duǎnxìn.",
+          "en": "I'll send you a text."
+        },
+        {
+          "zh": "你有微信吗？",
+          "py": "Nǐ yǒu Wēixìn ma?",
+          "en": "Do you have WeChat?"
+        },
+        {
+          "zh": "我去图书馆看书。",
+          "py": "Wǒ qù túshūguǎn kàn shū.",
+          "en": "I go to the library to read."
+        },
+        {
+          "zh": "黑色星期五，手机打折。",
+          "py": "Hēisè Xīngqīwǔ, shǒujī dǎ zhé.",
+          "en": "Black Friday: phones are on sale."
+        },
+        {
+          "zh": "打九折",
+          "py": "dǎ jiǔ zhé",
+          "en": "10% off (you pay 90%)"
+        },
+        {
+          "zh": "打五折",
+          "py": "dǎ wǔ zhé",
+          "en": "half price"
+        }
+      ]
+    },
+    {
+      "topic": "词汇 · Extra Words (Class discussion)",
+      "items": [
+        {
+          "zh": "支",
+          "py": "zhī",
+          "en": "measure word for pens"
+        },
+        {
+          "zh": "笔",
+          "py": "bǐ",
+          "en": "pen"
+        },
+        {
+          "zh": "本子",
+          "py": "běnzi",
+          "en": "notebook"
+        },
+        {
+          "zh": "西班牙人",
+          "py": "Xībānyá rén",
+          "en": "Spaniard"
+        },
+        {
+          "zh": "意大利人",
+          "py": "Yìdàlì rén",
+          "en": "Italian (person)"
+        },
+        {
+          "zh": "葡萄牙人",
+          "py": "Pútáoyá rén",
+          "en": "Portuguese (person)"
+        },
+        {
+          "zh": "住在",
+          "py": "zhù zài",
+          "en": "to live in"
+        },
+        {
+          "zh": "鹿特丹",
+          "py": "Lùtèdān",
+          "en": "Rotterdam"
+        },
+        {
+          "zh": "中文学校",
+          "py": "Zhōngwén xuéxiào",
+          "en": "Chinese school"
+        },
+        {
+          "zh": "图书馆",
+          "py": "túshūguǎn",
+          "en": "library"
+        },
+        {
+          "zh": "情书",
+          "py": "qíngshū",
+          "en": "love letter"
+        },
+        {
+          "zh": "短信",
+          "py": "duǎnxìn",
+          "en": "text message"
+        },
+        {
+          "zh": "微信",
+          "py": "Wēixìn",
+          "en": "WeChat"
+        },
+        {
+          "zh": "发",
+          "py": "fā",
+          "en": "to send"
+        },
+        {
+          "zh": "啤酒",
+          "py": "píjiǔ",
+          "en": "beer"
+        },
+        {
+          "zh": "黑色星期五",
+          "py": "Hēisè Xīngqīwǔ",
+          "en": "Black Friday"
+        },
+        {
+          "zh": "打折",
+          "py": "dǎ zhé",
+          "en": "to give a discount, on sale"
+        },
+        {
+          "zh": "手机",
+          "py": "shǒujī",
+          "en": "mobile phone"
+        },
+        {
+          "zh": "新",
+          "py": "xīn",
+          "en": "new"
+        },
+        {
+          "zh": "百",
+          "py": "bǎi",
+          "en": "hundred"
+        },
+        {
+          "zh": "千",
+          "py": "qiān",
+          "en": "thousand"
+        },
+        {
+          "zh": "万",
+          "py": "wàn",
+          "en": "ten thousand"
+        },
+        {
+          "zh": "新年",
+          "py": "xīnnián",
+          "en": "New Year"
+        },
+        {
+          "zh": "圣诞节",
+          "py": "Shèngdàn Jié",
+          "en": "Christmas"
+        },
+        {
+          "zh": "多少",
+          "py": "duōshao",
+          "en": "how many, how much"
+        },
+        {
+          "zh": "电话号码",
+          "py": "diànhuà hàomǎ",
+          "en": "phone number"
+        },
+        {
+          "zh": "作业",
+          "py": "zuòyè",
+          "en": "homework"
+        },
+        {
+          "zh": "做饭",
+          "py": "zuò fàn",
+          "en": "to cook"
+        },
+        {
+          "zh": "家务",
+          "py": "jiāwù",
+          "en": "housework"
+        },
+        {
+          "zh": "上网",
+          "py": "shàng wǎng",
+          "en": "to go online"
+        },
+        {
+          "zh": "超市",
+          "py": "chāoshì",
+          "en": "supermarket"
+        },
+        {
+          "zh": "年纪",
+          "py": "niánjì",
+          "en": "age (polite)"
         }
       ]
     }

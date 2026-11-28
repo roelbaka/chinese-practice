@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../theme.css">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>部首 · Radical hunt · 学习</title>
+<style>
+  :root {
+    --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560; --accent2: #0f3460;
+    --text: #eee; --text-muted: #999; --border: #2a2a4a; --pinyin: #f0c040; --english: #80d0ff; --success: #4caf50; --danger: #f44336;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  main { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-weight: 300; font-size: 2rem; letter-spacing: 2px; text-align: center; margin: .5rem 0 .3rem; }
+  h1 span { color: var(--accent); font-weight: 600; }
+  .sub { text-align: center; color: var(--text-muted); margin-bottom: 1.2rem; max-width: 36rem; margin-left: auto; margin-right: auto; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; }
+  .panel h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .8rem; }
+  .row { display: flex; gap: .7rem; flex-wrap: wrap; }
+  .row > label { flex: 1; min-width: 12rem; display: grid; gap: .3rem; font-size: .85rem; color: var(--text-muted); }
+  select { font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .55rem .7rem; }
+  .muted { color: var(--text-muted); }
+  .rads { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .rad { font: inherit; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .8rem; border-radius: 12px; cursor: pointer;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .rad:hover { border-color: var(--accent); }
+  .rad .g { font-size: 1.5rem; line-height: 1; }
+  .rad .g small { font-size: 1rem; color: var(--text-muted); margin-left: .15rem; }
+  .rad .m { font-size: .85rem; color: var(--english); }
+  .rad .c { font-size: .75rem; color: var(--text-muted); background: var(--card); border-radius: 999px; padding: 0 .45rem; }
+  .btn { font: inherit; font-size: .95rem; padding: .6rem 1.2rem; border-radius: 12px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+  .hunt-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .bigrad { font-size: 3.6rem; line-height: 1; min-width: 4.5rem; text-align: center; }
+  .bigrad small { font-size: 1.6rem; color: var(--text-muted); }
+  .hunt-head .info { flex: 1; min-width: 12rem; }
+  .hunt-head .info b { font-size: 1.2rem; }
+  .hunt-head .stats { text-align: right; font-variant-numeric: tabular-nums; }
+  .hunt-head .stats .found { font-size: 1.6rem; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr)); gap: .55rem; margin-top: 1rem; }
+  .w { font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; min-height: 5.2rem; padding: .5rem;
+    border-radius: 12px; cursor: pointer; background: var(--bg); color: var(--text); border: 1px solid var(--border); transition: transform .1s; }
+  .w:hover { border-color: var(--accent); }
+  .w:active { transform: scale(.96); }
+  .w .z { font-size: 1.7rem; line-height: 1.2; }
+  .w .p, .w .e { display: none; font-size: .72rem; text-align: center; }
+  .w .p { color: var(--pinyin); } .w .e { color: var(--english); line-height: 1.25; }
+  .w.hit { border-color: var(--success); background: color-mix(in srgb, var(--success) 15%, var(--bg)); cursor: default; }
+  .w.miss { border-color: var(--danger); animation: shake .35s; }
+  .w.missed { border-color: var(--pinyin); border-style: dashed; }
+  .w.hit .p, .w.hit .e, .w.missed .p, .w.missed .e, .done .w .p, .done .w .e { display: block; }
+  .w mark { background: none; color: var(--success); font-weight: 700; }
+  .w.missed mark { color: var(--pinyin); }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .bar { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+  .result { text-align: center; padding: .6rem 0 .2rem; }
+  .result .big { font-size: 1.3rem; font-weight: 700; }
+  @media (max-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } .w .z { font-size: 1.45rem; } .bigrad { font-size: 3rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>部首 <span>Radical hunt</span></h1>
+  <p class="sub">Most characters have a radical that hints at the meaning: 氵 water in 海 and 洗, 饣 food in 饭 and 饺. Pick a radical and find every word that has it.</p>
+  <div class="panel">
+    <div class="row">
+      <label>Class<select id="cls"></select></label>
+      <label>Lesson<select id="lesson"></select></label>
+    </div>
+  </div>
+  <div id="view"></div>
+</main>
+
+<script src="../nav.js"></script>
+<script>
+const CLASSES = [["beginners", "初级 · Beginners"], ["improvers", "中级 · Improvers"], ["hsk1", "HSK 1"], ["hsk2", "HSK 2"], ["hsk3", "HSK 3"]];
+const WORD_SECTIONS = /^(生词|词汇|新词|教室词汇|专名|专有名词)/;
+const GRID = 16;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const view = document.getElementById("view");
+const clsSel = document.getElementById("cls"), lessonSel = document.getElementById("lesson");
+let RAD = null, words = [], hunt = null;
+
+/** How to show a radical: its side form first when it has one (忄 心). */
+const glyph = r => r.side && r.side !== r.char ? `${esc(r.side)}<small>${esc(r.char)}</small>` : esc(r.char);
+const radOf = ch => RAD.chars[ch];
+
+async function lessonsOf(dir) {
+  const html = await fetch(`../${dir}/`).then(r => r.text());
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return [...doc.querySelectorAll("a.lesson-card")].map(a => {
+    const id = new URL(a.getAttribute("href"), location.origin + `/${dir}/`).searchParams.get("id");
+    return { id, label: `${a.querySelector(".lesson-num")?.textContent.trim() || ""} · ${a.querySelector("h3")?.textContent.trim() || id}` };
+  }).filter(l => l.id);
+}
+async function wordsOf(dir, ids) {
+  const out = new Map();
+  const all = await Promise.all(ids.map(id => fetch(`../${dir}/data/${id}.json`).then(r => r.json()).catch(() => null)));
+  all.forEach(j => {
+    if (!j) return;
+    j.data.filter(s => WORD_SECTIONS.test(s.topic)).forEach(s => s.items.forEach(it => {
+      if (it.zh && it.py && it.en && !out.has(it.zh) && [...it.zh].some(c => radOf(c))) out.set(it.zh, it);
+    }));
+  });
+  return [...out.values()];
+}
+
+/** Radicals in the chosen words, with how many words have each. */
+function radicalsIn(list) {
+  const count = {};
+  list.forEach(w => new Set([...w.zh].map(radOf).filter(Boolean)).forEach(r => { count[r] = (count[r] || 0) + 1; }));
+  return Object.entries(count).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
+}
+
+function renderChoose() {
+  const rads = radicalsIn(words);
+  view.innerHTML = `<div class="panel"><h2>Choose a radical <span class="muted" style="font-weight:400">· ${words.length} words</span></h2>
+    ${rads.length ? `<div class="rads">${rads.map(([r, n]) => `<button type="button" class="rad" data-r="${esc(r)}"><span class="g">${glyph(RAD.radicals[r])}</span>
+      <span class="m">${esc(RAD.radicals[r].en)}</span><span class="c">${n}</span></button>`).join("")}</div>
+      <div class="bar"><button type="button" class="btn primary" id="rnd">🎲 Surprise me</button></div>`
+      : `<p class="muted">Not enough words here — pick another lesson or the whole book.</p>`}</div>`;
+  view.querySelectorAll("[data-r]").forEach(b => b.onclick = () => startHunt(b.dataset.r));
+  const rnd = view.querySelector("#rnd");
+  if (rnd) rnd.onclick = () => startHunt(rads[Math.floor(Math.random() * Math.min(rads.length, 12))][0]);
+}
+
+/** A grid with up to 8 words that have the radical and others that don't. */
+function startHunt(r) {
+  const has = w => [...w.zh].some(c => radOf(c) === r);
+  const yes = shuffle(words.filter(has)).slice(0, 8);
+  const no = shuffle(words.filter(w => !has(w))).slice(0, GRID - yes.length);
+  hunt = { r, cells: shuffle([...yes, ...no]).map(w => ({ w, yes: has(w), state: "" })), wrong: 0, t0: performance.now(), done: false };
+  renderHunt();
+}
+
+function cellHtml(c, i) {
+  const zh = [...c.w.zh].map(ch => radOf(ch) === hunt.r && (c.state === "hit" || c.state === "missed" || hunt.done) ? `<mark>${esc(ch)}</mark>` : esc(ch)).join("");
+  return `<button type="button" class="w ${c.state}" data-i="${i}"><span class="z">${zh}</span><span class="p">${esc(c.w.py)}</span><span class="e">${esc(c.w.en)}</span></button>`;
+}
+
+function renderHunt() {
+  const r = RAD.radicals[hunt.r];
+  const total = hunt.cells.filter(c => c.yes).length;
+  const found = hunt.cells.filter(c => c.state === "hit").length;
+  const secs = Math.round((hunt.t1 || performance.now()) - hunt.t0) / 1000;
+  view.innerHTML = `<div class="panel ${hunt.done ? "done" : ""}">
+    <div class="hunt-head"><div class="bigrad">${glyph(r)}</div>
+      <div class="info"><b>${esc(r.en)}</b><div class="muted">${hunt.done ? "Here they are — the radical is coloured." : `Tap every word with ${r.side && r.side !== r.char ? `${esc(r.side)} or ${esc(r.char)}` : esc(r.char)} in it.`}</div></div>
+      <div class="stats"><div class="found">${found} / ${total}</div><div class="muted">${hunt.wrong} wrong${hunt.done ? ` · ${Math.round(secs)}s` : ""}</div></div></div>
+    <div class="grid">${hunt.cells.map(cellHtml).join("")}</div>
+    ${hunt.done ? `<div class="result"><div class="big">${found === total && !hunt.wrong ? "Perfect! 完美！" : found === total ? "All found! 都找到了！" : "Nice try! 加油！"}</div></div>` : ""}
+    <div class="bar">${hunt.done ? `<button type="button" class="btn primary" id="again">Another radical</button><button type="button" class="btn" id="same">Same radical, new words</button>`
+      : `<button type="button" class="btn" id="giveup">I'm done</button><button type="button" class="btn" id="back">Back</button>`}</div></div>`;
+  view.querySelectorAll(".w").forEach(b => b.onclick = () => {
+    if (hunt.done) return;
+    const c = hunt.cells[Number(b.dataset.i)];
+    if (c.state === "hit") return;
+    if (c.yes) {
+      c.state = "hit";
+      if (typeof speak === "function") speak(c.w.zh);
+      if (hunt.cells.every(x => !x.yes || x.state === "hit")) finish();
+      renderHunt();
+    } else {
+      hunt.wrong++;
+      b.classList.remove("miss"); void b.offsetWidth; b.classList.add("miss");
+      view.querySelector(".stats .muted").textContent = `${hunt.wrong} wrong`;
+    }
+  });
+  const on = (id, f) => { const el = view.querySelector("#" + id); if (el) el.onclick = f; };
+  on("giveup", () => { finish(); renderHunt(); });
+  on("back", renderChoose);
+  on("again", renderChoose);
+  on("same", () => startHunt(hunt.r));
+}
+function finish() {
+  hunt.done = true;
+  hunt.t1 = performance.now();
+  hunt.cells.forEach(c => { if (c.yes && c.state !== "hit") c.state = "missed"; });
+}
+
+// Read words aloud with the browser's Chinese voice (lesson pages have the same helper).
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = .85; speechSynthesis.speak(u); } catch (e) {}
+}
+
+async function loadLessons() {
+  const dir = clsSel.value;
+  store.set("radClass", dir);
+  lessonSel.innerHTML = `<option>Loading…</option>`;
+  const ls = await lessonsOf(dir);
+  lessonSel.innerHTML = `<option value="*">Whole book (${ls.length} lessons)</option>` + ls.map(l => `<option value="${esc(l.id)}">${esc(l.label)}</option>`).join("");
+  const saved = store.get("radLesson." + dir, "*");
+  if ([...lessonSel.options].some(o => o.value === saved)) lessonSel.value = saved;
+  lessonSel.ls = ls;
+  await loadWords();
+}
+async function loadWords() {
+  store.set("radLesson." + clsSel.value, lessonSel.value);
+  view.innerHTML = `<div class="panel muted">Loading words…</div>`;
+  const ids = lessonSel.value === "*" ? lessonSel.ls.map(l => l.id) : [lessonSel.value];
+  words = await wordsOf(clsSel.value, ids);
+  renderChoose();
+}
+
+(async () => {
+  RAD = await fetch("../radicals.json").then(r => r.json());
+  clsSel.innerHTML = CLASSES.map(([k, n]) => `<option value="${k}">${n}</option>`).join("");
+  clsSel.value = store.get("radClass", "hsk1");
+  clsSel.onchange = loadLessons;
+  lessonSel.onchange = loadWords;
+  loadLessons();
+})();
+</script>
+</body>
+</html>

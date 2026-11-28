@@ -3,7 +3,7 @@
   "subtitle": "Lesson 20 — 为我们的友谊干杯 · Let's have a toast to our friendship",
   "data": [
     {
-      "topic": "课上要点 · Class notes (21 Nov 2026)",
+      "topic": "课上要点 · Class notes (21 + 28 Nov 2026)",
       "classNotesFirst": true,
       "browseOnly": true,
       "items": [
@@ -272,6 +272,109 @@
           "zh": "好的，请稍等。",
           "py": "Hǎo de, qǐng shāo děng.",
           "en": "OK, one moment please."
+        },
+        {
+          "zh": "──────── Second class · 28 Nov 2026",
+          "py": "",
+          "en": "True or false with green and red cards, then much more 得: how well do you drive, swim, cook, write?"
+        },
+        {
+          "zh": "总览 · What the second class was about (28 Nov 2026)",
+          "py": "",
+          "en": "Warm-up: the teacher read statements and we held up green (对, agree) or red (不对) — about the capital of China, how many airports the Netherlands has, the date of Sinterklaas and Chinese New Year, today's weather and the exchange rate. Then the complement of state: V + 得 + how — 开车开得怎么样, 说西班牙语说得很流利, 做中国菜做得很好, 写汉字写得很清楚."
+        },
+        {
+          "zh": "12 · 对不对？ True or false",
+          "py": "",
+          "en": "中国的首都是上海？— 不对，是北京 (首都 = capital). 留学生 = a student from abroad. 荷兰有两个飞机场？— 不对，更多: Schiphol, Rotterdam, Eindhoven, Maastricht, Groningen, Lelystad. 圣尼古拉斯节是十二月五号. 明年春节 (Chinese New Year 2027) is on 6 February. Today it wasn't 零下三度 (−3°) but about 两度; 阴天 = cloudy. 现在是一点零九分，不是一点十分. 一百欧元可以换七百多块人民币 (about 7.3–7.6 yuan to the euro).",
+          "see": [
+            "练习 · Practice (对不对？ True or false)"
+          ]
+        },
+        {
+          "zh": "中国的首都是北京，不是上海。",
+          "py": "Zhōngguó de shǒudū shì Běijīng, bú shì Shànghǎi.",
+          "en": "The capital of China is Beijing, not Shanghai."
+        },
+        {
+          "zh": "Emily是留学生。",
+          "py": "Emily shì liúxuéshēng.",
+          "en": "Emily is a student from abroad."
+        },
+        {
+          "zh": "今天是阴天，两度。",
+          "py": "Jīntiān shì yīntiān, liǎng dù.",
+          "en": "Today it's cloudy, two degrees."
+        },
+        {
+          "zh": "一百欧元可以换七百多块人民币。",
+          "py": "Yìbǎi ōuyuán kěyǐ huàn qībǎi duō kuài rénmínbì.",
+          "en": "A hundred euros gets you over seven hundred yuan."
+        },
+        {
+          "zh": "13 · V得 + how: 开车开得怎么样？",
+          "py": "",
+          "en": "Say how well someone does something with verb + 得 + adjective: 他跑得很快, 我们玩得很开心. With an object, say the verb twice: 开车开得很好 · 说西班牙语说得很流利 · 包饺子包得很好 · 做中国菜做得很好. 游泳 is already verb + object, so 他游得很慢 or 他游泳游得很慢. Ask with 怎么样: 你开车开得怎么样？— 还可以 / 开得很好. Negative: 得 + 不: 我开得不快.",
+          "see": [
+            "练习 · Practice (V得 · How well do you…?)",
+            "语法 · Grammar (状态补语 · Complement of State)"
+          ]
+        },
+        {
+          "zh": "你开车开得怎么样？",
+          "py": "Nǐ kāi chē kāi de zěnmeyàng?",
+          "en": "How well do you drive?"
+        },
+        {
+          "zh": "哥哥开车开得很好，开得不快。",
+          "py": "Gēge kāi chē kāi de hěn hǎo, kāi de bú kuài.",
+          "en": "My brother drives well, and not fast."
+        },
+        {
+          "zh": "Fabien说西班牙语说得很流利。",
+          "py": "Fabien shuō Xībānyáyǔ shuō de hěn liúlì.",
+          "en": "Fabien speaks Spanish very fluently."
+        },
+        {
+          "zh": "王老师游泳游得很慢。",
+          "py": "Wáng lǎoshī yóu yǒng yóu de hěn màn.",
+          "en": "Teacher Wang swims slowly."
+        },
+        {
+          "zh": "14 · One thing per 得 sentence",
+          "py": "",
+          "en": "You can't pack two actions into one 得 sentence (not \"he runs the marathon fast while speaking Spanish fluently\"). Use two: Fabien跑马拉松跑得很快。他说西班牙语说得很流利。",
+          "see": [
+            "练习 · Practice (V得 · How well do you…?)"
+          ]
+        },
+        {
+          "zh": "他跑马拉松跑得很快。",
+          "py": "Tā pǎo mǎlāsōng pǎo de hěn kuài.",
+          "en": "He runs the marathon fast."
+        },
+        {
+          "zh": "15 · 写得清楚吗？说得清楚吗？",
+          "py": "",
+          "en": "王老师写汉字写得怎么样？— 写得很清楚 (清楚 = clear). 我说普通话说得清楚吗？— 很清楚. 说荷兰语说得怎么样？— 还可以. 他们写的字写得好看吗？ And: 你会做中国菜吗？— 我做中国菜做得很好！— 做得好吃吗？",
+          "see": [
+            "练习 · Practice (V得 · How well do you…?)"
+          ]
+        },
+        {
+          "zh": "王老师写汉字写得很清楚。",
+          "py": "Wáng lǎoshī xiě Hànzì xiě de hěn qīngchu.",
+          "en": "Teacher Wang writes characters very clearly."
+        },
+        {
+          "zh": "我做中国菜做得很好。",
+          "py": "Wǒ zuò Zhōngguó cài zuò de hěn hǎo.",
+          "en": "I cook Chinese food very well."
+        },
+        {
+          "zh": "你会游泳吗？— 不会。",
+          "py": "Nǐ huì yóu yǒng ma? — Bú huì.",
+          "en": "Can you swim? — No."
         }
       ]
     },
@@ -1427,6 +1530,261 @@
           "zh": "公共汽车",
           "py": "gōnggòng qìchē",
           "en": "bus"
+        },
+        {
+          "zh": "对",
+          "py": "duì",
+          "en": "right, correct"
+        },
+        {
+          "zh": "同意",
+          "py": "tóngyì",
+          "en": "to agree"
+        },
+        {
+          "zh": "首都",
+          "py": "shǒudū",
+          "en": "capital (city)"
+        },
+        {
+          "zh": "北京",
+          "py": "Běijīng",
+          "en": "Beijing"
+        },
+        {
+          "zh": "上海",
+          "py": "Shànghǎi",
+          "en": "Shanghai"
+        },
+        {
+          "zh": "留学生",
+          "py": "liúxuéshēng",
+          "en": "student from abroad"
+        },
+        {
+          "zh": "新加坡人",
+          "py": "Xīnjiāpō rén",
+          "en": "Singaporean"
+        },
+        {
+          "zh": "飞机场",
+          "py": "fēijīchǎng",
+          "en": "airport"
+        },
+        {
+          "zh": "零下",
+          "py": "língxià",
+          "en": "below zero"
+        },
+        {
+          "zh": "度",
+          "py": "dù",
+          "en": "degree"
+        },
+        {
+          "zh": "阴天",
+          "py": "yīntiān",
+          "en": "cloudy day"
+        },
+        {
+          "zh": "换",
+          "py": "huàn",
+          "en": "to exchange, to change"
+        },
+        {
+          "zh": "欧元",
+          "py": "ōuyuán",
+          "en": "euro"
+        },
+        {
+          "zh": "人民币",
+          "py": "rénmínbì",
+          "en": "renminbi, Chinese yuan"
+        },
+        {
+          "zh": "开车",
+          "py": "kāi chē",
+          "en": "to drive"
+        },
+        {
+          "zh": "游泳",
+          "py": "yóu yǒng",
+          "en": "to swim"
+        },
+        {
+          "zh": "流利",
+          "py": "liúlì",
+          "en": "fluent"
+        },
+        {
+          "zh": "西班牙语",
+          "py": "Xībānyáyǔ",
+          "en": "Spanish (language)"
+        },
+        {
+          "zh": "马拉松",
+          "py": "mǎlāsōng",
+          "en": "marathon"
+        },
+        {
+          "zh": "慢",
+          "py": "màn",
+          "en": "slow"
+        },
+        {
+          "zh": "开心",
+          "py": "kāixīn",
+          "en": "happy, having fun"
+        },
+        {
+          "zh": "清楚",
+          "py": "qīngchu",
+          "en": "clear"
+        },
+        {
+          "zh": "普通话",
+          "py": "pǔtōnghuà",
+          "en": "Mandarin"
+        },
+        {
+          "zh": "荷兰语",
+          "py": "Hélányǔ",
+          "en": "Dutch (language)"
+        },
+        {
+          "zh": "好看",
+          "py": "hǎokàn",
+          "en": "good-looking, nice"
+        },
+        {
+          "zh": "起床",
+          "py": "qǐ chuáng",
+          "en": "to get up"
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (V得 · How well do you…?)",
+      "items": [
+        {
+          "zh": "你开车开得怎么样？",
+          "py": "Nǐ kāi chē kāi de zěnmeyàng?",
+          "en": "How well do you drive?"
+        },
+        {
+          "zh": "我开车开得还可以。",
+          "py": "Wǒ kāi chē kāi de hái kěyǐ.",
+          "en": "I drive OK."
+        },
+        {
+          "zh": "哥哥开车开得快吗？",
+          "py": "Gēge kāi chē kāi de kuài ma?",
+          "en": "Does your brother drive fast?"
+        },
+        {
+          "zh": "他开得不快。",
+          "py": "Tā kāi de bú kuài.",
+          "en": "He doesn't drive fast."
+        },
+        {
+          "zh": "你会说西班牙语吗？",
+          "py": "Nǐ huì shuō Xībānyáyǔ ma?",
+          "en": "Can you speak Spanish?"
+        },
+        {
+          "zh": "他说西班牙语说得很流利。",
+          "py": "Tā shuō Xībānyáyǔ shuō de hěn liúlì.",
+          "en": "He speaks Spanish very fluently."
+        },
+        {
+          "zh": "他跑步跑得很快。",
+          "py": "Tā pǎo bù pǎo de hěn kuài.",
+          "en": "He runs fast."
+        },
+        {
+          "zh": "王老师游泳游得很慢。",
+          "py": "Wáng lǎoshī yóu yǒng yóu de hěn màn.",
+          "en": "Teacher Wang swims slowly."
+        },
+        {
+          "zh": "她包饺子包得很好。",
+          "py": "Tā bāo jiǎozi bāo de hěn hǎo.",
+          "en": "She makes dumplings very well."
+        },
+        {
+          "zh": "我们玩得很开心。",
+          "py": "Wǒmen wán de hěn kāixīn.",
+          "en": "We had a lot of fun."
+        },
+        {
+          "zh": "你做中国菜做得怎么样？",
+          "py": "Nǐ zuò Zhōngguó cài zuò de zěnmeyàng?",
+          "en": "How well do you cook Chinese food?"
+        },
+        {
+          "zh": "王老师写汉字写得很清楚。",
+          "py": "Wáng lǎoshī xiě Hànzì xiě de hěn qīngchu.",
+          "en": "Teacher Wang writes characters very clearly."
+        },
+        {
+          "zh": "我说普通话说得清楚吗？",
+          "py": "Wǒ shuō pǔtōnghuà shuō de qīngchu ma?",
+          "en": "Do I speak Mandarin clearly?"
+        },
+        {
+          "zh": "他们写的字写得好看吗？",
+          "py": "Tāmen xiě de zì xiě de hǎokàn ma?",
+          "en": "Do they write nice characters?"
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (对不对？ True or false)",
+      "items": [
+        {
+          "zh": "中国的首都是上海。—— 不对，是北京。",
+          "py": "Zhōngguó de shǒudū shì Shànghǎi. —— Bú duì, shì Běijīng.",
+          "en": "China's capital is Shanghai. — No, it's Beijing."
+        },
+        {
+          "zh": "荷兰有两个飞机场。—— 不对，有很多。",
+          "py": "Hélán yǒu liǎng ge fēijīchǎng. —— Bú duì, yǒu hěn duō.",
+          "en": "The Netherlands has two airports. — No, it has many."
+        },
+        {
+          "zh": "圣尼古拉斯节是十二月五号。—— 对。",
+          "py": "Shèng Nígǔlāsī Jié shì shí'èr yuè wǔ hào. —— Duì.",
+          "en": "Sinterklaas is on 5 December. — True."
+        },
+        {
+          "zh": "明年春节是几月几号？",
+          "py": "Míngnián Chūn Jié shì jǐ yuè jǐ hào?",
+          "en": "When is Chinese New Year next year?"
+        },
+        {
+          "zh": "今天零下三度。—— 不对，今天两度。",
+          "py": "Jīntiān língxià sān dù. —— Bú duì, jīntiān liǎng dù.",
+          "en": "It's minus three today. — No, it's two degrees."
+        },
+        {
+          "zh": "现在是一点十分。—— 不对，是一点零九分。",
+          "py": "Xiànzài shì yī diǎn shí fēn. —— Bú duì, shì yī diǎn líng jiǔ fēn.",
+          "en": "It's ten past one. — No, it's nine past one."
+        },
+        {
+          "zh": "一百欧元可以换七百六十块人民币。",
+          "py": "Yìbǎi ōuyuán kěyǐ huàn qībǎi liùshí kuài rénmínbì.",
+          "en": "A hundred euros gets you 760 yuan."
+        },
+        {
+          "zh": "你去过中国几次？",
+          "py": "Nǐ qùguo Zhōngguó jǐ cì?",
+          "en": "How many times have you been to China?"
+        },
+        {
+          "zh": "我同意。/ 我不同意。",
+          "py": "Wǒ tóngyì. / Wǒ bù tóngyì.",
+          "en": "I agree. / I don't agree."
         }
       ]
     },

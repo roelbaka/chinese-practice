@@ -60,6 +60,18 @@
     font-size: 1.05rem;
   }
 
+  .daily-cta {
+    display: flex; align-items: center; gap: 1rem; width: min(680px, calc(100% - 2rem)); margin: -1.5rem auto 2.2rem;
+    padding: 1rem 1.3rem; border-radius: 18px; color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, #ff9a3c, #e8590c); box-shadow: 0 4px 18px rgba(232, 89, 12, .35); transition: transform .15s;
+  }
+  .daily-cta:hover { transform: translateY(-2px); }
+  .daily-cta .ic { font-size: 2.2rem; }
+  .daily-cta .tx { flex: 1; display: grid; }
+  .daily-cta b { font-size: 1.2rem; }
+  .daily-cta small { font-size: .85rem; opacity: .9; }
+  .daily-cta .go { font-size: 1.5rem; }
+
   .classes {
     display: flex;
     gap: 2rem;
@@ -137,6 +149,12 @@
   <h1>选择你的班 <span>Choose your class</span></h1>
 </header>
 
+<a href="daily/" class="daily-cta">
+  <span class="ic">🔥</span>
+  <span class="tx"><b>Today's challenge</b><small>每日挑战 · 10 questions, the same for your whole class</small></span>
+  <span class="go">&rarr;</span>
+</a>
+
 <div class="classes">
   <a href="beginners/" class="class-card">
     <div class="icon">🌱</div>
@@ -177,6 +195,13 @@
     <div class="icon">🔥</div>
     <h2>每日挑战 <span>Daily challenge</span></h2>
     <p>Ten questions a day, the same for your whole class — climb the leaderboard and keep your streak</p>
+    <div class="arrow">&rarr;</div>
+  </a>
+
+  <a href="radicals/" class="class-card">
+    <div class="icon">🔍</div>
+    <h2>部首 <span>Radical hunt</span></h2>
+    <p>Find every word with 氵 water, 饣 food or 忄 heart — and learn what the parts of a character mean</p>
     <div class="arrow">&rarr;</div>
   </a>
 

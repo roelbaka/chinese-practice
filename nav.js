@@ -372,11 +372,36 @@
     .snav-mistakes { margin-left: 0; }
     .snav-journal { white-space: nowrap; }
     /* Narrow screens: logo and close on the first row, the links on one scrollable row below */
-    @media (max-width: 760px) {
-      .snav-top { flex-wrap: wrap; row-gap: .6rem; }
-      .snav-close { order: 1; margin-left: auto; }
-      .snav-journal { order: 2; margin-left: 0; }
-      .snav-top::after { content: ""; order: 1; flex-basis: 100%; }
+    /* Quick links: four big coloured tiles, two side by side, then the games */
+    .snav-quick { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: .7rem; }
+    .snav-tile {
+      position: relative; display: flex; flex-direction: column; gap: .1rem; min-height: 7.2rem; padding: .9rem 1rem;
+      border-radius: 16px; color: #fff; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.18); transition: transform .12s, filter .12s;
+    }
+    .snav-tile:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .snav-tile .ic { font-size: 1.7rem; line-height: 1; margin-bottom: .35rem; }
+    .snav-tile b { font-size: 1.08rem; font-weight: 650; }
+    .snav-tile .zh { font-size: .85rem; opacity: .85; }
+    .snav-tile .sm { font-size: .78rem; opacity: .9; margin-top: auto; padding-top: .3rem; }
+    .snav-tile.t-daily { background: linear-gradient(135deg, #ff9a3c, #e8590c); }
+    .snav-tile.t-mistakes { background: linear-gradient(135deg, #ef5f78, #c2304b); }
+    .snav-tile.t-journal { background: linear-gradient(135deg, #5b8def, #2f5fc4); }
+    .snav-tile.t-homework { background: linear-gradient(135deg, #3fbf7f, #1f8a55); }
+    .snav-tile .snav-count:not(:empty) { margin-left: 0; background: rgba(255,255,255,.25); color: #fff; }
+    .snav-games { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.3rem; }
+    .snav-game {
+      display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border-radius: 14px; text-decoration: none;
+      color: var(--text, #eee); background: var(--card, #1a1a2e); border: 1px solid var(--border, #2a2a4a);
+    }
+    .snav-game:hover { border-color: var(--accent, #e94560); }
+    .snav-game .ic { font-size: 1.3rem; }
+    .snav-label { color: var(--text-muted, #999); font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 .6rem .2rem; }
+    @media (max-width: 600px) {
+      .snav-quick, .snav-games { gap: .55rem; }
+      .snav-tile { min-height: 6.4rem; padding: .75rem .8rem; }
+      .snav-tile b { font-size: .98rem; }
+      .snav-tile .sm { font-size: .72rem; }
+      .snav-game { padding: .65rem .8rem; font-size: .9rem; }
     }
     .snav-count:not(:empty) {
       display: inline-block; margin-left: .4rem; min-width: 1.3rem; padding: 0 .35rem; border-radius: 999px;
@@ -558,14 +583,21 @@
     const overlay = el(`<div class="snav" role="dialog" aria-modal="true" aria-label="Site menu">
       <div class="snav-top">
         <a class="snav-home" href="${esc(ROOT.href)}"><img src="${esc(new URL("logo.svg", ROOT).href)}" alt="学习 · Home"></a>
-        <a class="snav-journal" href="${esc(new URL("daily/", ROOT).href)}">每日 · Daily</a>
-        <a class="snav-journal snav-mistakes" href="${esc(new URL("race/", ROOT).href)}">比赛 · Race</a>
-        <a class="snav-journal snav-mistakes" href="${esc(new URL("homework/", ROOT).href)}">作业 · Homework</a>
-        <a class="snav-journal snav-mistakes" href="${esc(new URL("journal/", ROOT).href)}">课堂笔记 · Class journal</a>
-        <a class="snav-journal snav-mistakes" href="${esc(new URL("mistakes/lesson.html?id=mistakes", ROOT).href)}">错题 · Mistakes<span class="snav-count"></span></a>
         <button type="button" class="snav-close" aria-label="Close menu">&times;</button>
       </div>
-      <div class="snav-body"><div class="snav-inner"></div></div>
+      <div class="snav-body"><div class="snav-inner">
+        <div class="snav-quick">
+          <a class="snav-tile t-daily" href="${esc(new URL("daily/", ROOT).href)}"><span class="ic">🔥</span><b>Daily challenge</b><span class="zh">每日挑战</span><span class="sm">10 questions · keep your streak</span></a>
+          <a class="snav-tile t-mistakes" href="${esc(new URL("mistakes/lesson.html?id=mistakes", ROOT).href)}"><span class="ic">🎯</span><b>Practise mistakes</b><span class="zh">错题</span><span class="sm"><span class="snav-count"></span></span></a>
+          <a class="snav-tile t-journal" href="${esc(new URL("journal/", ROOT).href)}"><span class="ic">📓</span><b>Class journal</b><span class="zh">课堂笔记</span><span class="sm">Notes from every class</span></a>
+          <a class="snav-tile t-homework" href="${esc(new URL("homework/", ROOT).href)}"><span class="ic">📝</span><b>Homework</b><span class="zh">作业</span><span class="sm">What's due, per class</span></a>
+        </div>
+        <div class="snav-games">
+          <a class="snav-game" href="${esc(new URL("race/", ROOT).href)}"><span class="ic">🏁</span><span><b>Word race</b> 比赛</span></a>
+          <a class="snav-game" href="${esc(new URL("radicals/", ROOT).href)}"><span class="ic">🔍</span><span><b>Radical hunt</b> 部首</span></a>
+        </div>
+        <div class="snav-label">Classes · 班级</div>
+      </div></div>
     </div>`);
     const inner = overlay.querySelector(".snav-inner");
 
@@ -591,7 +623,7 @@
         const all = JSON.parse(localStorage.getItem("chinesePractice.mistakes.v1")) || {};
         n = Object.values(all).filter(r => r.wrong > 0 && r.right / (r.right + r.wrong) <= 0.75).length;
       } catch (e) {}
-      overlay.querySelector(".snav-count").textContent = n || "";
+      overlay.querySelector(".t-mistakes .sm").innerHTML = n ? `<span class="snav-count">${n}</span> to practise` : "Words you got wrong";
       document.body.classList.add("snav-locked");
       btn.setAttribute("aria-expanded", "true");
       inner.querySelectorAll(".snav-class.open").forEach(b => b.classList.remove("open"));
