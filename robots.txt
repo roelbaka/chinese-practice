@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /mistakes/
+
+Sitemap: https://xuexi.nl/sitemap.xml

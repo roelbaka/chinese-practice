@@ -6,7 +6,65 @@
 <link rel="stylesheet" href="../theme.css">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<title>课堂笔记 · Class Journal</title>
+<title>课堂笔记 · Class journal — Chinese classes with Shirley Wang at Dan Hua, Rotterdam</title>
+<meta name="description" content="Lesson-by-lesson notes from the Saturday Chinese classes at Dan Hua (丹华) in Rotterdam with teacher Shirley Wang: grammar explained with examples in characters, pinyin and English, plus exercises.">
+<link rel="canonical" href="https://xuexi.nl/journal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="学习 · xuexi.nl">
+<meta property="og:title" content="课堂笔记 · Class journal — Chinese classes at Dan Hua, Rotterdam">
+<meta property="og:description" content="What we discussed in each Chinese class, with example sentences and the exercises that go with them.">
+<meta property="og:url" content="https://xuexi.nl/journal/">
+<meta property="og:image" content="https://xuexi.nl/logo.svg">
+<script type="application/ld+json" id="ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization", "@id": "https://danhua.nl/#org",
+      "name": "丹华文化教育中心 (Dan Hua)", "alternateName": "Dan Hua", "url": "https://danhua.nl/",
+      "address": { "@type": "PostalAddress", "streetAddress": "Essenburgsingel 58", "postalCode": "3022 EA",
+        "addressLocality": "Rotterdam", "addressCountry": "NL" },
+      "sameAs": ["https://www.instagram.com/danhua_center/"]
+    },
+    {
+      "@type": "Person", "@id": "https://xuexi.nl/journal/#teacher",
+      "name": "Shirley Wang", "alternateName": "Wang Xia Qiu", "jobTitle": "Chinese teacher",
+      "worksFor": { "@id": "https://danhua.nl/#org" }
+    },
+    {
+      "@type": "Course", "@id": "https://xuexi.nl/journal/#beginners",
+      "name": "Chinese for beginners — Conversational Chinese 301, lessons 1–20",
+      "description": "Saturday Chinese class for adult beginners at Dan Hua in Rotterdam, with the textbook Conversational Chinese 301 (汉语会话301句).",
+      "inLanguage": "zh-Hans", "url": "https://danhua.nl/nl/beginners/",
+      "provider": { "@id": "https://danhua.nl/#org" },
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "onsite", "instructor": { "@id": "https://xuexi.nl/journal/#teacher" },
+        "location": { "@type": "Place", "name": "Dan Hua", "address": "Essenburgsingel 58, 3022 EA Rotterdam" },
+        "courseSchedule": { "@type": "Schedule", "byDay": "https://schema.org/Saturday", "repeatFrequency": "P1W" } }
+    },
+    {
+      "@type": "Course", "@id": "https://xuexi.nl/journal/#improvers",
+      "name": "Chinese for improvers — Conversational Chinese 301, lessons 21–40",
+      "description": "Saturday Chinese class for improvers at Dan Hua in Rotterdam, continuing Conversational Chinese 301 (汉语会话301句).",
+      "inLanguage": "zh-Hans", "url": "https://danhua.nl/nl/halfgevorderden-gevorderden/",
+      "provider": { "@id": "https://danhua.nl/#org" },
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "onsite", "instructor": { "@id": "https://xuexi.nl/journal/#teacher" },
+        "location": { "@type": "Place", "name": "Dan Hua", "address": "Essenburgsingel 58, 3022 EA Rotterdam" },
+        "courseSchedule": { "@type": "Schedule", "byDay": "https://schema.org/Saturday", "repeatFrequency": "P1W" } }
+    },
+    {
+      "@type": "CollectionPage", "@id": "https://xuexi.nl/journal/",
+      "url": "https://xuexi.nl/journal/",
+      "name": "课堂笔记 · Class journal — Chinese classes with Shirley Wang at Dan Hua, Rotterdam",
+      "description": "Lesson-by-lesson notes from the Saturday Chinese classes at Dan Hua in Rotterdam: grammar explained with example sentences in characters, pinyin and English, and the exercises that go with them.",
+      "inLanguage": ["en", "zh-Hans"],
+      "isPartOf": { "@type": "WebSite", "name": "学习 · xuexi.nl", "url": "https://xuexi.nl/" },
+      "about": [{ "@id": "https://xuexi.nl/journal/#beginners" }, { "@id": "https://xuexi.nl/journal/#improvers" }],
+      "mentions": { "@id": "https://xuexi.nl/journal/#teacher" },
+      "dateModified": "2026-11-28"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -54,6 +112,12 @@
   header h1 { font-size: 2.4rem; font-weight: 600; line-height: 1.2; margin: .3rem 0 .4rem; }
   header h1 .zh { margin-right: .4rem; }
   header p { color: var(--ink-soft); max-width: 36rem; }
+  .about { margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--red); border-radius: 10px; max-width: 40rem; }
+  .about h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: .45rem; }
+  .about p { font-size: .93rem; margin-bottom: .45rem; max-width: none; }
+  .about p:last-child { margin-bottom: 0; }
+  .about a { color: var(--red); }
+  .margin .by { display: block; font-size: .74rem; color: var(--ink-soft); margin-top: .15rem; }
 
   .tracks {
     position: sticky; top: var(--sbar-h, 0px); z-index: 5; background: var(--paper);
@@ -174,6 +238,18 @@
   <div class="kicker">练习中文 · Notebook</div>
   <h1><span class="zh">课堂笔记</span>Class Journal</h1>
   <p>Everything we discussed in class, lesson by lesson. Open a topic for the explanation and examples, then jump straight to the exercises that belong to it.</p>
+  <aside class="about" aria-label="About these notes">
+    <h2>About these notes</h2>
+    <p>These are notes from the Saturday Chinese classes at <a href="https://danhua.nl/" rel="noopener">丹华文化教育中心 Dan Hua</a>
+      (Essenburgsingel 58, Rotterdam): the <a href="https://danhua.nl/nl/beginners/" rel="noopener">Beginners</a> and
+      <a href="https://danhua.nl/nl/halfgevorderden-gevorderden/" rel="noopener">Improvers</a> classes taught by
+      <b>Shirley Wang</b> (Wang Xia Qiu), with the textbook <i>Conversational Chinese 301</i> (汉语会话301句) —
+      Beginners lessons 1–20, Improvers lessons 21–40 — plus the HSK Standard Course.</p>
+    <p>After each class a student writes up what was explained, from the class recording, and checks the words and examples
+      against the textbook; every topic links to exercises on this site. They are a student's notes, not official Dan Hua
+      material — for the course itself, see <a href="https://danhua.nl/" rel="noopener">danhua.nl</a>.
+      <span id="updated"></span></p>
+  </aside>
 </header>
 
 <nav class="tracks"><div class="tracks-inner" id="tracks"></div></nav>
@@ -191,6 +267,14 @@ const TRACKS = [
   { key: "hsk3",     zh: "三级", en: "HSK 3",             dirs: ["hsk3"] },
 ];
 const CLASS_NAMES = { beginners: "Beginners", improvers: "Improvers", hsk1: "HSK 1", hsk2: "HSK 2", hsk3: "HSK 3" };
+// Who teaches the book lessons (Conversational Chinese 301 at Dan Hua).
+const TEACHERS = { beginners: "Shirley Wang", improvers: "Shirley Wang" };
+const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+/** "14 + 21 Nov 2026" → "2026-11-21" (the latest class of a lesson). */
+function isoDate(text) {
+  const m = String(text).match(/(\d{1,2})\s+([A-Z][a-z]{2})[a-z]*\s+(\d{4})/);
+  return m && MONTHS[m[2]] ? `${m[3]}-${String(MONTHS[m[2]]).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+}
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let current = "all";
@@ -264,13 +348,15 @@ function renderTopic(l, t, open) {
 function renderLesson(l) {
   const { summary, blocks } = parseNotes(l.notes);
   const date = (l.notes.topic.match(/\(([^)]*\d{4}[^)]*)\)/) || [])[1] || "";
+  const iso = isoDate(date);
+  const teacher = TEACHERS[l.dir];
   const title = l.title.replace(/^第[^·]+·\s*/, "");
   let body = "";
   blocks.forEach(b => {
     body += b.type === "part" ? `<div class="part">${esc(b.title)}</div>` : renderTopic(l, b, false);
   });
   return `<article class="lesson" id="${esc(l.dir + "-" + l.num)}">
-    <div class="margin"><span class="cls">${esc(CLASS_NAMES[l.dir])}</span><span class="num">Les ${l.num}</span>${date ? `<span class="date">${esc(date)}</span>` : ""}</div>
+    <div class="margin"><span class="cls">${esc(CLASS_NAMES[l.dir])}</span><span class="num">Les ${l.num}</span>${date ? `<time class="date"${iso ? ` datetime="${iso}"` : ""}>${esc(date)}</time>` : ""}${teacher ? `<span class="by">${esc(teacher)}</span>` : ""}</div>
     <div>
       <h3><a class="zh" href="../${l.dir}/lesson.html?id=${encodeURIComponent(l.id)}#notes">${esc(title)}</a></h3>
       ${summary ? `<p class="summary">${esc(summary)}</p>` : ""}
@@ -330,6 +416,21 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: "-20% 0px -70% 0px" });
 function watchLessons() { spy.disconnect(); document.querySelectorAll(".lesson").forEach(el => spy.observe(el)); }
 
+/** "Last class written up: …" and the structured data's dateModified, from the newest class date. */
+function markUpdated() {
+  const dates = ALL.map(l => l.notes && (l.notes.topic.match(/\(([^)]*\d{4}[^)]*)\)/) || [])[1]).filter(Boolean);
+  const latest = dates.map(d => ({ d: d.replace(/^.*?(\d{1,2}\s+[A-Z][a-z]{2}[a-z]*\s+\d{4}).*$/, "$1"), iso: isoDate(d) }))
+    .filter(x => x.iso).sort((a, b) => b.iso.localeCompare(a.iso))[0];
+  if (!latest) return;
+  document.getElementById("updated").innerHTML = `Last class written up: <time datetime="${latest.iso}">${esc(latest.d)}</time>.`;
+  const ld = document.getElementById("ld");
+  try {
+    const data = JSON.parse(ld.textContent);
+    data["@graph"].forEach(n => { if (n["@type"] === "CollectionPage") n.dateModified = latest.iso; });
+    ld.textContent = JSON.stringify(data);
+  } catch (e) {}
+}
+
 function say(text) {
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text.replace(/^[^：:]{1,8}[：:]/, ""));
@@ -341,7 +442,7 @@ function say(text) {
 }
 
 Promise.all(TRACKS.flatMap(t => t.dirs).map(lessonsOf))
-  .then(lists => { ALL = lists.flat(); render(); })
+  .then(lists => { ALL = lists.flat(); render(); markUpdated(); })
   .catch(() => {
     document.getElementById("journal").innerHTML = `<p class="msg">Couldn't load the notes. Open the site through a web server, not as a file.</p>`;
   });
