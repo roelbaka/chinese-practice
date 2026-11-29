@@ -506,7 +506,8 @@
       let n = 0;
       try {
         const all = JSON.parse(localStorage.getItem("chinesePractice.mistakes.v1")) || {};
-        n = Object.values(all).filter(r => r.wrong > 0 && r.right / (r.right + r.wrong) <= 0.75).length;
+        n = window.Progress ? Progress.count()
+          : Object.values(all).filter(r => r.wrong > 0 && (typeof r.box === "number" ? r.box < 3 : r.right / (r.right + r.wrong) <= 0.75)).length;
       } catch (e) {}
       overlay.querySelector(".t-mistakes .sm").innerHTML = n ? `<span class="snav-count">${n}</span> to practise` : "Words you got wrong";
       document.body.classList.add("snav-locked");

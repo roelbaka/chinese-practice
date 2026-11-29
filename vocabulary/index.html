@@ -110,8 +110,9 @@
  * The words of all 50 HSK lessons, in course order, make one ladder (easy → hard). Your level is a
  * position on that ladder, estimated like a chess rating: a right answer on a word above your level
  * moves you up more than one below it, and the other way round for wrong answers. Most questions
- * come from around your level, preferring words you don't know yet; some are your mistakes (and a
- * word you just got wrong comes back a few questions later); and now and then a question jumps far
+ * come from around your level, preferring words you don't know yet; mistakes that are due for review
+ * (spaced repetition, see progress.js) come first, and a word you just got wrong comes back a few
+ * questions later; and now and then a question jumps far
  * ahead or back to check the level quietly, which is how someone who knows HSK 1 gets out of it fast.
  *
  * Answers go to Progress.record with the word's lesson, so they count for that chapter's mastery
@@ -208,11 +209,7 @@ function sentencesOf(l) {
 }
 
 // ---------- what you know ----------
-function known(zh) {
-  const s = Progress.stats(zh);
-  return !!s && s.right > 0 && (s.wrong === 0 || s.pct > 75);
-}
-const isMistakeWord = zh => { const s = Progress.stats(zh); return !!s && s.wrong > 0 && s.pct <= 75; };
+const known = zh => !!Progress.stats(zh)?.known;
 
 // ---------- choosing the next word ----------
 function nextWord() {
@@ -221,8 +218,13 @@ function nextWord() {
   if (due) { again = again.filter(a => a !== due); return { w: byZh.get(due.zh), why: "mistake" }; }
 
   const r = Math.random();
-  if (r < MISTAKE_CHANCE) {
-    const mis = Progress.list().map(m => byZh.get(m.zh)).filter(w => w && !recent.includes(w.zh) && w.i <= pos + WINDOW * 2);
+  // Mistakes that are due for review (spaced repetition, see progress.js) come first and often;
+  // ones that aren't due yet only now and then.
+  const usable = m => byZh.get(m.zh) && !recent.includes(m.zh);
+  const dueMis = Progress.due().filter(usable);
+  if (dueMis.length && r < MISTAKE_CHANCE * 1.6) return { w: byZh.get(dueMis[0].zh), why: "mistake" };
+  if (r < MISTAKE_CHANCE * 0.4) {
+    const mis = Progress.list().filter(usable).map(m => byZh.get(m.zh)).filter(w => w.i <= pos + WINDOW * 2);
     if (mis.length) return { w: pickOne(mis.slice(0, 8)), why: "mistake" };
   }
   if (r > 1 - JUMP_CHANCE && st.answered >= 4) {
@@ -241,7 +243,7 @@ function nextWord() {
   const pool = words.slice(lo, hi).filter(w => !recent.includes(w.zh));
   const weighted = pool.flatMap(w => {
     const s = Progress.stats(w.zh);
-    const weight = !s ? 4 : known(w.zh) ? (s.right >= 3 ? 0.3 : 1) : 3;
+    const weight = !s ? 4 : s.known ? (s.box >= 3 ? 0.3 : 1) : 3;
     return Array(Math.max(1, Math.round(weight * 2))).fill(w).slice(0, weight < 1 && Math.random() > weight ? 0 : undefined);
   });
   const w = pickOne(weighted.length ? weighted : pool.length ? pool : words);

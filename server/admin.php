@@ -13,7 +13,8 @@ require_once __DIR__ . '/lib.php';
 
 date_default_timezone_set('Europe/Amsterdam');
 
-const MISTAKE_THRESHOLD = 0.75; // same rule as progress.js
+const MISTAKE_THRESHOLD = 0.75; // old records without a box (progress.js)
+const MISTAKE_LEARNED_BOX = 3;   // progress.js LEARNED
 const CLASS_NAMES = [
     'beginners' => '初级 · Beginners',
     'improvers' => '中级 · Improvers',
@@ -101,13 +102,16 @@ function clean_rec(string $zh, mixed $r): ?array
         'lesson' => (string)($r['lesson'] ?? ''),
         'section' => (string)($r['section'] ?? ''),
         'last' => (int)($r['last'] ?? 0),
-    ];
+    ] + (isset($r['box']) && is_numeric($r['box']) ? ['box' => (int)$r['box']] : []);
 }
 
+/** Same rule as progress.js: ever wrong and not yet in box 3 (records without a box: the old 75% rule). */
 function is_mistake(array $r): bool
 {
+    if ($r['wrong'] <= 0) return false;
+    if (isset($r['box'])) return $r['box'] < MISTAKE_LEARNED_BOX;
     $n = $r['right'] + $r['wrong'];
-    return $r['wrong'] > 0 && ($n ? $r['right'] / $n : 1) <= MISTAKE_THRESHOLD;
+    return ($n ? $r['right'] / $n : 1) <= MISTAKE_THRESHOLD;
 }
 
 function is_known(array $r): bool

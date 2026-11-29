@@ -1,9 +1,15 @@
 /*
  * Mistake tracking, stored in this browser (localStorage).
  *
- * Every graded answer (quiz, fill-in, typed flashcard) is recorded per item, keyed by its Chinese.
- * An item is on the mistakes list once you got it wrong at least once and your score for it
- * is 75% or lower; it drops off as soon as you get it right more than 75% of the time.
+ * Every graded answer (quiz, fill-in, typed flashcard, games) is recorded per item, keyed by its
+ * Chinese. The mistakes list works like flashcard boxes with growing gaps (spaced repetition):
+ *   - A wrong answer puts the item in box 0, and it's due again in a minute.
+ *   - A right answer moves it one box up, but only once it was due: right three times in the same
+ *     minute doesn't count three times. Each box waits longer before the next review:
+ *       box 1: 10 minutes · box 2: 1 day · box 3: 3 days · box 4: 1 week · box 5: 3 weeks · box 6: 2 months
+ *   - An item you ever got wrong is on the mistakes list until it reaches box 3 (LEARNED): right
+ *     after 10 minutes, and again a day later. A new mistake starts it over.
+ * Records from before the boxes get one from their old score (more than 75% right = learned).
  *
  * Lesson pages load this before their own script; the mistakes page reads the list back as a
  * lesson (Progress.asLesson) so the normal Browse / Flashcards / Quiz / Fill in modes work on it.
@@ -11,7 +17,9 @@
 (function () {
   const KEY = "chinesePractice.mistakes.v1";
   const ROOT = new URL(".", document.currentScript.src);
-  const THRESHOLD = 0.75;
+  const LEARNED = 3;
+  const MIN = 60e3, DAY = 864e5;
+  const INTERVALS = [MIN, 10 * MIN, DAY, 3 * DAY, 7 * DAY, 21 * DAY, 60 * DAY]; // wait after reaching box i
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
@@ -33,9 +41,18 @@
     const n = rec.right + rec.wrong;
     return n ? rec.right / n : 1;
   }
-  function isMistake(rec) {
-    return rec.wrong > 0 && score(rec) <= THRESHOLD;
+  function boxOf(rec) {
+    if (typeof rec.box === "number") return rec.box;
+    if (!rec.wrong) return Math.min(rec.right, LEARNED);
+    return score(rec) > 0.75 ? LEARNED : 0; // the old rule, for records from before the boxes
   }
+  function dueOf(rec) {
+    return typeof rec.due === "number" ? rec.due : (rec.last || 0) + INTERVALS[boxOf(rec)];
+  }
+  function isMistake(rec) {
+    return rec.wrong > 0 && boxOf(rec) < LEARNED;
+  }
+  const isDue = rec => Date.now() >= dueOf(rec);
 
   /**
    * Record one graded answer. `item` is {zh, py, en}; `section` (optional) is the topic it came from,
@@ -67,16 +84,28 @@
     }
     rec.py = rec.py || item.py || "";
     rec.en = rec.en || item.en || "";
-    if (correct) rec.right++; else rec.wrong++;
-    rec.last = Date.now();
+    const now = Date.now(), box = boxOf(rec), due = dueOf(rec);
+    if (correct) {
+      rec.right++;
+      if (box === 0 || now >= due) { rec.box = Math.min(INTERVALS.length - 1, box + 1); rec.due = now + INTERVALS[rec.box]; }
+      else { rec.box = box; rec.due = due; } // early: right, but not a step up
+    } else {
+      rec.wrong++;
+      rec.box = 0;
+      rec.due = now + INTERVALS[0];
+    }
+    rec.last = now;
     all[item.zh] = rec;
     save(all);
   }
 
+  /** The mistakes: the ones due for review first (longest overdue first), then the lowest box. */
   function list() {
     return Object.values(load()).filter(isMistake)
-      .sort((a, b) => score(a) - score(b) || (b.last || 0) - (a.last || 0));
+      .sort((a, b) => isDue(b) - isDue(a) || (isDue(a) ? dueOf(a) - dueOf(b) : boxOf(a) - boxOf(b) || dueOf(a) - dueOf(b)));
   }
+  /** Mistakes that are due for review now. */
+  function due() { return list().filter(isDue); }
 
   /** The mistakes as lesson JSON: one practice section per source lesson, worst first. */
   function asLesson() {
@@ -93,7 +122,7 @@
     return {
       title: "错题 · Mistakes",
       subtitle: items.length
-        ? `${items.length} item${items.length > 1 ? "s" : ""} you often get wrong · an item leaves the list once you get it right more than 75% of the time`
+        ? `${items.length} item${items.length > 1 ? "s" : ""} to learn · an item leaves the list once you get it right 10 minutes later and again the next day`
         : "No mistakes yet — answer quiz, fill-in or typed flashcard questions and the ones you get wrong will collect here.",
       data: [...groups].map(([topic, its]) => ({ topic, items: its })),
     };
@@ -119,7 +148,8 @@
   /** Per-item stats for display: "2 / 5 right". */
   function stats(zh) {
     const r = load()[zh];
-    return r ? { right: r.right, wrong: r.wrong, pct: Math.round(score(r) * 100) } : null;
+    return r ? { right: r.right, wrong: r.wrong, pct: Math.round(score(r) * 100), box: boxOf(r), due: dueOf(r),
+      isDue: isDue(r), mistake: isMistake(r), known: r.right > 0 && !isMistake(r) } : null;
   }
 
   function count() { return list().length; }
@@ -198,31 +228,34 @@
     return html + `</div>`;
   }
 
-  /**
-   * How far an item is from leaving the mistakes list. You need more than 75% right, so with
-   * `wrong` mistakes you need 3 × wrong + 1 right answers in total.
-   * Returns null for items you never got wrong.
-   */
+  /** How far a mistake is from being learned: its box out of LEARNED. Null for items never wrong. */
   function progressOf(zh) {
     const r = load()[zh];
     if (!r || !r.wrong) return null;
-    const target = 3 * r.wrong + 1;
-    return { right: r.right, wrong: r.wrong, target, needed: Math.max(0, target - r.right), learned: !isMistake(r) };
+    const box = boxOf(r);
+    return { right: r.right, wrong: r.wrong, box, target: LEARNED, due: dueOf(r), isDue: isDue(r), learned: !isMistake(r) };
+  }
+
+  /** "in 10 minutes", "tomorrow", "in 3 days". */
+  function whenText(ms) {
+    if (ms <= 0) return "now";
+    if (ms < 90 * MIN) return `in ${Math.max(1, Math.round(ms / MIN))} min`;
+    if (ms < 20 * 3600e3) return `in ${Math.round(ms / 3600e3)} h`;
+    if (ms < 36 * 3600e3) return "tomorrow";
+    return `in ${Math.round(ms / DAY)} days`;
   }
 
   /** A small meter for the quiz / fill-in screen; empty for items you never got wrong. */
   function meterHtml(zh) {
     const p = progressOf(zh);
     if (!p) return "";
-    const done = Math.min(p.right, p.target);
-    const pct = Math.round(done / p.target * 100);
-    const segs = p.target <= 12
-      ? `<div class="pm-segs">${Array.from({ length: p.target }, (_, i) => `<span class="${i < done ? "on" : ""}"></span>`).join("")}</div>`
-      : `<div class="pm-bar"><span style="width:${pct}%"></span></div>`;
+    const done = Math.min(p.box, p.target);
+    const segs = `<div class="pm-segs">${Array.from({ length: p.target }, (_, i) => `<span class="${i < done ? "on" : ""}"></span>`).join("")}</div>`;
     const text = p.learned
-      ? "✓ Learned — off your mistakes list"
-      : `Mistake · ${p.needed}× more right to learn it`;
-    return `<div class="pmeter${p.learned ? " learned" : ""}" title="${p.right} right, ${p.wrong} wrong — you need more than 75% right">
+      ? `✓ Learned — next check ${whenText(p.due - Date.now())}`
+      : p.box === 0 ? "Mistake · get it right to start learning it"
+      : `Mistake · step ${p.box} of ${p.target} · next step ${whenText(p.due - Date.now())}`;
+    return `<div class="pmeter${p.learned ? " learned" : ""}" title="${p.right} right, ${p.wrong} wrong — learned once you get it right after 10 minutes and again a day later">
       <div class="pm-text"><span>${text}</span><span class="pm-count">${done} / ${p.target}</span></div>${segs}</div>`;
   }
 
@@ -256,5 +289,5 @@
   `;
   (document.head || document.documentElement).appendChild(style);
 
-  window.Progress = { record, list, asLesson, asLessonWithPool, stats, count, byLesson, progressOf, meterHtml, masteryOf, saveQuiz, chapter, level, masteryBarHtml, quizSummaryHtml, reset, THRESHOLD };
+  window.Progress = { record, list, due, asLesson, asLessonWithPool, stats, count, byLesson, progressOf, meterHtml, masteryOf, saveQuiz, chapter, level, masteryBarHtml, quizSummaryHtml, reset, LEARNED, INTERVALS, isMistakeRecord: isMistake };
 })();
