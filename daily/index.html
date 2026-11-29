@@ -170,6 +170,7 @@ function renderQuestion() {
     <div class="opts">${q.options.map((o, i) => `<button class="opt ${q.to}" data-i="${i}">${esc(o)}</button>`).join("")}</div>
     <div id="fb"></div></div>`;
   view.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.i)));
+  if (game.stored) api("show", { i: game.i }).catch(() => {}); // starts this question's clock
 }
 
 async function answer(choice) {
@@ -190,7 +191,6 @@ async function answer(choice) {
     <button class="btn" id="nx">${last ? "See your score" : "Next →"}</button></div>`;
   document.getElementById("pw").outerHTML = progHtml();
   const next = () => {
-    clearTimeout(game.auto);
     if (last) {
       game.finished = true;
       if (r.result) { renderResult(r.result); load(true); }
@@ -200,8 +200,7 @@ async function answer(choice) {
     game.i = game.qs.findIndex((q, i) => !game.answered[i]);
     renderQuestion();
   };
-  view.querySelector("#nx").onclick = next;
-  if (!last) game.auto = setTimeout(next, r.ok ? 1500 : 3000);
+  view.querySelector("#nx").onclick = next; // no automatic next: take your time to read
 }
 
 function renderResult(res) {

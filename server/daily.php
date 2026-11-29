@@ -30,9 +30,16 @@ function daily_table(): PDO
         finished_at REAL,
         answers     TEXT NOT NULL DEFAULT \'{}\', -- JSON {index: {c, ok, ms}}
         correct     INTEGER NOT NULL DEFAULT 0,
-        ms          INTEGER,                    -- total time, set when finished
+        ms          INTEGER,                    -- thinking time, set when finished: the sum of the ms per answer
+        shown       TEXT NOT NULL DEFAULT \'{}\', -- JSON {index: unix time the question was first shown}
         PRIMARY KEY (user_id, day, cls)
     )');
+    static $migrated = false;
+    if (!$migrated) { // tables from before the "shown" column
+        $migrated = true;
+        $cols = array_column($pdo->query('PRAGMA table_info(daily_attempts)')->fetchAll(), 'name');
+        if (!in_array('shown', $cols, true)) $pdo->exec("ALTER TABLE daily_attempts ADD COLUMN shown TEXT NOT NULL DEFAULT '{}'");
+    }
     return $pdo;
 }
 

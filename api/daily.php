@@ -3,7 +3,10 @@
  * Daily challenge API (see server/daily.php). POST JSON {a, cls, …}:
  *   today   → the day, today's and this week's leaderboard, and your state (played? streak?)
  *   start   → today's questions (without answers) and what you answered so far
+ *   show    {i}         → the question is on screen now (starts its clock)
  *   answer  {i, choice} → right?, the word; after the last one your result, rank and streak
+ * The time on the leaderboard is thinking time only: per question from when it was shown to the
+ * answer, so reading the explanation before pressing Next doesn't count.
  * Signed out you can play too, but nothing is stored.
  */
 require __DIR__ . '/../server/daily.php';
@@ -32,6 +35,7 @@ function attempt(?array $user, string $cls, string $day): ?array
     $a = $st->fetch();
     if (!$a) return null;
     $a['answers'] = json_decode($a['answers'] ?: '{}', true) ?: [];
+    $a['shown'] = json_decode($a['shown'] ?? '{}', true) ?: [];
     return $a;
 }
 
@@ -85,6 +89,15 @@ switch ((string)($in['a'] ?? '')) {
         }
         json_out(['questions' => array_map('daily_public', $qs, array_keys($qs)), 'answered' => (object)$answered, 'stored' => (bool)$user]);
 
+    case 'show':
+        $i = (int)($in['i'] ?? -1);
+        $a = attempt($user, $cls, $day);
+        if (!$a || $a['finished_at'] || !isset($qs[$i]) || isset($a['shown'][(string)$i])) json_out(['ok' => true]);
+        $a['shown'][(string)$i] = microtime(true);
+        daily_table()->prepare('UPDATE daily_attempts SET shown = ? WHERE user_id = ? AND day = ? AND cls = ?')
+            ->execute([json_encode($a['shown'], JSON_FORCE_OBJECT), $user['id'], $day, $cls]);
+        json_out(['ok' => true]);
+
     case 'answer':
         $i = (int)($in['i'] ?? -1);
         if (!isset($qs[$i])) json_out(['error' => 'no such question'], 400);
@@ -98,12 +111,15 @@ switch ((string)($in['a'] ?? '')) {
             if ($a['finished_at']) json_out(['error' => 'Already finished.', 'result' => result_out($a, $user, $cls, $day)], 409);
             $answers = $a['answers'];
             if (isset($answers[(string)$i])) json_out($out + ['dupe' => true, 'okBefore' => $answers[(string)$i]['ok']]);
-            $answers[(string)$i] = ['c' => $choice, 'ok' => $ok, 'ms' => (int)round((microtime(true) - $a['started_at']) * 1000)];
+            // This question's clock: from when it was shown (or, without that, the previous answer / the start).
+            $now = microtime(true);
+            $from = $a['shown'][(string)$i] ?? max([(float)$a['started_at'], ...array_map(fn($x) => (float)($x['at'] ?? 0), $answers)]);
+            $answers[(string)$i] = ['c' => $choice, 'ok' => $ok, 'ms' => (int)round(min(600, max(0, $now - $from)) * 1000), 'at' => $now];
             $correct = count(array_filter($answers, fn($x) => $x['ok']));
             $done = count($answers) >= count($qs);
             daily_table()->prepare('UPDATE daily_attempts SET answers = ?, correct = ?, finished_at = ?, ms = ? WHERE user_id = ? AND day = ? AND cls = ?')
-                ->execute([json_encode($answers, JSON_FORCE_OBJECT), $correct, $done ? microtime(true) : null,
-                    $done ? (int)round((microtime(true) - $a['started_at']) * 1000) : null, $user['id'], $day, $cls]);
+                ->execute([json_encode($answers, JSON_FORCE_OBJECT), $correct, $done ? $now : null,
+                    $done ? array_sum(array_map(fn($x) => (int)$x['ms'], $answers)) : null, $user['id'], $day, $cls]);
             if ($done) $out['result'] = result_out(attempt($user, $cls, $day), $user, $cls, $day);
         }
         json_out($out);
