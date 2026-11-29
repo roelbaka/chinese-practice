@@ -160,7 +160,6 @@
       const ok = state.placed.map(k => p.pool[k].zh).join("") === p.words.map(w => w.zh).join("");
       if (ok) state.score++;
       try { if (window.Progress) Progress.record(p.item, ok, "连词成句 · Build"); } catch (e) {}
-      if (ok && typeof speak === "function") speak(p.words.map(w => w.zh).join(""));
       rerender();
     };
     app.querySelectorAll("[data-pool]").forEach(b => b.onclick = () => {

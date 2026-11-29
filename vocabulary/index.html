@@ -49,7 +49,8 @@
   .prompt.gap .blank { color: var(--accent); }
   .hint { color: var(--english); margin: -.6rem 0 1rem; }
   .hint.big { font-size: 1.25rem; margin: .5rem 0 1rem; }
-  .hear { font-size: 2.6rem; width: 6rem; height: 6rem; border-radius: 50%; border: 2px solid var(--accent); background: transparent; color: var(--text); cursor: pointer; }
+  .say { font-size: 1rem; vertical-align: middle; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+  .say:hover { border-color: var(--accent); }
   .opts { display: grid; gap: .6rem; }
   .opt { font: inherit; font-size: 1.15rem; padding: .95rem 1rem; border-radius: 14px; cursor: pointer; background: var(--bg); color: var(--text); border: 1px solid var(--border); position: relative; }
   .opt:hover { border-color: var(--accent); }
@@ -104,7 +105,7 @@
 <script src="../build.js"></script>
 <script>
 /*
- * Vocabulary: endless practice of the HSK 1–3 words.
+ * Vocabulary: endless practice of the HSK 1–3 words. Silent: nothing is read out unless you tap 🔊.
  *
  * The words of all 50 HSK lessons, in course order, make one ladder (easy → hard). Your level is a
  * position on that ladder, estimated like a chess rating: a right answer on a word above your level
@@ -126,7 +127,7 @@ const JUMP_CHANCE = 0.1;
 const MISTAKE_CHANCE = 0.22;
 const ASK = {
   zh_en: "What does it mean?", zh_py: "Choose the pinyin", en_zh: "Choose the character", en_py: "Choose the pinyin",
-  zh_tone: "Choose the right tones", au_zh: "Listen — which word is it?", au_en: "Listen — what does it mean?",
+  zh_tone: "Choose the right tones",
   gap: "Fill the gap", order: "Put the words in order",
 };
 
@@ -286,8 +287,8 @@ function distractors(w, field, sameLength = false) {
 
 function makeQuestion({ w, why }) {
   const fresh = !Progress.stats(w.zh);
-  const types = fresh ? ["zh_en", "zh_en", "en_zh", "au_en"]
-    : ["zh_en", "zh_py", "en_zh", "en_py", "zh_tone", "au_zh", "au_en", "gap", "gap", "order"];
+  const types = fresh ? ["zh_en", "zh_en", "en_zh"]
+    : ["zh_en", "zh_py", "en_zh", "en_py", "zh_tone", "gap", "gap", "order"];
   let type = pickOne(types);
   const l = lessonOf(w);
 
@@ -320,8 +321,8 @@ function makeQuestion({ w, why }) {
     if (v.length) return { type, w, why, prompt: w.zh, from: "zh", to: "py", options: shuffle([w.py, ...v]), right: w.py };
     type = "zh_py";
   }
-  const [from, to] = { zh_en: ["zh", "en"], zh_py: ["zh", "py"], en_zh: ["en", "zh"], en_py: ["en", "py"], au_zh: ["au", "zh"], au_en: ["au", "en"] }[type];
-  return { type, w, why, from, to, prompt: from === "au" ? w.zh : w[from], options: shuffle([w[to], ...distractors(w, to, to === "zh")]), right: w[to] };
+  const [from, to] = { zh_en: ["zh", "en"], zh_py: ["zh", "py"], en_zh: ["en", "zh"], en_py: ["en", "py"] }[type];
+  return { type, w, why, from, to, prompt: w[from], options: shuffle([w[to], ...distractors(w, to, to === "zh")]), right: w[to] };
 }
 
 // ---------- the level ----------
@@ -363,7 +364,6 @@ function headerHtml() {
 }
 
 function promptHtml(q) {
-  if (q.from === "au") return `<div class="prompt"><button type="button" class="hear" data-say="${esc(q.prompt)}" aria-label="Play again">🔊</button></div>`;
   if (q.type === "gap") return `<div class="prompt gap">${esc(q.prompt).replace("＿＿", `<span class="blank">＿＿</span>`)}</div><div class="hint">${esc(q.en)}</div>`;
   if (q.type === "order") return `<div class="hint big">${esc(q.en)}</div>`;
   return `<div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>`;
@@ -403,7 +403,6 @@ function render() {
     app.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(b));
   }
   wireFoot();
-  if (q.from === "au") setTimeout(() => speak(q.prompt), 250);
 }
 
 function choose(btn) {
@@ -425,7 +424,6 @@ function finish(ok, chose) {
   session[ok ? "right" : "wrong"]++;
   session.streak = ok ? session.streak + 1 : 0;
   if (!ok) again = again.filter(a => a.zh !== w.zh).concat({ zh: w.zh, due: st.answered + 3 + rnd(3) });
-  speak(q.sentence ? q.sentence.zh : w.zh);
 
   const m = Progress.masteryOf(words.slice(l.start, l.end));
   const chosen = chose && byZh.get(chose) && chose !== w.zh ? byZh.get(chose) : null;
@@ -436,7 +434,7 @@ function finish(ok, chose) {
   }
   app.querySelector("#fb").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}">
     <div class="verdict">${ok ? "✓ Right" : "✗ Not quite"}</div>
-    <div class="w-zh">${esc(w.zh)}</div><div class="w-py">${esc(w.py)}</div><div class="w-en">${esc(w.en)}</div>
+    <div class="w-zh">${esc(w.zh)} <button type="button" class="say" data-say="${esc(w.zh)}" aria-label="Hear it">🔊</button></div><div class="w-py">${esc(w.py)}</div><div class="w-en">${esc(w.en)}</div>
     ${sent}
     ${chosen ? `<div class="chose">You chose ${esc(chosen.zh)} · ${esc(chosen.py)} · ${esc(chosen.en)}</div>` : chose ? `<div class="chose">You chose ${esc(chose)}</div>` : ""}
     <a class="from" href="../${w.dir}/lesson.html?id=${encodeURIComponent(w.id)}">${esc(w.level)} · ${esc(w.num)} ${esc(w.title)} — ${m.known} of ${m.total} words known

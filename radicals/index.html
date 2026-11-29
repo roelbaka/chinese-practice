@@ -165,7 +165,6 @@ function renderHunt() {
     if (c.state === "hit") return;
     if (c.yes) {
       c.state = "hit";
-      if (typeof speak === "function") speak(c.w.zh);
       if (hunt.cells.every(x => !x.yes || x.state === "hit")) finish();
       renderHunt();
     } else {

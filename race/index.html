@@ -336,12 +336,11 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-say]
 
 /** The question itself: the word, a play button (listening), the sentence with a gap, or the meaning. */
 function promptHtml(q) {
-  if (q.from === "au") return `<div class="prompt"><button type="button" class="hear" data-say="${esc(q.prompt)}" aria-label="Play again">🔊</button></div>`;
+  if (q.from === "au") return `<div class="prompt"><button type="button" class="hear" data-say="${esc(q.prompt)}" aria-label="Play the word">🔊</button><div class="hint" style="margin:.6rem 0 0">Tap to hear the word</div></div>`;
   if (q.type === "gap") return `<div class="prompt gap">${esc(q.prompt).replace("＿＿", `<span class="blank">＿＿</span>`)}</div><div class="hint">${esc(q.en)}</div>`;
   if (q.type === "order") return `<div class="hint big">${esc(q.en)}</div>`;
   return `<div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>`;
 }
-const autoSay = q => { if (q && q.from === "au") setTimeout(() => speak(q.prompt), 250); };
 
 /** Build the sentence: tap the words into the line; tap one in the line to put it back. */
 function builderHtml(q) {
@@ -723,7 +722,6 @@ function renderQuestion(s) {
     <div class="others"><h3>Everyone</h3><div id="lanes">${lanesHtml(others, s.target, me.pid)}</div></div>`;
   if (q.type === "order") wireBuilder(view, q.tiles.length, order => answer(-1, null, order));
   view.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.i), b));
-  autoSay(q);
 }
 
 async function answer(i, btn, order = null) {
@@ -744,7 +742,6 @@ async function answer(i, btn, order = null) {
     view.querySelectorAll(".opt").forEach(b => { if (b.textContent === rightText) b.classList.add("right"); });
   }
   view.querySelector("#bline")?.classList.add(r.right ? "ok" : "bad");
-  if (q.type === "order" || q.from === "au" || r.right) speak(r.word.zh);
   try { Progress.record({ zh: r.word.zh, py: r.word.py, en: r.word.en }, r.right, "比赛 · Word race"); } catch (e) {}
   view.querySelector(".opts")?.classList.add("answered");
   play.streak = r.streak;
@@ -913,10 +910,7 @@ function renderHostSpeed(s) {
       <div class="hostnext"><span></span><button class="btn primary" id="hnext">${last ? "Final results 🏆" : "Next question →"}</button></div>`;
   }
   view.querySelector("#hnext").onclick = async () => { await api("next", { c: code, host: hostToken }); speedKey = ""; tick(); };
-  if (s.phase === "question" && s.answered === 0 && saidFor !== s.round + ":" + s.qi) { saidFor = s.round + ":" + s.qi; autoSay(q); }
-  else if (s.phase !== "question" && s.reveal?.word) { if (saidFor !== "r" + s.round + ":" + s.qi) { saidFor = "r" + s.round + ":" + s.qi; speak(s.reveal.word.zh); } }
 }
-let saidFor = "";
 
 let speedPlayKey = "", recorded = {};
 function renderPlayerSpeed(s) {

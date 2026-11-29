@@ -1,6 +1,6 @@
 /*
- * 🎭 Role play: act out a dialogue. Pick a speaker; the page plays the other part (shown and read
- * aloud) and when it's your turn you pick your line from three. Started from the "Role play" button
+ * 🎭 Role play: act out a dialogue. Pick a speaker; the page plays the other part (shown, and read
+ * aloud only when you tap ▶) and when it's your turn you pick your line from three. Started from the "Role play" button
  * on a conversation in Browse (lesson pages): RolePlay.start(container, section, { onClose }).
  */
 (function () {
@@ -109,10 +109,9 @@
       }
       const line = lines[pos];
       if (line.who !== me) {
-        // the other part: show it, read it, move on after a pause that fits the line
+        // the other part: show it (▶ on the bubble reads it out), move on after a pause that fits the line
         box.innerHTML = html + bubble(line, false, true) + `<div class="rp-thinking">…</div>`;
         wire();
-        say(line.zh);
         pos++;
         timer = setTimeout(() => play(), 900 + [...line.zh].length * 230);
         return;
@@ -137,7 +136,6 @@
         if (o.zh === line.zh) {
           if (firstTry) right++;
           try { if (window.Progress) Progress.record(line.item, firstTry, "🎭 Role play"); } catch (e) {}
-          say(line.zh);
           pos++;
           play(pos - 1);
         } else {
