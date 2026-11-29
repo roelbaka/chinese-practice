@@ -445,10 +445,8 @@ function finish(ok, chose) {
     <button class="btn" id="next">Next →</button></div>`;
   app.querySelector(".panel").outerHTML = headerHtml();
   app.querySelector("#next").onclick = next;
-  if (ok) timer = setTimeout(next, q.sentence ? 2600 : 1500);
 }
-let timer = null;
-function next() { clearTimeout(timer); render(); }
+function next() { render(); }
 
 document.addEventListener("keydown", e => {
   if (e.target.closest("select, input")) return;
