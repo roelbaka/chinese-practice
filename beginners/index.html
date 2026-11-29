@@ -85,6 +85,15 @@
     display: inline-block; margin-left: .6rem; padding: .1rem .55rem; border-radius: 999px;
     background: #f44336; color: #fff; font-size: .75rem; vertical-align: middle; white-space: nowrap;
   }
+  .daily-link {
+    display: flex; align-items: center; gap: .8rem; margin: 0 auto 1rem; max-width: 700px; padding: .9rem 1.1rem;
+    border-radius: 14px; background: linear-gradient(135deg, #ff9a3c, #e8590c); color: #fff; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(232, 89, 12, .25); transition: transform .15s;
+  }
+  .daily-link:hover { transform: translateY(-2px); }
+  .daily-link .ic { font-size: 1.7rem; }
+  .daily-link .tx { flex: 1; display: grid; }
+  .daily-link small { opacity: .9; font-size: .82rem; }
 </style>
 </head>
 <body>
@@ -93,6 +102,7 @@
   <h1>初级班 <span>Beginners</span></h1>
   <p>汉语会话301句 · Conversational Chinese 301 (Lessons 1–20)</p>
 </header>
+<a href="../daily/?class=beginners" class="daily-link"><span class="ic">🔥</span><span class="tx"><b>Daily challenge · Beginners</b><small>10 questions from your lessons, the same for the whole class today</small></span><span>&rarr;</span></a>
 <div class="lessons">
   <a href="lesson.html?id=words" class="book-card">
     <div><h3>全书生词 · All words</h3><p>Practise the vocabulary of the whole book — flashcards, quiz or fill-in, per lesson or all at once</p></div>

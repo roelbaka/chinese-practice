@@ -86,7 +86,14 @@ const CLASSES = [["beginners", "Beginners"], ["improvers", "Improvers"], ["hsk1"
 const ASK = { py: "Choose the pinyin", en: "Choose the meaning", zh: "Choose the character" };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const view = document.getElementById("view"), boards = document.getElementById("boards");
-let cls = (() => { try { return localStorage.getItem("dailyClass") || "hsk1"; } catch (e) { return "hsk1"; } })();
+// A direct link picks the class: /daily/?class=beginners (also improvers, hsk1, hsk2, hsk3).
+// Otherwise the class you chose last time. The address always shows the class, so it can be shared.
+const linked = new URLSearchParams(location.search).get("class");
+let cls = CLASSES.some(([k]) => k === linked) ? linked
+  : (() => { try { return localStorage.getItem("dailyClass") || "hsk1"; } catch (e) { return "hsk1"; } })();
+try { localStorage.setItem("dailyClass", cls); } catch (e) {}
+const showClassInUrl = () => history.replaceState(null, "", `?class=${cls}${location.hash}`);
+showClassInUrl();
 let today = null, game = null, boardTab = "day";
 
 async function api(a, body = {}) {
@@ -104,6 +111,7 @@ function renderClasses() {
     if (game && !game.finished && Object.keys(game.answered).length && !confirm("Leave this challenge? You can finish it later today.")) return;
     cls = b.dataset.c;
     try { localStorage.setItem("dailyClass", cls); } catch (e) {}
+    showClassInUrl();
     game = null;
     load();
   });
@@ -118,7 +126,7 @@ function renderBoards() {
       <span>${esc(r.name)}${r.me ? " (you)" : ""}${boardTab === "week" ? ` <span class="t">· ${r.days} ${r.days === 1 ? "day" : "days"}</span>` : ""}</span>
       <span class="t">${fmtTime(r.ms)}</span><span class="pts">${r.right}${boardTab === "day" ? "/10" : ""}</span></div>`).join("")}</div>`
       : `<div class="empty">Nobody yet${boardTab === "day" ? " today" : " this week"} — be the first!</div>`}
-    ${today.you.signedIn ? "" : `<p class="muted" style="margin-top:.7rem;font-size:.85rem"><a class="signin" href="/auth/login?return=${encodeURIComponent("/daily/")}">Sign in</a> to get on the leaderboard and keep a streak.</p>`}</div>`;
+    ${today.you.signedIn ? "" : `<p class="muted" style="margin-top:.7rem;font-size:.85rem"><a class="signin" href="/auth/login?return=${encodeURIComponent("/daily/?class=" + cls)}">Sign in</a> to get on the leaderboard and keep a streak.</p>`}</div>`;
   boards.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { boardTab = b.dataset.t; renderBoards(); });
 }
 
@@ -201,7 +209,7 @@ function renderResult(res) {
   const msg = pct === 1 ? "Perfect! 完美！" : pct >= .8 ? "Great job! 很好！" : pct >= .5 ? "Not bad! 不错！" : "Keep practising! 加油！";
   view.innerHTML = `<div class="panel score"><div class="muted">Today's challenge · ${esc(today ? today.clsName : "")}</div>
     <div class="num">${res.right}<small> / ${res.count || 10}</small></div><div class="big">${msg}</div>
-    ${res.anonymous ? `<p class="muted" style="margin-top:.6rem"><a class="signin" href="/auth/login?return=${encodeURIComponent("/daily/")}">Sign in</a> to save your score, join the leaderboard and start a streak.</p>`
+    ${res.anonymous ? `<p class="muted" style="margin-top:.6rem"><a class="signin" href="/auth/login?return=${encodeURIComponent("/daily/?class=" + cls)}">Sign in</a> to save your score, join the leaderboard and start a streak.</p>`
       : `<p class="muted" style="margin-top:.4rem">${fmtTime(res.ms)} · place ${res.rank} of ${res.of} today</p>
          ${res.streak ? `<span class="streak">🔥 ${res.streak} ${res.streak === 1 ? "day" : "days"} in a row</span>` : ""}
          <p class="muted" style="margin-top:.8rem">New questions tomorrow.</p>`}
