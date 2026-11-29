@@ -1,7 +1,7 @@
 <?php
 /*
  * Word race API (see server/race.php). All calls: POST JSON {a: action, …}, or GET ?a=state&c=CODE.
- *   create  {dir, lesson, target, mix:{zh_py,zh_en,en_zh,en_py,zh_tone}}  → {code, host}
+ *   create  {dir, lesson, target, mix:{type: %, …}, teams?, sents?:[{zh,py,en,tiles,tpy}]}  → {code, host}
  *   join    {c, name}                                            → {pid, token}
  *   start   {c, host}          restart {c, host}
  *   state   {c, pid?, token?}  → race, standings, and your question when you're playing
@@ -12,6 +12,8 @@
  * the right answer, how many chose each option and the scores. The starter moves on with
  *   next    {c, host}           (question → reveal → next question … → finished)
  * and in a speed round `answer` takes n = the question number (qi) and only says it was received.
+ * For a sentence to put in order, `answer` takes order (the shown words by index) instead of choice.
+ * With teams: true players are put in two teams; state carries the team standings.
  */
 require __DIR__ . '/../server/race.php';
 
@@ -36,6 +38,9 @@ if ($action === 'create' && $method === 'POST') {
     $mix = [];
     foreach (RACE_TYPES as $t) $mix[$t] = max(0, min(100, (int)($in['mix'][$t] ?? 0)));
     if (array_sum($mix) !== 100) json_out(['error' => 'The question mix must add up to 100%.'], 400);
+    $sents = race_clean_sentences($in['sents'] ?? []);
+    $sentencePct = array_sum(array_map(fn($t) => $mix[$t], RACE_SENTENCE_TYPES));
+    if ($sentencePct === 100 && !$sents) json_out(['error' => 'This lesson has no sentences for “fill the gap” or “build the sentence”. Pick another lesson or add word questions.'], 400);
     $meta = [
         'code' => race_new_code(),
         'host' => bin2hex(random_bytes(16)),
@@ -45,6 +50,8 @@ if ($action === 'create' && $method === 'POST') {
         'words' => $found['words'],
         'target' => $target,
         'mix' => $mix,
+        'sents' => $sents,
+        'teams' => !empty($in['teams']) ? 2 : 0,
         'mode' => $mode,
         'count' => max(3, min(30, (int)($in['count'] ?? 10))),
         'seconds' => max(5, min(60, (int)($in['seconds'] ?? 15))),
@@ -91,6 +98,8 @@ switch ($action) {
             'streak' => 0, 'best' => 0, 'right' => 0, 'wrong' => 0, 'round' => $meta['round'],
             'q' => race_new_question($meta, null),
         ];
+        if (!empty($meta['teams'])) $p['team'] = race_pick_team($players);
+        if (($meta['mode'] ?? '') === 'speed') { $p['score'] = 0; $p['ans'] = new stdClass(); }
         race_save_player($code, $pid, $p);
         json_out(['pid' => $pid, 'token' => $p['token']]);
 
@@ -138,6 +147,10 @@ switch ($action) {
             $players = race_players($code);
             $top = null;
             foreach ($players as $pid => $p) if ($top === null || ($p['score'] ?? 0) > ($players[$top]['score'] ?? 0)) $top = $pid;
+            if (!empty($meta['teams'])) {
+                $ts = race_team_standings($meta, $players);
+                $top = 'team:' . ($ts[1]['score'] > $ts[0]['score'] ? 1 : 0);
+            }
             $meta['winner'] = $top;
             if ($top !== null) {
                 try { race_record_result($meta, $players, $top); } catch (Throwable $e) { error_log('race result: ' . $e->getMessage()); }
@@ -166,7 +179,9 @@ switch ($action) {
             'round' => $meta['round'],
             'winner' => $meta['winner'] ?? null,
             'players' => race_public_players($players),
+            'sentences' => count($meta['sents'] ?? []),
         ];
+        if (!empty($meta['teams'])) $out['teams'] = race_team_standings($meta, $players);
         $pid = (string)($in['pid'] ?? '');
         $isYou = $pid !== '' && isset($players[$pid]) && hash_equals($players[$pid]['token'], (string)($in['token'] ?? ''));
         if (($meta['mode'] ?? '') === 'speed') {
@@ -181,12 +196,14 @@ switch ($action) {
                 $out['question'] = race_public_question($meta, $q);
                 $out['answered'] = count(array_filter($players, fn($p) => isset($p['ans'][$qi])));
                 if ($meta['phase'] === 'reveal') {
-                    $counts = array_fill(0, count($out['question']['options']), 0);
+                    $counts = array_fill(0, max(2, count($out['question']['options'])), 0);
                     foreach ($players as $p) {
-                        $c = $p['ans'][$qi]['c'] ?? -1;
+                        if (!isset($p['ans'][$qi])) continue;
+                        // order: [right, wrong]
+                        $c = $q['type'] === 'order' ? ($p['ans'][$qi]['ok'] ? 0 : 1) : ($p['ans'][$qi]['c'] ?? -1);
                         if (isset($counts[$c])) $counts[$c]++;
                     }
-                    $out['reveal'] = ['right' => race_right_index($q), 'word' => $meta['words'][$q['w']], 'counts' => $counts];
+                    $out['reveal'] = ['right' => $q['type'] === 'order' ? -1 : race_right_index($q), 'word' => race_answer_word($meta, $q), 'counts' => $counts];
                     $last = [];
                     foreach ($players as $id => $p) $last[$id] = $p['ans'][$qi]['p'] ?? 0;
                     foreach ($out['players'] as &$row) $row['last'] = $last[$row['id']] ?? 0;
@@ -215,7 +232,7 @@ switch ($action) {
             if ($elapsed > $meta['seconds'] + 1) json_out(['late' => true]); // 1 s grace for slow phones
             $choice = (int)($in['choice'] ?? -1);
             $q = $meta['qs'][$qi];
-            $ok = race_is_right($q, $choice);
+            $ok = race_is_right($q, $choice, $meta, (array)($in['order'] ?? []));
             $pts = $ok ? speed_points($elapsed, $meta['seconds']) : 0;
             $ans[(string)$qi] = ['c' => $choice, 'ok' => $ok, 'ms' => (int)round($elapsed * 1000), 'p' => $pts];
             $p['ans'] = $ans;
@@ -231,7 +248,7 @@ switch ($action) {
             json_out(['stale' => true, 'question' => race_public_question($meta, $q), 'streak' => $p['streak']]);
         }
         $choice = (int)($in['choice'] ?? -1);
-        $right = race_is_right($q, $choice);
+        $right = race_is_right($q, $choice, $meta, (array)($in['order'] ?? []));
         if ($right) {
             $p['streak']++;
             $p['right']++;
@@ -244,22 +261,31 @@ switch ($action) {
         race_save_player($code, $pid, $p);
 
         $won = false;
-        if ($p['streak'] >= $meta['target'] && redis()->setnx(race_key($code, 'winner'), $pid)) {
+        $winnerId = $pid;
+        $reached = $p['streak'] >= $meta['target'];
+        $team = null;
+        if (!empty($meta['teams'])) { // teams: the team's points count, not your streak
+            $winnerId = 'team:' . (int)($p['team'] ?? 0);
+            $team = race_team_standings($meta, race_players($code))[(int)($p['team'] ?? 0)];
+            $reached = $team['points'] >= $team['goal'];
+        }
+        if ($reached && redis()->setnx(race_key($code, 'winner'), $winnerId)) {
             redis()->expire(race_key($code, 'winner'), RACE_TTL);
             $meta['status'] = 'finished';
-            $meta['winner'] = $pid;
+            $meta['winner'] = $winnerId;
             $meta['finishedAt'] = time();
             race_save_meta($meta);
             $won = true;
-            try { race_record_result($meta, race_players($code), $pid); } catch (Throwable $e) { error_log('race result: ' . $e->getMessage()); }
+            try { race_record_result($meta, race_players($code), $winnerId); } catch (Throwable $e) { error_log('race result: ' . $e->getMessage()); }
         }
-        $word = $meta['words'][$q['w']];
-        $chosen = isset($q['t']) ? null : ($meta['words'][$q['o'][$choice] ?? $q['w']] ?? $word);
+        $word = race_answer_word($meta, $q);
+        $chosen = isset($q['t']) || isset($q['s']) ? null : ($meta['words'][$q['o'][$choice] ?? $q['w']] ?? $word);
         json_out([
             'right' => $right,
             'word' => $word,
             'chosen' => $right ? null : $chosen,
             'chosenText' => !$right && isset($q['t']) ? ($q['t'][$choice] ?? null) : null,
+            'team' => $team,
             'streak' => $p['streak'],
             'won' => $won,
             'status' => $meta['status'],

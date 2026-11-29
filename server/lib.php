@@ -20,6 +20,7 @@ const SYNC_KEYS = [
     'journalTrack',
     'homeworkClass',
     'theme',
+    'chinesePractice.vocab.v1',
 ];
 const MAX_VALUE_BYTES = 2_000_000;
 const SESSION_NAME = 'xuexi_sid';

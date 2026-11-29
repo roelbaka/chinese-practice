@@ -8,9 +8,8 @@
  *      #grammar-2    the 2nd section in that category
  *    Lesson pages must load this file before their own script (no `defer`) to use it.
  *
- * 2. The hamburger menu: a full-screen overlay listing every class, its lessons, and per lesson
- *    the categories and sections (linking to the anchors above). Lesson lists are read from each
- *    class's index.html (.lesson-card links), sections from the lesson's JSON, so nothing goes stale.
+ * 2. The menu: a full-screen overlay with big tiles (Daily, mistakes, journal, homework), Games
+ *    and Vocabulary, and the classes (each links to its class page, which lists the lessons).
  *
  * 0. Before all that: the redirect from GitHub Pages to xuexi.nl, and window.Account, which keeps
  *    the progress on the server for signed-in users (see "0b" below and server/lib.php).
@@ -21,7 +20,7 @@
   // carried along in the URL fragment, which is never sent to a server. xuexi.nl adds the keys it
   // does not have yet and puts the original #anchor back.
   const SITE = "https://xuexi.nl";
-  const KEYS = ["chinesePractice.mistakes.v1", "chinesePractice.chapters.v1", "quizShowPinyin", "journalTrack", "homeworkClass", "theme"];
+  const KEYS = ["chinesePractice.mistakes.v1", "chinesePractice.chapters.v1", "quizShowPinyin", "journalTrack", "homeworkClass", "theme", "chinesePractice.vocab.v1"];
   const XFER = "#xfer=";
 
   if (location.hostname === "roelbaka.github.io") {
@@ -275,12 +274,7 @@
 
   const here = new URL(location.href);
   const currentDir = CLASSES.find(c => here.pathname.includes(`/${c.dir}/`))?.dir || null;
-  const currentId = here.searchParams.get("id");
-  const lessonCache = {};
-  const sectionCache = {};
-  let openDir = currentDir;
   const DAILY_CLASSES = ["beginners", "improvers", "hsk1", "hsk2", "hsk3"];
-  let openLesson = currentId;
 
   const css = `
     .snav-btn {
@@ -416,41 +410,18 @@
     .snav-close:hover { border-color: var(--accent, #e94560); }
     .snav-body { flex: 1; overflow-y: auto; padding: 1rem; }
     .snav-inner { max-width: 720px; margin: 0 auto; }
-    .snav-class { border: 1px solid var(--border, #2a2a4a); border-radius: 12px; margin-bottom: .75rem; overflow: hidden; }
-    .snav-head {
-      width: 100%; display: flex; align-items: center; gap: .6rem; padding: 1rem 1.1rem; cursor: pointer;
-      background: var(--card, #1a1a2e); color: var(--text, #eee); border: 0; font-family: inherit; font-size: 1.1rem; text-align: left;
+    .snav-class {
+      display: flex; align-items: center; gap: .6rem; padding: 1rem 1.1rem; margin-bottom: .6rem; border-radius: 12px;
+      background: var(--card, #1a1a2e); color: var(--text, #eee); border: 1px solid var(--border, #2a2a4a); font-size: 1.1rem; text-decoration: none;
     }
-    .snav-head:hover { background: var(--card-hover, #222244); }
-    .snav-head .en { color: var(--text-muted, #999); font-size: .9rem; }
-    .chev { margin-left: auto; color: var(--text-muted, #999); transition: transform .2s; flex-shrink: 0; }
-    .snav-class.open > .snav-head .chev, .snav-lesson.open > .snav-row .chev { transform: rotate(90deg); }
-    .snav-class.current > .snav-head { box-shadow: inset 3px 0 0 var(--accent, #e94560); }
-    .snav-lessons { display: none; padding: .4rem; }
-    .snav-class.open > .snav-lessons { display: block; }
-    .snav-lessons a, .snav-row {
-      display: flex; align-items: baseline; gap: .75rem; padding: .6rem .75rem; border-radius: 8px;
-      color: var(--text, #eee); text-decoration: none; font-size: .95rem;
-    }
-    .snav-row { width: 100%; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; font-size: .95rem; }
-    .snav-lessons a:hover, .snav-row:hover { background: var(--card-hover, #222244); }
-    .snav-lesson.current > .snav-row { color: var(--accent, #e94560); }
-    .snav-lessons .num { color: var(--text-muted, #999); font-size: .75rem; min-width: 4.5rem; flex-shrink: 0; }
-    .snav-lessons .overview { color: var(--text-muted, #999); font-size: .85rem; }
-    .snav-sub { display: none; margin: 0 0 .5rem 5.25rem; padding-left: .6rem; border-left: 1px solid var(--border, #2a2a4a); }
-    .snav-lesson.open > .snav-sub { display: block; }
-    .snav-sub a { padding: .4rem .6rem; font-size: .88rem; }
-    .snav-sub a.all { font-weight: 600; }
-    .snav-sub a.sec { padding-left: 1.4rem; color: var(--text-muted, #bbb); font-size: .84rem; }
-    .snav-sub a.sec:hover { color: var(--text, #eee); }
-    .snav-sub a.here { background: var(--accent, #e94560); color: #fff; }
-    .snav-sub .cat { color: var(--text-muted, #999); font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; padding: .7rem .6rem .2rem; }
+    .snav-class:hover { background: var(--card-hover, #222244); border-color: var(--accent, #e94560); }
+    .snav-class .en { color: var(--text-muted, #999); font-size: .9rem; }
+    .snav-class.current { box-shadow: inset 3px 0 0 var(--accent, #e94560); }
+    .chev { margin-left: auto; color: var(--text-muted, #999); flex-shrink: 0; }
     .snav-msg { color: var(--text-muted, #999); padding: .6rem .75rem; font-size: .9rem; }
     body.snav-locked { overflow: hidden; }
     @media (max-width: 600px) {
       .snav-btn { top: .5rem; left: .5rem; width: 40px; height: 40px; }
-      .snav-lessons .num { min-width: 3.8rem; }
-      .snav-sub { margin-left: 1rem; }
     }
 
     /* ---- The pink bar along the top: menu left, logo in the middle, account + theme right ---- */
@@ -499,84 +470,6 @@
     return t.content.firstElementChild;
   }
 
-  function fetchText(url) {
-    return fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r; });
-  }
-
-  function loadLessons(dir) {
-    const base = new URL(`${dir}/`, ROOT);
-    lessonCache[dir] ??= fetchText(base).then(r => r.text()).then(html => {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      return [...doc.querySelectorAll("a.lesson-card")].map(a => {
-        const url = new URL(a.getAttribute("href"), base);
-        return {
-          href: url.href,
-          id: url.searchParams.get("id"),
-          title: a.querySelector("h3")?.textContent.trim() || a.textContent.trim(),
-          num: a.querySelector(".lesson-num")?.textContent.trim() || "",
-        };
-      });
-    });
-    return lessonCache[dir];
-  }
-
-  function loadSections(dir, id) {
-    const key = `${dir}/${id}`;
-    sectionCache[key] ??= fetchText(new URL(`${dir}/data/${id}.json`, ROOT)).then(r => r.json()).then(j => j.data || []);
-    return sectionCache[key];
-  }
-
-  /** The submenu of one lesson: All first, then per category its "all" link and sections. */
-  async function renderSub(dir, lesson, box) {
-    box.innerHTML = `<div class="snav-msg">Loading…</div>`;
-    try {
-      const data = await loadSections(dir, lesson.id);
-      const isHere = dir === currentDir && lesson.id === currentId;
-      const curHash = isHere ? (location.hash.replace(/^#/, "") || null) : null;
-      const link = (hash, label, cls = "") =>
-        `<a href="${esc(lesson.href)}#${hash}" class="${cls}${curHash === hash ? " here" : ""}">${esc(label)}</a>`;
-      let html = link("all", "All · 全部", "all");
-      Topics.groups(data).forEach(g => {
-        const name = `${g.zh} ${g.en}`;
-        if (g.sections.length === 1) { html += link(g.key, name); return; }
-        html += `<div class="cat">${esc(name)}</div>`;
-        if (g.key !== "texts") html += link(g.key, Topics.allLabel(g.key), "sec");
-        g.sections.forEach((s, i) => { html += link(`${g.key}-${i + 1}`, Topics.sectionLabel(s), "sec"); });
-      });
-      box.innerHTML = html;
-    } catch (e) {
-      box.innerHTML = `<div class="snav-msg">Couldn't load this lesson's sections.</div>`;
-    }
-  }
-
-  async function renderLessons(dir, box) {
-    box.innerHTML = `<div class="snav-msg">Loading…</div>`;
-    try {
-      const lessons = await loadLessons(dir);
-      box.innerHTML = `<a href="${esc(new URL(`${dir}/`, ROOT).href)}"><span class="num"></span><span class="overview">Overview</span></a>` +
-        (dir === "proverbs" ? "" : `<a href="${esc(new URL(`${dir}/lesson.html?id=words`, ROOT).href)}"><span class="num"></span><span class="overview">全书生词 · All words</span></a>`);
-      lessons.forEach(l => {
-        const cur = dir === currentDir && l.id && l.id === currentId;
-        const item = el(`<div class="snav-lesson ${cur ? "current" : ""}">
-          <button type="button" class="snav-row"><span class="num">${esc(l.num)}</span><span>${esc(l.title)}</span><span class="chev">&#9656;</span></button>
-          <div class="snav-sub"></div>
-        </div>`);
-        const sub = item.querySelector(".snav-sub");
-        const expand = () => { item.classList.add("open"); openLesson = l.id; renderSub(dir, l, sub); };
-        item.querySelector(".snav-row").addEventListener("click", () => {
-          const opening = !item.classList.contains("open");
-          box.querySelectorAll(".snav-lesson.open").forEach(x => x.classList.remove("open"));
-          if (opening) expand(); else openLesson = null;
-        });
-        if (l.id && l.id === openLesson && dir === openDir) expand();
-        box.appendChild(item);
-      });
-      box.querySelector(".snav-lesson.open, .snav-lesson.current")?.scrollIntoView({ block: "nearest" });
-    } catch (e) {
-      box.innerHTML = `<div class="snav-msg">Couldn't load the lessons. Open the site through a web server, not as a file.</div>`;
-    }
-  }
-
   function build() {
     document.head.appendChild(el(`<style>${css}</style>`));
 
@@ -594,8 +487,8 @@
           <a class="snav-tile t-homework" href="${esc(new URL("homework/", ROOT).href)}"><span class="ic">📝</span><b>Homework</b><span class="zh">作业</span><span class="sm">What's due, per class</span></a>
         </div>
         <div class="snav-games">
-          <a class="snav-game" href="${esc(new URL("race/", ROOT).href)}"><span class="ic">🏁</span><span><b>Word race</b> 比赛</span></a>
-          <a class="snav-game" href="${esc(new URL("radicals/", ROOT).href)}"><span class="ic">🔍</span><span><b>Radical hunt</b> 部首</span></a>
+          <a class="snav-game" href="${esc(new URL("games/", ROOT).href)}"><span class="ic">🎮</span><span><b>Games</b> 游戏</span></a>
+          <a class="snav-game" href="${esc(new URL("vocabulary/", ROOT).href)}"><span class="ic">📚</span><span><b>Vocabulary</b> 词汇</span></a>
         </div>
         <div class="snav-label">Classes · 班级</div>
       </div></div>
@@ -603,17 +496,8 @@
     const inner = overlay.querySelector(".snav-inner");
 
     CLASSES.forEach(c => {
-      const block = el(`<div class="snav-class ${c.dir === currentDir ? "current" : ""}" data-dir="${c.dir}">
-        <button type="button" class="snav-head"><span>${esc(c.zh)}</span><span class="en">${esc(c.en)}</span><span class="chev">&#9656;</span></button>
-        <div class="snav-lessons"></div>
-      </div>`);
-      block.querySelector(".snav-head").addEventListener("click", () => {
-        const opening = !block.classList.contains("open");
-        inner.querySelectorAll(".snav-class.open").forEach(b => b.classList.remove("open"));
-        openDir = opening ? c.dir : null;
-        if (opening) { block.classList.add("open"); renderLessons(c.dir, block.querySelector(".snav-lessons")); }
-      });
-      inner.appendChild(block);
+      inner.appendChild(el(`<a class="snav-class ${c.dir === currentDir ? "current" : ""}" href="${esc(new URL(`${c.dir}/`, ROOT).href)}">
+        <span>${esc(c.zh)}</span><span class="en">${esc(c.en)}</span><span class="chev">&#9656;</span></a>`));
     });
 
     const open = () => {
@@ -627,12 +511,6 @@
       overlay.querySelector(".t-mistakes .sm").innerHTML = n ? `<span class="snav-count">${n}</span> to practise` : "Words you got wrong";
       document.body.classList.add("snav-locked");
       btn.setAttribute("aria-expanded", "true");
-      inner.querySelectorAll(".snav-class.open").forEach(b => b.classList.remove("open"));
-      const block = openDir && inner.querySelector(`.snav-class[data-dir="${openDir}"]`);
-      if (block) {
-        block.classList.add("open");
-        renderLessons(openDir, block.querySelector(".snav-lessons"));
-      }
       overlay.querySelector(".snav-close").focus();
     };
     const close = () => {

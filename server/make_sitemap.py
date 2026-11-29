@@ -20,6 +20,8 @@ urls = [  # (path, files it is built from, priority)
     ('/journal/', ['journal/index.html', *glob.glob('*/data/*.json', root_dir=ROOT)], '0.9'),
     ('/daily/', ['daily/index.html'], '0.7'),
     ('/homework/', ['homework/index.html'], '0.6'),
+    ('/games/', ['games/index.html'], '0.7'),
+    ('/vocabulary/', ['vocabulary/index.html'], '0.7'),
     ('/race/', ['race/index.html'], '0.6'),
     ('/radicals/', ['radicals/index.html'], '0.6'),
 ]

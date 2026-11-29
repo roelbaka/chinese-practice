@@ -198,6 +198,49 @@
   .wait .big { font-size: 1.4rem; margin-bottom: .5rem; }
   .pulse { display: inline-block; animation: pulse 1.4s infinite; }
   @keyframes pulse { 50% { opacity: .35; } }
+
+  /* ---- listening, sentences ---- */
+  .mixgroup { font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin: .9rem 0 .5rem; }
+  .sentnote { font-size: .82rem; color: var(--text-muted); margin: .2rem 0 .4rem; }
+  .sentnote.warn { color: var(--pinyin); }
+  .hear { font-size: 2.6rem; width: 6rem; height: 6rem; border-radius: 50%; border: 2px solid var(--accent); background: transparent; color: var(--text); cursor: pointer; }
+  .hear:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .wide .hear { width: 8rem; height: 8rem; font-size: 3.4rem; }
+  .qcard .prompt.gap { font-size: 1.9rem; line-height: 1.5; }
+  .wide .sq .prompt.gap { font-size: 3rem; }
+  .prompt.gap .blank { color: var(--accent); letter-spacing: .1rem; }
+  .hint { color: var(--english); font-size: 1rem; margin: -.6rem 0 1rem; }
+  .hint.big { font-size: 1.3rem; margin: .4rem 0 1rem; }
+  .wide .hint { font-size: 1.5rem; }
+  .bline { min-height: 4rem; display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; align-content: flex-start; padding: .6rem;
+    border-radius: 14px; border: 2px dashed var(--border); margin-bottom: .9rem; }
+  .bline.ok { border-style: solid; border-color: var(--success); } .bline.bad { border-style: solid; border-color: var(--danger); }
+  .bpool { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; min-height: 3.2rem; margin-bottom: .9rem; }
+  .btile { font: inherit; display: grid; padding: .45rem .75rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .btile .z { font-size: 1.5rem; } .btile .p { font-size: .75rem; color: var(--pinyin); }
+  .btile:hover { border-color: var(--accent); }
+  .wide .btile .z { font-size: 2.4rem; } .wide .btile .p { font-size: 1rem; }
+  .w-sent { font-size: 1.7rem; line-height: 1.45; margin-top: .4rem; }
+  .w-sent mark { background: none; color: var(--accent); font-weight: 600; }
+  .feedback .w-py.s, .wordcard .w-py.s { font-size: 1rem; }
+
+  /* ---- teams ---- */
+  .teamtoggle { display: flex; align-items: center; gap: .6rem; padding: .7rem 1rem; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 1rem; cursor: pointer; }
+  .teamtoggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+  .teamtoggle small { display: block; color: var(--text-muted); font-size: .8rem; }
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1rem; }
+  .team { border: 2px solid var(--tc); border-radius: 14px; padding: .7rem .9rem; background: color-mix(in srgb, var(--tc) 10%, var(--card)); }
+  .team.mine { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 45%, transparent); }
+  .team .tn { font-weight: 700; color: var(--tc); display: flex; justify-content: space-between; gap: .5rem; }
+  .team .tn small { color: var(--text-muted); font-weight: 400; }
+  .team .tbar { height: 16px; border-radius: 8px; background: var(--bg); overflow: hidden; margin: .5rem 0 .3rem; }
+  .team .tbar span { display: block; height: 100%; background: var(--tc); transition: width .35s; }
+  .team .ts { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.1rem; }
+  .team .ts small { font-weight: 400; color: var(--text-muted); font-size: .8rem; }
+  .wide .team .tbar { height: 28px; border-radius: 14px; } .wide .team .tn, .wide .team .ts { font-size: 1.5rem; }
+  .tdot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .35rem; vertical-align: middle; }
+  .chipcols { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .chipcols h3 { font-size: .9rem; margin-bottom: .2rem; }
 </style>
 </head>
 <body>
@@ -209,6 +252,7 @@
 
 <script src="../nav.js"></script>
 <script src="../progress.js"></script>
+<script src="../build.js"></script>
 <script src="qr.js"></script>
 <script>
 /*
@@ -224,13 +268,28 @@ const CLASSES = [
   { dir: "hsk3", name: "HSK 3" },
 ];
 const TYPES = [
-  { key: "zh_py", from: "汉字 Character", to: "Pinyin", color: "#f0c040" },
-  { key: "zh_en", from: "汉字 Character", to: "English", color: "#80d0ff" },
-  { key: "en_zh", from: "English", to: "汉字 Character", color: "#e94560" },
-  { key: "en_py", from: "English", to: "Pinyin", color: "#4caf50" },
-  { key: "zh_tone", from: "汉字 Character", to: "Tones", color: "#b388ff" },
+  { key: "zh_py", from: "汉字 Character", to: "Pinyin", color: "#f0c040", group: "Words" },
+  { key: "zh_en", from: "汉字 Character", to: "English", color: "#80d0ff", group: "Words" },
+  { key: "en_zh", from: "English", to: "汉字 Character", color: "#e94560", group: "Words" },
+  { key: "en_py", from: "English", to: "Pinyin", color: "#4caf50", group: "Words" },
+  { key: "zh_tone", from: "汉字 Character", to: "Tones", color: "#b388ff", group: "Words" },
+  { key: "au_zh", from: "👂 Listen", to: "汉字 Character", color: "#ff8a65", group: "Listening 听力" },
+  { key: "au_en", from: "👂 Listen", to: "English", color: "#ffb74d", group: "Listening 听力" },
+  { key: "gap", from: "✏️ Fill the gap", to: "missing word", color: "#26c6da", group: "Sentences 句子" },
+  { key: "order", from: "🧩 Build the sentence", to: "word order", color: "#9ccc65", group: "Sentences 句子" },
+];
+const PRESETS = [
+  ["Even", { zh_py: 15, zh_en: 15, en_zh: 10, en_py: 10, zh_tone: 10, au_zh: 10, au_en: 10, gap: 10, order: 10 }],
+  ["Character → English", { zh_en: 100 }],
+  ["From English", { en_zh: 50, en_py: 50 }],
+  ["Tones only 声调", { zh_tone: 100 }],
+  ["Listening 听力", { au_zh: 50, au_en: 50 }],
+  ["Fill the gap", { gap: 100 }],
+  ["Build sentences", { order: 100 }],
+  ["Sentences", { gap: 50, order: 50 }],
 ];
 const ASK = { py: "Choose the pinyin", en: "Choose the meaning", zh: "Choose the character" };
+const TEAM_COLORS = ["#e94560", "#2f6fd6"];
 const RUNNERS = ["🐉", "🐼", "🐯", "🐒", "🐎", "🐇", "🐓", "🐕", "🐖", "🐂", "🐑", "🐀", "🦊", "🐢", "🦄", "🐧"];
 const POLL_MS = 1000;
 
@@ -261,6 +320,76 @@ async function api(action, body = {}) {
 const runnerFor = id => RUNNERS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % RUNNERS.length];
 const joinUrl = c => `${location.origin}/race/?c=${c}`;
 
+// ---------- reading out loud (listening questions) ----------
+function speak(text) {
+  if (!text || typeof speechSynthesis === "undefined") return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = 0.8;
+    const v = speechSynthesis.getVoices().find(v => /^zh[-_]CN/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
+
+/** The question itself: the word, a play button (listening), the sentence with a gap, or the meaning. */
+function promptHtml(q) {
+  if (q.from === "au") return `<div class="prompt"><button type="button" class="hear" data-say="${esc(q.prompt)}" aria-label="Play again">🔊</button></div>`;
+  if (q.type === "gap") return `<div class="prompt gap">${esc(q.prompt).replace("＿＿", `<span class="blank">＿＿</span>`)}</div><div class="hint">${esc(q.en)}</div>`;
+  if (q.type === "order") return `<div class="hint big">${esc(q.en)}</div>`;
+  return `<div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>`;
+}
+const autoSay = q => { if (q && q.from === "au") setTimeout(() => speak(q.prompt), 250); };
+
+/** Build the sentence: tap the words into the line; tap one in the line to put it back. */
+function builderHtml(q) {
+  return `<div class="bline" id="bline"></div>
+    <div class="bpool" id="bpool">${q.tiles.map((t, i) => `<button type="button" class="btile" data-i="${i}"><span class="z">${esc(t.zh)}</span><span class="p">${esc(t.py)}</span></button>`).join("")}</div>
+    <button class="btn primary big" id="bcheck" disabled>Check</button>`;
+}
+function wireBuilder(root, n, onCheck) {
+  const line = root.querySelector("#bline"), pool = root.querySelector("#bpool"), check = root.querySelector("#bcheck");
+  root.querySelectorAll(".btile").forEach(b => b.onclick = () => {
+    if (check.disabled && line.classList.contains("done")) return;
+    (b.parentElement === pool ? line : pool).appendChild(b);
+    check.disabled = line.children.length !== n;
+  });
+  check.onclick = () => {
+    check.disabled = true;
+    line.classList.add("done");
+    onCheck([...line.children].map(b => Number(b.dataset.i)));
+  };
+}
+
+/** The answer: a word (character, pinyin, meaning) or a whole sentence with the missing word marked. */
+function answerHtml(w) {
+  if (!w.sentence) return `<div class="w-zh">${esc(w.zh)}</div><div class="w-py">${esc(w.py)}</div><div class="w-en">${esc(w.en)}</div>`;
+  let zh = esc(w.zh);
+  if (w.blank) zh = zh.replace(esc(w.blank.zh), `<mark>${esc(w.blank.zh)}</mark>`);
+  return `<div class="w-sent">${zh}</div><div class="w-py s">${esc(w.py)}</div><div class="w-en">${esc(w.en)}</div>`;
+}
+
+// ---------- teams ----------
+const isTeamWin = w => typeof w === "string" && w.startsWith("team:");
+const teamOf = (s, pid) => s.players.find(p => p.id === pid)?.team ?? null;
+const tdot = t => t == null ? "" : `<span class="tdot" style="background:${TEAM_COLORS[t]}"></span>`;
+function teamsHtml(teams, { mine = null, speed = false } = {}) {
+  return `<div class="teams">${teams.map(t => `<div class="team ${t.team === mine ? "mine" : ""}" style="--tc:${TEAM_COLORS[t.team]}">
+    <div class="tn"><span>${esc(t.name)}${t.team === mine ? " · you" : ""}</span><small>${t.members} ${t.members === 1 ? "player" : "players"}</small></div>
+    ${speed ? `<div class="ts">${t.score}<small> points per player</small></div>`
+      : `<div class="tbar"><span style="width:${Math.min(100, t.points / t.goal * 100)}%"></span></div><div class="ts">${t.points}<small> / ${t.goal} points</small></div>`}
+  </div>`).join("")}</div>`;
+}
+function chipsHtml(s) {
+  const chip = p => `<span class="chip">${runnerFor(p.id)} ${esc(p.name)}</span>`;
+  if (!s.teams) return `<div class="chips">${s.players.map(chip).join("")}</div>`;
+  return `<div class="chipcols">${s.teams.map(t => `<div><h3 style="color:${TEAM_COLORS[t.team]}">${esc(t.name)}</h3>
+    <div class="chips">${s.players.filter(p => p.team === t.team).map(chip).join("")}</div></div>`).join("")}</div>`;
+}
+const teamName = (s, w) => s.teams?.[Number(String(w).slice(5))]?.name || "";
+
 // ---------- the track (host screen, and small on phones) ----------
 // Lanes stay in join order, like a real track; only the runners move.
 const byJoin = players => [...players].sort((a, b) => a.joined - b.joined);
@@ -271,7 +400,7 @@ function lanesHtml(players, target, you) {
     const pct = Math.min(100, p.streak / target * 100);
     const best = Math.min(100, p.best / target * 100);
     return `<div class="lane" data-id="${esc(p.id)}">
-      <div class="nm ${p.id === you ? "me" : ""}">${esc(p.name)}</div>
+      <div class="nm ${p.id === you ? "me" : ""}">${tdot(p.team)}${esc(p.name)}</div>
       <div class="road"><div class="fill" style="width:${pct}%"></div>${p.best ? `<div class="best" style="left:calc(${best}% - 1px)" title="best streak ${p.best}"></div>` : ""}
         <div class="runner" style="left:${runnerLeft(pct)}">${runnerFor(p.id)}</div><div class="finish">🏁</div></div>
       <div class="num">${p.streak}<small>best ${p.best}</small></div>
@@ -312,7 +441,7 @@ function podiumHtml(players, winner) {
   const top = ranked(players, winner).slice(0, 3);
   const order = [top[1], top[0], top[2]];
   const cls = ["p2", "p1", "p3"];
-  return `<div class="podium">${order.map((p, i) => p ? `<div class="${cls[i]}"><b>${["🥈", "🥇", "🥉"][i]}</b>${esc(p.name)}<br><span class="muted">best ${p.best}</span></div>` : "").join("")}</div>`;
+  return `<div class="podium">${order.map((p, i) => p ? `<div class="${cls[i]}"><b>${["🥈", "🥇", "🥉"][i]}</b>${tdot(p.team)}${esc(p.name)}<br><span class="muted">best ${p.best}</span></div>` : "").join("")}</div>`;
 }
 
 // ---------- home ----------
@@ -348,9 +477,14 @@ async function lessonsOf(dir) {
 
 function renderCreate(box) {
   const saved = store.get("race.create") || {};
+  // Links from the games page pick the game: ?mode=speed&teams=1&mix=Listening
+  if (params.has("mode")) saved.mode = params.get("mode");
+  if (params.has("teams")) saved.teams = params.get("teams") === "1";
+  const linked = PRESETS.find(([name]) => name.split(" ")[0].toLowerCase() === (params.get("mix") || "").toLowerCase());
+  if (linked) saved.mix = linked[1];
   // A saved mix from before a type existed gets 0 for it; if it no longer adds up, start even.
   let mix = Object.fromEntries(TYPES.map(t => [t.key, Number((saved.mix || {})[t.key]) || 0]));
-  if (TYPES.reduce((s, t) => s + mix[t.key], 0) !== 100) mix = Object.fromEntries(TYPES.map(t => [t.key, 20]));
+  if (TYPES.reduce((s, t) => s + mix[t.key], 0) !== 100) mix = Object.fromEntries(TYPES.map(t => [t.key, PRESETS[0][1][t.key] || 0]));
   box.innerHTML = `
     <div class="row">
       <label class="field">Class<select id="cdir">${CLASSES.map(c => `<option value="${c.dir}">${esc(c.name)}</option>`).join("")}</select></label>
@@ -372,18 +506,14 @@ function renderCreate(box) {
         <div class="stepper"><button type="button" data-step="-5" data-target="csecs">−</button><input type="number" id="csecs" min="5" max="60" value="${saved.seconds || 15}"><button type="button" data-step="5" data-target="csecs">+</button></div>
       </label>
     </div>
+    <label class="teamtoggle"><input type="checkbox" id="cteams" ${saved.teams ? "checked" : ""}>
+      <span><b>👥 Play in two teams</b><small>Red against Blue. Everyone answers for their team: right +1 point, wrong −2.</small></span></label>
     <div class="field" style="margin-bottom:.4rem">Question mix</div>
     <div class="mixbar" id="mixbar"></div>
     <div id="mixrows"></div>
+    <div class="sentnote" id="sentnote"></div>
     <div class="mixfoot">
-      <div class="presets">
-        <button type="button" data-preset="20,20,20,20,20">Even</button>
-        <button type="button" data-preset="0,100,0,0,0">Character → English</button>
-        <button type="button" data-preset="40,40,0,0,20">From characters</button>
-        <button type="button" data-preset="0,0,50,50,0">From English</button>
-        <button type="button" data-preset="50,0,0,50,0">Pinyin only</button>
-        <button type="button" data-preset="0,0,0,0,100">Tones only 声调</button>
-      </div>
+      <div class="presets">${PRESETS.map(([name], i) => `<button type="button" data-preset="${i}">${esc(name)}</button>`).join("")}</div>
       <span class="total" id="mixtotal">Total 100%</span>
     </div>
     <button class="btn primary big" id="cgo" style="margin-top:1.2rem">Start the race</button>
@@ -397,7 +527,28 @@ function renderCreate(box) {
       lessonSel.innerHTML = ls.map(l => `<option value="${esc(l.id)}">${esc(l.label)}</option>`).join("");
       if (saved.dir === dirSel.value && ls.some(l => l.id === saved.lesson)) lessonSel.value = saved.lesson;
     } catch (e) { lessonSel.innerHTML = `<option value="">Couldn't load the lessons</option>`; }
+    loadSentences();
   };
+  // The lesson's sentences, cut into words here (build.js) for "fill the gap" and "build the sentence".
+  let sents = [];
+  const loadSentences = async () => {
+    const note = box.querySelector("#sentnote");
+    sents = [];
+    note.textContent = "";
+    if (!lessonSel.value) return;
+    const want = dirSel.value + "/" + lessonSel.value;
+    try {
+      const j = await fetch(`../${dirSel.value}/data/${encodeURIComponent(lessonSel.value)}.json`).then(r => r.json());
+      if (want !== dirSel.value + "/" + lessonSel.value) return;
+      sents = Build.puzzles(j.data || []).slice(0, 80).map(p => ({
+        zh: p.full, py: p.fullPy, en: p.en, tiles: p.words.map(w => w.zh), tpy: p.words.map(w => w.py),
+      }));
+    } catch (e) {}
+    note.classList.toggle("warn", !sents.length);
+    note.textContent = sents.length ? `📝 ${sents.length} sentences in this lesson for the sentence questions.`
+      : "This lesson has no sentences: sentence questions become word questions.";
+  };
+  lessonSel.onchange = loadSentences;
   if (saved.dir) dirSel.value = saved.dir;
   dirSel.onchange = loadLessons;
   loadLessons();
@@ -419,7 +570,7 @@ function renderCreate(box) {
 
   // The mix always adds up to 100: moving one slider shares the rest over the others in proportion.
   const rows = box.querySelector("#mixrows");
-  rows.innerHTML = TYPES.map(t => `
+  rows.innerHTML = TYPES.map((t, i) => `${t.group !== TYPES[i - 1]?.group ? `<div class="mixgroup">${esc(t.group)}</div>` : ""}
     <div class="mixrow">
       <span class="dot" style="background:${t.color}"></span>
       <span class="lbl">${esc(t.from)} → ${esc(t.to)}</span>
@@ -457,8 +608,8 @@ function renderCreate(box) {
   };
   rows.querySelectorAll("input[type=range]").forEach(r => r.addEventListener("input", () => setOne(r.dataset.k, Number(r.value))));
   box.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
-    const v = b.dataset.preset.split(",").map(Number);
-    mix = Object.fromEntries(TYPES.map((t, i) => [t.key, v[i]]));
+    const v = PRESETS[Number(b.dataset.preset)][1];
+    mix = Object.fromEntries(TYPES.map(t => [t.key, v[t.key] || 0]));
     paint();
   });
   paint();
@@ -469,8 +620,10 @@ function renderCreate(box) {
     const body = {
       dir: dirSel.value, lesson: lessonSel.value, target: parseInt(target.value, 10) || 12, mix, mode,
       count: parseInt(box.querySelector("#ccount").value, 10) || 10, seconds: parseInt(box.querySelector("#csecs").value, 10) || 15,
+      teams: box.querySelector("#cteams").checked,
     };
     store.set("race.create", body);
+    body.sents = (mix.gap || mix.order) ? sents : [];
     try {
       const r = await api("create", body);
       store.set("race.host." + r.code, r.host);
@@ -493,6 +646,7 @@ async function renderHost() {
   hostKey = key;
   if (s.status === "running" && shown === "running" + s.round && document.getElementById("hostlanes")) {
     updateLanes(document.getElementById("hostlanes"), s.players, s.target);
+    if (s.teams) document.getElementById("hostteams").innerHTML = teamsHtml(s.teams);
     prevPlayers = flashResets(prevPlayers, s.players);
     return;
   }
@@ -502,7 +656,7 @@ async function renderHost() {
       <div class="lobby">
         <div class="panel"><div class="qr">${QR.svg(joinUrl(code))}</div><div class="code">${code}</div><div class="joinurl">${esc(location.host)}/race · code ${code}</div></div>
         <div class="panel"><h2>${s.players.length} ${s.players.length === 1 ? "player" : "players"} ready</h2>
-          <div class="chips">${s.players.map(p => `<span class="chip">${runnerFor(p.id)} ${esc(p.name)}</span>`).join("") || `<span class="muted pulse">Waiting for players to scan the code…</span>`}</div>
+          ${s.players.length ? chipsHtml(s) : `<div class="chips"><span class="muted pulse">Waiting for players to scan the code…</span></div>`}
           <button class="btn primary big" id="hstart" ${s.players.length ? "" : "disabled"}>Start!</button>
           <p class="muted" style="font-size:.85rem;margin-top:.8rem">Want to race too? Scan the code with your phone.</p></div>
       </div>`;
@@ -510,13 +664,14 @@ async function renderHost() {
   } else if (s.status === "running") {
     view.innerHTML = `${titleLine}
       <div class="hostbar"><div class="minijoin"><div class="qr">${QR.svg(joinUrl(code))}</div><div>Join late?<br><b>${code}</b></div></div></div>
+      ${s.teams ? `<div id="hostteams">${teamsHtml(s.teams)}</div>` : ""}
       <div class="panel" id="hostlanes">${lanesHtml(s.players, s.target)}</div>`;
     prevPlayers = flashResets(prevPlayers, s.players);
   } else {
     const w = s.players.find(p => p.id === s.winner);
     view.innerHTML = `${titleLine}
-      <div class="panel winner"><div class="trophy">🏆</div><h2>${esc(w ? w.name : "We have a winner")}</h2>
-        <p class="muted">${s.target} right in a row!</p>${podiumHtml(s.players, s.winner)}
+      <div class="panel winner"><div class="trophy">🏆</div><h2>${esc(isTeamWin(s.winner) ? teamName(s, s.winner) + " wins!" : (w ? w.name : "We have a winner"))}</h2>
+        <p class="muted">${isTeamWin(s.winner) ? "Team goal reached!" : s.target + " right in a row!"}</p>${s.teams ? teamsHtml(s.teams) : ""}${podiumHtml(s.players, s.winner)}
         <div class="row" style="justify-content:center"><button class="btn primary" id="again" style="flex:0;white-space:nowrap">Race again</button><button class="btn" id="newrace" style="flex:0;white-space:nowrap">New race</button></div></div>
       <div class="panel">${lanesHtml(s.players, s.target)}</div>`;
     view.querySelector("#again").onclick = async () => { await api("restart", { c: code, host: hostToken }); hostKey = ""; tick(); };
@@ -556,36 +711,42 @@ function streakBar(streak, target) {
 function renderQuestion(s) {
   const q = play.question;
   const others = s.players;
+  const myTeam = teamOf(s, me.pid);
   view.innerHTML = `
-    <div id="mybar">${streakBar(play.streak, s.target)}</div>
+    <div id="mybar">${s.teams ? teamsHtml(s.teams, { mine: myTeam }) : streakBar(play.streak, s.target)}</div>
     <div class="panel qcard">
-      <div class="ask">${esc(q.type === "zh_tone" ? "Choose the right tones" : ASK[q.to])}</div>
-      <div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>
-      <div class="opts">${q.options.map((o, i) => `<button class="opt ${q.to}" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+      <div class="ask">${esc(askText(q))}</div>
+      ${promptHtml(q)}
+      ${q.type === "order" ? builderHtml(q) : `<div class="opts">${q.options.map((o, i) => `<button class="opt ${q.to}" data-i="${i}">${esc(o)}</button>`).join("")}</div>`}
       <div id="fb"></div>
     </div>
     <div class="others"><h3>Everyone</h3><div id="lanes">${lanesHtml(others, s.target, me.pid)}</div></div>`;
+  if (q.type === "order") wireBuilder(view, q.tiles.length, order => answer(-1, null, order));
   view.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.i), b));
+  autoSay(q);
 }
 
-async function answer(i, btn) {
+async function answer(i, btn, order = null) {
   if (play.busy || play.showing) return;
   play.busy = true;
   const q = play.question;
   view.querySelectorAll(".opt").forEach(b => (b.disabled = true));
   let r;
-  try { r = await api("answer", { c: code, pid: me.pid, token: me.token, n: q.n, choice: i }); }
+  try { r = await api("answer", { c: code, pid: me.pid, token: me.token, n: q.n, choice: i, ...(order ? { order } : {}) }); }
   catch (e) { play.busy = false; if (e.status === 409) { tick(); return; } view.querySelector("#fb").innerHTML = `<div class="err">${esc(e.message)}</div>`; view.querySelectorAll(".opt").forEach(b => (b.disabled = false)); return; }
   play.busy = false;
   if (r.stale) { play.question = r.question; play.streak = r.streak; renderQuestion(play.lastState); return; }
 
-  // Everything about the word, right or wrong: character, pinyin, meaning.
-  btn.classList.add(r.right ? "right" : "wrong");
+  // Everything about the word, right or wrong: character, pinyin, meaning (or the whole sentence).
+  if (btn) btn.classList.add(r.right ? "right" : "wrong");
   if (!r.right) {
-    view.querySelectorAll(".opt").forEach(b => { if (b.textContent === r.word[q.to]) b.classList.add("right"); });
+    const rightText = r.word.blank ? r.word.blank.zh : r.word[q.to];
+    view.querySelectorAll(".opt").forEach(b => { if (b.textContent === rightText) b.classList.add("right"); });
   }
+  view.querySelector("#bline")?.classList.add(r.right ? "ok" : "bad");
+  if (q.type === "order" || q.from === "au" || r.right) speak(r.word.zh);
   try { Progress.record({ zh: r.word.zh, py: r.word.py, en: r.word.en }, r.right, "比赛 · Word race"); } catch (e) {}
-  view.querySelector(".opts").classList.add("answered");
+  view.querySelector(".opts")?.classList.add("answered");
   play.streak = r.streak;
   play.showing = true;
   const next = () => {
@@ -596,15 +757,19 @@ async function answer(i, btn) {
     play.question = r.question;
     renderQuestion(play.lastState);
   };
-  view.querySelector("#mybar").innerHTML = streakBar(r.streak, play.lastState.target);
+  const t = r.team;
+  if (t) view.querySelector("#mybar").innerHTML = teamsHtml(play.lastState.teams.map(x => x.team === t.team ? t : x), { mine: t.team });
+  else view.querySelector("#mybar").innerHTML = streakBar(r.streak, play.lastState.target);
+  const verdict = t ? (r.right ? (r.won ? "🏆 Your team won!" : `✓ Right — +1 for ${t.name}`) : `✗ Wrong — −2 for ${t.name}`)
+    : (r.right ? (r.won ? "🏆 You won!" : "✓ Right") : "✗ Wrong — back to 0");
   view.querySelector("#fb").innerHTML = `<div class="feedback ${r.right ? "ok" : "bad"}">
-    <div class="verdict">${r.right ? (r.won ? "🏆 You won!" : "✓ Right") : "✗ Wrong — back to 0"}</div>
-    <div class="w-zh">${esc(r.word.zh)}</div><div class="w-py">${esc(r.word.py)}</div><div class="w-en">${esc(r.word.en)}</div>
+    <div class="verdict">${esc(verdict)}</div>
+    ${answerHtml(r.word)}
     ${r.chosen ? `<div class="chose">You chose ${esc(r.chosen.zh)} · ${esc(r.chosen.py)} · ${esc(r.chosen.en)}</div>` : ""}
     ${r.chosenText ? `<div class="chose">You chose ${esc(r.chosenText)}</div>` : ""}
     <button class="btn" id="nextq">Next →</button></div>`;
   view.querySelector("#nextq").onclick = next;
-  play.auto = setTimeout(next, r.right ? 1400 : 3200);
+  play.auto = setTimeout(next, (r.right ? 1400 : 3200) + (r.word.sentence ? 1600 : 0));
 }
 
 async function renderPlayer() {
@@ -624,15 +789,18 @@ async function renderPlayer() {
   if (s.status === "lobby") {
     view.innerHTML = `${header}<div class="panel wait"><div class="big">${runnerFor(me.pid)} You're in, ${esc(mine?.name || "")}!</div>
       <div class="muted pulse">Waiting for the start…</div>
-      <div class="chips" style="justify-content:center">${s.players.map(p => `<span class="chip">${runnerFor(p.id)} ${esc(p.name)}</span>`).join("")}</div></div>`;
+      ${mine?.team != null ? `<p style="margin:.4rem 0;font-weight:700;color:${TEAM_COLORS[mine.team]}">You're in ${esc(s.teams[mine.team].name)}</p>` : ""}
+      ${chipsHtml(s)}</div>`;
     play.question = null;
     return;
   }
   if (s.status === "finished") {
     const w = s.players.find(p => p.id === s.winner);
     const place = ranked(s.players, s.winner).findIndex(p => p.id === me.pid) + 1;
-    view.innerHTML = `${header}<div class="panel winner"><div class="trophy">${s.winner === me.pid ? "🏆" : "🏁"}</div>
-      <h2>${s.winner === me.pid ? "You won!" : esc((w?.name || "Someone") + " won")}</h2>
+    const youWon = s.winner === me.pid || (isTeamWin(s.winner) && s.winner === "team:" + mine?.team);
+    view.innerHTML = `${header}<div class="panel winner"><div class="trophy">${youWon ? "🏆" : "🏁"}</div>
+      <h2>${isTeamWin(s.winner) ? (youWon ? "Your team won!" : esc(teamName(s, s.winner) + " won")) : (youWon ? "You won!" : esc((w?.name || "Someone") + " won"))}</h2>
+      ${s.teams ? teamsHtml(s.teams, { mine: mine?.team }) : ""}
       <p class="muted">You: best streak ${mine?.best ?? 0} · ${mine?.right ?? 0} right, ${mine?.wrong ?? 0} wrong${place ? ` · place ${place}` : ""}</p>
       ${podiumHtml(s.players, s.winner)}<p class="muted pulse">Waiting for the next race…</p></div>
       <div class="others"><h3>Everyone</h3>${lanesHtml(s.players, s.target, me.pid)}</div>`;
@@ -648,17 +816,20 @@ async function renderPlayer() {
     renderQuestion(s);
     return;
   }
+  if (s.teams && document.getElementById("mybar")) document.getElementById("mybar").innerHTML = teamsHtml(s.teams, { mine: mine?.team });
   const lanes = document.getElementById("lanes");
   if (lanes) { updateLanes(lanes, s.players, s.target, me.pid); prevPlayers = flashResets(prevPlayers, s.players); }
 }
 
 // ---------- speed round ----------
-const modeLine = s => s.mode === "speed" ? `⚡ speed round · <b>${s.count}</b> questions · ${s.seconds} s each` : `first to <b>${s.target}</b> right in a row`;
+const modeLine = s => (s.mode === "speed" ? `⚡ speed round · <b>${s.count}</b> questions · ${s.seconds} s each`
+  : s.teams ? `👥 teams · <b>${s.target}</b> points per player to win` : `first to <b>${s.target}</b> right in a row`) + (s.mode === "speed" && s.teams ? " · 👥 teams" : "");
 const SHAPES = ["▲", "◆", "●", "■"];
 function setIntro(s) {
   const sub = document.querySelector("main > .sub");
   if (sub) sub.textContent = s.mode === "speed"
     ? "Everyone gets the same question — the faster you answer right, the more points."
+    : s.teams ? "Red against Blue: every right answer is a point for your team, a wrong one costs two."
     : "First to get them right in a row wins — one mistake and you're back to 0.";
 }
 const byScore = players => [...players].sort((a, b) => (b.score || 0) - (a.score || 0) || a.joined - b.joined);
@@ -680,6 +851,10 @@ function setClock(s) {
 }
 
 function tilesHtml(q, { buttons = false, reveal = null } = {}) {
+  if (q.type === "order") { // the shuffled words; after the answer how many got it right
+    return `<div class="bpool">${q.tiles.map(t => `<span class="btile"><span class="z">${esc(t.zh)}</span><span class="p">${esc(t.py)}</span></span>`).join("")}</div>
+      ${reveal ? `<p class="center" style="font-size:1.3rem"><b style="color:var(--success)">✓ ${reveal.counts[0]}</b> &nbsp; <b style="color:var(--danger)">✗ ${reveal.counts[1]}</b></p>` : ""}`;
+  }
   return `<div class="tiles">${q.options.map((o, i) => {
     const cls = ["tile", "t" + i, q.to === "zh" ? "zh" : "",
       reveal ? (i === reveal.right ? "correct" : "dim") : ""].join(" ");
@@ -688,14 +863,15 @@ function tilesHtml(q, { buttons = false, reveal = null } = {}) {
     return buttons ? `<button class="${cls}" data-i="${i}">${inner}</button>` : `<div class="${cls}">${inner}</div>`;
   }).join("")}</div>`;
 }
-const askText = q => q.type === "zh_tone" ? "Choose the right tones" : ASK[q.to];
+const askText = q => ({ zh_tone: "Choose the right tones", au_zh: "Listen — which word is it?", au_en: "Listen — what does it mean?",
+  gap: "Fill the gap", order: "Put the words in order" })[q.type] || ASK[q.to];
 function boardHtml(players, { limit = 0, you = null, withLast = false } = {}) {
   const list = byScore(players);
   return `<div class="board">${(limit ? list.slice(0, limit) : list).map((p, i) => `
-    <div class="r ${p.id === you ? "me" : ""}"><span class="pos">${i + 1}</span><span>${runnerFor(p.id)} ${esc(p.name)}</span>
+    <div class="r ${p.id === you ? "me" : ""}"><span class="pos">${i + 1}</span><span>${tdot(p.team)}${runnerFor(p.id)} ${esc(p.name)}</span>
       <span class="plus">${withLast && p.last ? "+" + p.last : ""}</span><span class="pts">${p.score || 0}</span></div>`).join("")}</div>`;
 }
-const wordHtml = w => `<div class="wordcard"><div class="w-zh">${esc(w.zh)}</div><div class="w-py">${esc(w.py)}</div><div class="w-en">${esc(w.en)}</div></div>`;
+const wordHtml = w => `<div class="wordcard">${answerHtml(w)}</div>`;
 
 let speedKey = "";
 function renderHostSpeed(s) {
@@ -708,7 +884,8 @@ function renderHostSpeed(s) {
     const w = s.players.find(p => p.id === s.winner);
     const top = byScore(s.players);
     view.innerHTML = `${head}
-      <div class="panel winner"><div class="trophy">🏆</div><h2>${esc(w ? w.name : "Done")}</h2><p class="muted">${w ? (w.score || 0) + " points" : ""}</p>
+      <div class="panel winner"><div class="trophy">🏆</div><h2>${esc(isTeamWin(s.winner) ? teamName(s, s.winner) + " wins!" : (w ? w.name : "Done"))}</h2><p class="muted">${w ? (w.score || 0) + " points" : ""}</p>
+        ${s.teams ? teamsHtml(s.teams, { speed: true }) : ""}
         <div class="podium">${[top[1], top[0], top[2]].map((p, i) => p ? `<div class="${["p2", "p1", "p3"][i]}"><b>${["🥈", "🥇", "🥉"][i]}</b>${esc(p.name)}<br><span class="muted">${p.score || 0}</span></div>` : "").join("")}</div>
         <div class="row" style="justify-content:center"><button class="btn primary" id="again" style="flex:0;white-space:nowrap">Play again</button><button class="btn" id="newrace" style="flex:0;white-space:nowrap">New game</button></div></div>
       <div class="panel">${boardHtml(s.players)}</div>`;
@@ -723,19 +900,23 @@ function renderHostSpeed(s) {
   if (s.phase === "question") {
     view.innerHTML = `${head}${top}
       <div class="panel qcard sq"><div class="ask">${esc(askText(q))}</div>
-        <div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>${tilesHtml(q)}</div>
+        ${promptHtml(q)}${tilesHtml(q)}</div>
       <div class="hostnext"><div class="minijoin"><div class="qr">${QR.svg(joinUrl(code))}</div><div>Join late?<br><b>${code}</b></div></div>
         <button class="btn" id="hnext">Show the answer</button></div>`;
   } else {
     const last = s.qi + 1 >= s.count;
     view.innerHTML = `${head}${top}
       <div class="panel qcard sq"><div class="ask">${esc(askText(q))}</div>
-        <div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>${tilesHtml(q, { reveal: s.reveal })}${wordHtml(s.reveal.word)}</div>
+        ${q.type === "gap" || q.from === "au" ? "" : promptHtml(q)}${tilesHtml(q, { reveal: s.reveal })}${wordHtml(s.reveal.word)}</div>
+      ${s.teams ? teamsHtml(s.teams, { speed: true }) : ""}
       <div class="panel"><h2>Standings</h2>${boardHtml(s.players, { limit: 8, withLast: true })}</div>
       <div class="hostnext"><span></span><button class="btn primary" id="hnext">${last ? "Final results 🏆" : "Next question →"}</button></div>`;
   }
   view.querySelector("#hnext").onclick = async () => { await api("next", { c: code, host: hostToken }); speedKey = ""; tick(); };
+  if (s.phase === "question" && s.answered === 0 && saidFor !== s.round + ":" + s.qi) { saidFor = s.round + ":" + s.qi; autoSay(q); }
+  else if (s.phase !== "question" && s.reveal?.word) { if (saidFor !== "r" + s.round + ":" + s.qi) { saidFor = "r" + s.round + ":" + s.qi; speak(s.reveal.word.zh); } }
 }
+let saidFor = "";
 
 let speedPlayKey = "", recorded = {};
 function renderPlayerSpeed(s) {
@@ -749,8 +930,10 @@ function renderPlayerSpeed(s) {
   const head = `<p class="sub" style="margin-top:-.8rem">${esc(s.title)} · ${modeLine(s)}</p>`;
   if (s.status === "finished") {
     const w = s.players.find(p => p.id === s.winner);
-    view.innerHTML = `${head}<div class="panel winner"><div class="trophy">${s.winner === me.pid ? "🏆" : "🏁"}</div>
-      <h2>${s.winner === me.pid ? "You won!" : esc((w?.name || "Someone") + " won")}</h2>
+    const youWon = s.winner === me.pid || (isTeamWin(s.winner) && s.winner === "team:" + mine.team);
+    view.innerHTML = `${head}<div class="panel winner"><div class="trophy">${youWon ? "🏆" : "🏁"}</div>
+      <h2>${isTeamWin(s.winner) ? (youWon ? "Your team won!" : esc(teamName(s, s.winner) + " won")) : (youWon ? "You won!" : esc((w?.name || "Someone") + " won"))}</h2>
+      ${s.teams ? teamsHtml(s.teams, { mine: mine.team, speed: true }) : ""}
       <p class="muted">You: ${mine.score || 0} points · place ${place} of ${s.players.length} · ${mine.right || 0} right, ${mine.wrong || 0} wrong</p>
       <p class="muted pulse" style="margin-top:1rem">Waiting for the next game…</p></div>
       <div class="panel">${boardHtml(s.players, { you: me.pid })}</div>`;
@@ -761,7 +944,11 @@ function renderPlayerSpeed(s) {
   if (s.phase === "question" && !s.yourAnswer) {
     view.innerHTML = `${head}${top}<div class="timebar"><span data-timebar></span></div>
       <div class="panel qcard"><div class="ask">${esc(askText(q))}</div>
-        <div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>${tilesHtml(q, { buttons: true })}</div>`;
+        ${promptHtml(q)}${q.type === "order" ? builderHtml(q) : tilesHtml(q, { buttons: true })}</div>`;
+    if (q.type === "order") wireBuilder(view, q.tiles.length, async order => {
+      try { await api("answer", { c: code, pid: me.pid, token: me.token, n: s.qi, order }); } catch (e) {}
+      speedPlayKey = ""; tick();
+    });
     view.querySelectorAll(".tile").forEach(b => b.onclick = async () => {
       view.querySelectorAll(".tile").forEach(t => { t.disabled = true; if (t !== b) t.classList.add("dim"); });
       try { await api("answer", { c: code, pid: me.pid, token: me.token, n: s.qi, choice: Number(b.dataset.i) }); } catch (e) {}
@@ -772,7 +959,7 @@ function renderPlayerSpeed(s) {
   if (s.phase === "question") {
     const i = s.yourAnswer.c;
     view.innerHTML = `${head}${top}<div class="timebar"><span data-timebar></span></div>
-      <div class="panel locked"><div class="tile t${i} ${q.to === "zh" ? "zh" : ""}" style="justify-content:center"><span class="shape">${SHAPES[i] || ""}</span><span>${esc(q.options[i] ?? "")}</span></div>
+      <div class="panel locked">${q.type === "order" ? "" : `<div class="tile t${i} ${q.to === "zh" ? "zh" : ""}" style="justify-content:center"><span class="shape">${SHAPES[i] || ""}</span><span>${esc(q.options[i] ?? "")}</span></div>`}
         <div class="big">Answer in! 🤞</div><div class="muted pulse">Waiting for the others… (${s.answered} / ${s.players.length})</div></div>`;
     return;
   }
@@ -786,7 +973,8 @@ function renderPlayerSpeed(s) {
   view.innerHTML = `${head}${top}
     <div class="result ${ok ? "ok" : "bad"}"><div class="verdict">${a ? (ok ? "✓ Right" : "✗ Wrong") : "⏱ Too slow"}</div>
       <div class="gain">+${a ? a.p : 0}</div>${wordHtml(s.reveal.word)}
-      ${a && !ok ? `<div class="chose">You chose ${esc(q.options[a.c] ?? "")}</div>` : ""}</div>
+      ${a && !ok && q.options[a.c] ? `<div class="chose">You chose ${esc(q.options[a.c])}</div>` : ""}</div>
+    ${s.teams ? `<div style="margin-top:1rem">${teamsHtml(s.teams, { mine: mine.team, speed: true })}</div>` : ""}
     <div class="panel" style="margin-top:1rem"><h2>Standings</h2>${boardHtml(s.players, { limit: 5, you: me.pid, withLast: true })}
       ${place > 5 ? `<p class="muted" style="margin-top:.5rem">You: #${place} · ${mine.score || 0}</p>` : ""}</div>
     <p class="muted pulse center" style="margin-top:.8rem">Next question coming…</p>`;

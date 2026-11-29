@@ -38,7 +38,8 @@
   }
 
   /**
-   * Record one graded answer. `item` is {zh, py, en}; `section` (optional) is the topic it came from.
+   * Record one graded answer. `item` is {zh, py, en}; `section` (optional) is the topic it came from,
+   * or {dir, lessonId, lessonTitle, topic} on pages that aren't a lesson.
    * On the mistakes page items keep the source they were first recorded with.
    */
   function record(item, correct, section) {
@@ -46,7 +47,15 @@
     const all = load();
     const src = here();
     const rec = all[item.zh] || { zh: item.zh, py: item.py || "", en: item.en || "", right: 0, wrong: 0 };
-    if (src.dir && src.id !== "mistakes") {
+    const elsewhere = section && typeof section === "object" && section.dir && section.lessonId;
+    if (elsewhere) {
+      // A page outside the lessons (Vocabulary) says which lesson the item belongs to, so it
+      // counts towards that chapter's mastery and the mistakes list shows where it's from.
+      rec.dir = section.dir;
+      rec.id = section.lessonId;
+      rec.lesson = section.lessonTitle || rec.lesson || "";
+      if (section.topic) rec.section = section.topic;
+    } else if (src.dir && src.id !== "mistakes") {
       // On the "All words" page a section names the lesson it came from.
       const fromSection = section && typeof section === "object" && section.lessonId;
       rec.dir = src.dir;

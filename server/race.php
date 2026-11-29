@@ -2,6 +2,12 @@
 /*
  * Word races (/race/): someone starts a race on a lesson's words, others join by QR code or code,
  * and the first to get TARGET answers right in a row wins; one wrong answer sets you back to 0.
+ * With teams (two teams, Red and Blue) every right answer gives your team a point and a wrong one
+ * costs it two; the first team to reach TARGET points per member wins.
+ *
+ * Questions are about words (character, pinyin, meaning, tones, or hearing the word) or about the
+ * lesson's sentences: fill the gap (pick the missing word) or put the words in the right order.
+ * The sentences are cut into words by the starter's page (build.js) and checked here.
  *
  * Everything lives in Redis (expires after RACE_TTL):
  *   race:{code}          meta JSON: lesson, words, target, question mix, status, host token, timestamps
@@ -14,9 +20,13 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib.php';
 
 const RACE_TTL = 6 * 3600;
-const RACE_TYPES = ['zh_py', 'zh_en', 'en_zh', 'en_py', 'zh_tone']; // prompt _ answer
+const RACE_TYPES = ['zh_py', 'zh_en', 'en_zh', 'en_py', 'zh_tone', 'au_zh', 'au_en', 'gap', 'order']; // prompt _ answer
 const RACE_FIELDS = ['zh_py' => ['zh', 'py'], 'zh_en' => ['zh', 'en'], 'en_zh' => ['en', 'zh'], 'en_py' => ['en', 'py'],
-    'zh_tone' => ['zh', 'py']]; // zh_tone: the options are the right pinyin with other tones
+    'zh_tone' => ['zh', 'py'],  // the options are the right pinyin with other tones
+    'au_zh' => ['zh', 'zh'], 'au_en' => ['zh', 'en']]; // au_: you hear the word (the page reads it out)
+const RACE_SENTENCE_TYPES = ['gap', 'order'];
+const RACE_TEAMS = ['红队 Red', '蓝队 Blue'];
+const RACE_TEAM_WRONG = 2; // points a wrong answer costs your team
 const RACE_CLASSES = ['beginners', 'improvers', 'hsk1', 'hsk2', 'hsk3'];
 const RACE_MAX_PLAYERS = 60;
 const RACE_WORD_SECTIONS = '/^(生词|词汇|新词|教室词汇|专名|专有名词)/u'; // same as nav.js "words"
@@ -75,6 +85,57 @@ function race_lesson_words(string $dir, string $id): array
     return ['title' => (string)($json['title'] ?? $id), 'words' => array_values($words)];
 }
 
+/**
+ * The sentences the starter's page cut into words: [{zh, py, en, tiles:[zh], tpy:[py]}]. Keep the
+ * ones whose words, joined, are exactly the Chinese characters of the sentence.
+ */
+function race_clean_sentences(mixed $list): array
+{
+    $out = [];
+    foreach (is_array($list) ? array_slice($list, 0, 80) : [] as $s) {
+        if (!is_array($s)) continue;
+        $zh = mb_substr(trim((string)($s['zh'] ?? '')), 0, 120);
+        $py = mb_substr(trim((string)($s['py'] ?? '')), 0, 300);
+        $en = mb_substr(trim((string)($s['en'] ?? '')), 0, 300);
+        $tiles = array_values(array_map(fn($t) => (string)$t, (array)($s['tiles'] ?? [])));
+        $tpy = array_values(array_map(fn($t) => mb_substr((string)$t, 0, 40), (array)($s['tpy'] ?? [])));
+        if ($zh === '' || count($tiles) < 3 || count($tiles) > 12 || count($tpy) !== count($tiles)) continue;
+        $han = implode('', preg_match_all('/\p{Han}/u', $zh, $m) ? $m[0] : []);
+        if (implode('', $tiles) !== $han) continue;
+        foreach ($tiles as $t) if (!preg_match('/^\p{Han}{1,8}$/u', $t)) continue 2;
+        $out[] = ['zh' => $zh, 'py' => $py, 'en' => $en, 'tiles' => $tiles, 'tpy' => $tpy];
+    }
+    return $out;
+}
+
+/** Team points: +1 per right answer, −RACE_TEAM_WRONG per wrong one, never below 0; goal = target × members. */
+function race_team_standings(array $meta, array $players): array
+{
+    $teams = [];
+    foreach (RACE_TEAMS as $i => $name) $teams[$i] = ['team' => $i, 'name' => $name, 'members' => 0, 'points' => 0, 'score' => 0];
+    foreach ($players as $p) {
+        $t = (int)($p['team'] ?? 0);
+        if (!isset($teams[$t])) continue;
+        $teams[$t]['members']++;
+        $teams[$t]['points'] += ($p['right'] ?? 0) - RACE_TEAM_WRONG * ($p['wrong'] ?? 0);
+        $teams[$t]['score'] += $p['score'] ?? 0;
+    }
+    foreach ($teams as &$t) {
+        $t['points'] = max(0, $t['points']);
+        $t['goal'] = $meta['target'] * max(1, $t['members']);
+        $t['score'] = $t['members'] ? (int)round($t['score'] / $t['members']) : 0; // speed round: average per member
+    }
+    return array_values($teams);
+}
+
+/** The team a new player goes in: the smaller one (a coin toss when they're even). */
+function race_pick_team(array $players): int
+{
+    $n = [0, 0];
+    foreach ($players as $p) $n[(int)($p['team'] ?? 0)] = ($n[(int)($p['team'] ?? 0)] ?? 0) + 1;
+    return $n[0] === $n[1] ? random_int(0, 1) : ($n[0] < $n[1] ? 0 : 1);
+}
+
 function race_meta(string $code): ?array
 {
     $raw = redis()->get(race_key($code));
@@ -104,9 +165,12 @@ function race_save_player(string $code, string $pid, array $p): void
 }
 
 /** Pick a question type by the creator's percentages. */
-function race_pick_type(array $mix): string
+function race_pick_type(array $mix, bool $haveSentences = true): string
 {
-    $roll = random_int(1, 100);
+    if (!$haveSentences) foreach (RACE_SENTENCE_TYPES as $t) unset($mix[$t]);
+    $total = array_sum($mix);
+    if ($total <= 0) return 'zh_en';
+    $roll = random_int(1, $total);
     $sum = 0;
     foreach (RACE_TYPES as $t) {
         $sum += (int)($mix[$t] ?? 0);
@@ -185,7 +249,9 @@ function race_new_question(array $meta, ?array $prev): array
 {
     $words = $meta['words'];
     $n = count($words);
-    $type = race_pick_type($meta['mix']);
+    $sents = $meta['sents'] ?? [];
+    $type = race_pick_type($meta['mix'], (bool)$sents);
+    if (in_array($type, RACE_SENTENCE_TYPES, true)) return race_sentence_question($meta, $type, $prev);
     [, $ans] = RACE_FIELDS[$type];
     do {
         $w = random_int(0, $n - 1);
@@ -216,15 +282,101 @@ function race_new_question(array $meta, ?array $prev): array
     return ['n' => (($prev['n'] ?? 0) + 1), 'type' => $type, 'w' => $w, 'o' => $options];
 }
 
-/** Which option of a question is the right one. */
+/**
+ * A sentence question. gap: one word is blanked out, pick it from four. order: the words are
+ * shuffled, put them back in order.
+ */
+function race_sentence_question(array $meta, string $type, ?array $prev): array
+{
+    $sents = $meta['sents'];
+    $n = count($sents);
+    do {
+        $s = random_int(0, $n - 1);
+    } while ($n > 1 && $prev && $s === ($prev['s'] ?? -1));
+    $tiles = $sents[$s]['tiles'];
+    $q = ['n' => (($prev['n'] ?? 0) + 1), 'type' => $type, 's' => $s];
+
+    if ($type === 'order') {
+        $p = range(0, count($tiles) - 1);
+        for ($try = 0; $try < 10; $try++) {
+            shuffle($p);
+            if (implode('', array_map(fn($i) => $tiles[$i], $p)) !== implode('', $tiles)) break;
+        }
+        $q['p'] = $p;
+        return $q;
+    }
+
+    // gap: blank a lesson word if the sentence has one (the longest), else its longest word
+    $lessonWords = array_flip(array_map(fn($w) => $w['zh'], $meta['words']));
+    $cands = array_keys(array_filter($tiles, fn($t) => isset($lessonWords[$t])));
+    if (!$cands) $cands = array_keys($tiles);
+    usort($cands, fn($a, $b) => mb_strlen($tiles[$b]) <=> mb_strlen($tiles[$a]));
+    $best = mb_strlen($tiles[$cands[0]]);
+    $cands = array_values(array_filter($cands, fn($i) => mb_strlen($tiles[$i]) === $best));
+    $b = $cands[random_int(0, count($cands) - 1)];
+    $right = $tiles[$b];
+    // Wrong options: lesson words and words of other sentences, same length first, not in this sentence.
+    $pool = array_merge(array_map(fn($w) => $w['zh'], $meta['words']), ...array_map(fn($x) => $x['tiles'], $sents));
+    $pool = array_values(array_unique(array_filter($pool, fn($t) => !in_array($t, $tiles, true) && preg_match('/^\p{Han}+$/u', $t))));
+    shuffle($pool);
+    usort($pool, fn($a, $b2) => abs(mb_strlen($a) - mb_strlen($right)) <=> abs(mb_strlen($b2) - mb_strlen($right)));
+    $texts = array_merge([$right], array_slice($pool, 0, 3));
+    shuffle($texts);
+    $q['b'] = $b;
+    $q['t'] = $texts;
+    $q['r'] = array_search($right, $texts, true);
+    return $q;
+}
+
+/** The sentence with the blank: the full text (with punctuation), the blanked word replaced by ＿＿. */
+function race_gap_text(array $sent, int $b): string
+{
+    $start = mb_strlen(implode('', array_slice($sent['tiles'], 0, $b)));
+    $len = mb_strlen($sent['tiles'][$b]);
+    $out = '';
+    $han = 0;
+    foreach (mb_str_split($sent['zh']) as $ch) {
+        $isHan = (bool)preg_match('/\p{Han}/u', $ch);
+        if ($isHan && $han >= $start && $han < $start + $len) {
+            if ($han === $start) $out .= '＿＿';
+        } else {
+            $out .= $ch;
+        }
+        if ($isHan) $han++;
+    }
+    return $out;
+}
+
+/** Which option of a question is the right one (not for "order"). */
 function race_right_index(array $q): int
 {
     return isset($q['t']) ? (int)$q['r'] : (int)array_search($q['w'], $q['o'], true);
 }
 
-function race_is_right(array $q, int $choice): bool
+/** $choice: the option tapped; $order: for "order", the shown words (by index) in the order put. */
+function race_is_right(array $q, int $choice, array $meta = [], array $order = []): bool
 {
+    if ($q['type'] === 'order') {
+        $tiles = $meta['sents'][$q['s']]['tiles'] ?? [];
+        $order = array_map('intval', array_values($order));
+        $sorted = $order;
+        sort($sorted);
+        if ($sorted !== range(0, count($tiles) - 1)) return false; // every word, once
+        return implode('', array_map(fn($i) => $tiles[$q['p'][$i]], $order)) === implode('', $tiles);
+    }
     return $choice === race_right_index($q);
+}
+
+/** What the answer card shows: the word, or for a sentence question the whole sentence. */
+function race_answer_word(array $meta, array $q): array
+{
+    if (isset($q['s'])) {
+        $s = $meta['sents'][$q['s']];
+        $out = ['zh' => $s['zh'], 'py' => $s['py'], 'en' => $s['en'], 'sentence' => true];
+        if ($q['type'] === 'gap') $out['blank'] = ['zh' => $s['tiles'][$q['b']], 'py' => $s['tpy'][$q['b']]];
+        return $out;
+    }
+    return $meta['words'][$q['w']];
 }
 
 // ---- speed round: everyone gets the same question at the same time; faster right = more points ----
@@ -266,12 +418,25 @@ function speed_maybe_reveal(array $meta, array $players): array
 /** What a phone may see of a question: the prompt and the option texts, not the answer. */
 function race_public_question(array $meta, array $q): array
 {
+    if (isset($q['s'])) {
+        $s = $meta['sents'][$q['s']];
+        $out = ['n' => $q['n'], 'type' => $q['type'], 'from' => 'zh', 'to' => 'zh', 'en' => $s['en']];
+        if ($q['type'] === 'gap') {
+            $out['prompt'] = race_gap_text($s, $q['b']);
+            $out['options'] = $q['t'];
+        } else {
+            $out['prompt'] = '';
+            $out['tiles'] = array_map(fn($i) => ['zh' => $s['tiles'][$i], 'py' => $s['tpy'][$i]], $q['p']);
+            $out['options'] = [];
+        }
+        return $out;
+    }
     [$from, $to] = RACE_FIELDS[$q['type']];
     $words = $meta['words'];
     return [
         'n' => $q['n'],
         'type' => $q['type'],
-        'from' => $from,
+        'from' => str_starts_with($q['type'], 'au_') ? 'au' : $from, // au: read the prompt out, don't show it
         'to' => $to,
         'prompt' => $words[$q['w']][$from],
         'options' => isset($q['t']) ? $q['t'] : array_map(fn($i) => $words[$i][$to], $q['o']),
@@ -292,6 +457,7 @@ function race_public_players(array $players): array
             'wrong' => $p['wrong'],
             'joined' => $p['joined'],
             'score' => $p['score'] ?? 0,
+            'team' => $p['team'] ?? null,
         ];
     }
     usort($list, fn($a, $b) => [$b['streak'], $b['best'], $a['joined']] <=> [$a['streak'], $a['best'], $b['joined']]);
@@ -315,6 +481,7 @@ function race_record_result(array $meta, array $players, string $winner): void
         ->execute([
             $meta['code'], $meta['dir'] . '/' . $meta['lesson'], $meta['title'], $meta['target'],
             json_encode(race_public_players($players), JSON_UNESCAPED_UNICODE),
-            $players[$winner]['name'] ?? '', $meta['startedAt'] ?? null, time(),
+            str_starts_with($winner, 'team:') ? (RACE_TEAMS[(int)substr($winner, 5)] ?? '') : ($players[$winner]['name'] ?? ''),
+            $meta['startedAt'] ?? null, time(),
         ]);
 }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../theme.css">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>游戏 · Games · 学习</title>
+<meta name="description" content="Chinese games for class and at home: word races with a QR code, speed rounds, teams, listening, fill the gap, sentence building and the radical hunt.">
+<style>
+  :root {
+    --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560;
+    --text: #eee; --text-muted: #999; --border: #2a2a4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-weight: 300; font-size: 2rem; letter-spacing: 2px; text-align: center; margin: .5rem 0 .3rem; }
+  h1 span { color: var(--accent); font-weight: 600; }
+  .sub { text-align: center; color: var(--text-muted); margin: 0 auto 1.6rem; max-width: 36rem; }
+  h2 { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin: 1.6rem 0 .3rem .2rem; }
+  .h2note { color: var(--text-muted); font-size: .85rem; margin: 0 0 .8rem .2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; }
+  .game {
+    display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1.1rem 1rem; border-radius: 16px; text-decoration: none;
+    color: var(--text); background: var(--card); border: 1px solid var(--border); transition: transform .12s, border-color .12s;
+  }
+  .game:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .game .ic { font-size: 1.9rem; line-height: 1; margin-bottom: .3rem; }
+  .game b { font-size: 1.08rem; }
+  .game b small { color: var(--text-muted); font-weight: 400; font-size: .85rem; margin-left: .3rem; }
+  .game p { color: var(--text-muted); font-size: .88rem; line-height: 1.45; }
+  .game .tag { margin-top: auto; padding-top: .5rem; font-size: .75rem; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>游戏 <span>Games</span></h1>
+  <p class="sub">Play together in class with one screen and everyone's phone, or on your own at home. Every game uses the words and sentences of your lessons.</p>
+
+  <h2>Together · 一起玩</h2>
+  <p class="h2note">One person starts the game on the big screen; the others scan the QR code with their phone.</p>
+  <div class="grid">
+    <a class="game" href="../race/?mode=streak&teams=0&mix=even"><span class="ic">🏁</span><b>Streak race<small>比赛</small></b>
+      <p>Everyone at their own pace. First to get 12 right in a row wins; one mistake and you're back to 0.</p><span class="tag">Together · QR code</span></a>
+    <a class="game" href="../race/?mode=speed&teams=0&mix=even"><span class="ic">⚡</span><b>Speed round<small>抢答</small></b>
+      <p>The same question for everyone at the same time. Faster right means more points, with standings after every question.</p><span class="tag">Together · big screen</span></a>
+    <a class="game" href="../race/?mode=streak&teams=1&mix=even"><span class="ic">👥</span><b>Team race<small>团队赛</small></b>
+      <p>Red against Blue. Every right answer is a point for your team, a wrong one costs two. Also works as a speed round.</p><span class="tag">Together · two teams</span></a>
+    <a class="game" href="../race/?mode=streak&teams=0&mix=listening"><span class="ic">👂</span><b>Listening race<small>听力</small></b>
+      <p>You hear the word and pick the character or the meaning. Trains your ear, the hardest part.</p><span class="tag">Together · sound on</span></a>
+    <a class="game" href="../race/?mode=streak&teams=0&mix=fill"><span class="ic">✏️</span><b>Fill-the-gap duel<small>填空</small></b>
+      <p>A sentence from the lesson with one word missing. Pick the right word before the others do.</p><span class="tag">Together · sentences</span></a>
+    <a class="game" href="../race/?mode=streak&teams=0&mix=build"><span class="ic">🧩</span><b>Sentence race<small>连词成句</small></b>
+      <p>The words of a sentence are shuffled. Put them in the right order, faster than your classmates.</p><span class="tag">Together · word order</span></a>
+    <a class="game" href="../race/?mode=streak&teams=0&mix=tones"><span class="ic">🎵</span><b>Tone race<small>声调</small></b>
+      <p>See a character, pick the right tones: mā, má, mǎ or mà.</p><span class="tag">Together · tones</span></a>
+  </div>
+
+  <h2>On your own · 自己玩</h2>
+  <div class="grid">
+    <a class="game" href="../vocabulary/"><span class="ic">📚</span><b>Vocabulary<small>词汇</small></b>
+      <p>Every HSK 1–3 word, from easy to hard. Never ends, finds your level and brings back your mistakes.</p><span class="tag">Endless</span></a>
+    <a class="game" href="../daily/"><span class="ic">🔥</span><b>Daily challenge<small>每日挑战</small></b>
+      <p>Ten questions a day, the same for your whole class. Keep your streak and climb the leaderboard.</p><span class="tag">Every day</span></a>
+    <a class="game" href="../radicals/"><span class="ic">🔍</span><b>Radical hunt<small>部首</small></b>
+      <p>Find every word with 氵 water, 饣 food or 忄 heart, and learn what the parts of a character mean.</p><span class="tag">Characters</span></a>
+    <a class="game" href="../beginners/"><span class="ic">🎭</span><b>Build &amp; role play<small>连词成句 · 角色扮演</small></b>
+      <p>In every lesson: <b>Build</b> puts the words of a sentence in order, and <b>🎭 Role play</b> in Browse lets you play one side of a dialogue.</p><span class="tag">In the lessons</span></a>
+  </div>
+</main>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../theme.css">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>词汇 · Vocabulary · 学习</title>
+<meta name="description" content="Practise every HSK 1–3 word, from easy to hard: endless questions that find your level and bring back your mistakes.">
+<style>
+  :root {
+    --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560;
+    --text: #eee; --text-muted: #999; --border: #2a2a4a; --pinyin: #f0c040; --english: #80d0ff; --success: #4caf50; --danger: #f44336;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  main { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-weight: 300; font-size: 2rem; letter-spacing: 2px; text-align: center; margin: .5rem 0 .3rem; }
+  h1 span { color: var(--accent); font-weight: 600; }
+  .sub { text-align: center; color: var(--text-muted); margin: 0 auto 1.2rem; max-width: 34rem; font-size: .95rem; }
+  .muted { color: var(--text-muted); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; }
+
+  /* where you are: HSK 1 | HSK 2 | HSK 3 with a marker */
+  .where { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .5rem; font-size: .9rem; }
+  .where b { color: var(--text); }
+  .ladder { position: relative; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--border); }
+  .ladder .seg { position: relative; height: 100%; border-right: 2px solid var(--bg); }
+  .ladder .seg:last-child { border-right: 0; }
+  .ladder .seg span { position: absolute; inset: 0 auto 0 0; background: var(--success); opacity: .75; }
+  .ladder-wrap { position: relative; margin-bottom: .3rem; }
+  .marker { position: absolute; top: -5px; width: 4px; height: 22px; border-radius: 2px; background: var(--accent); transform: translateX(-2px); transition: left .5s ease; box-shadow: 0 0 0 2px var(--bg); }
+  .ladder-labels { display: flex; font-size: .72rem; color: var(--text-muted); }
+  .ladder-labels span { text-align: left; padding-left: .2rem; }
+  .stats { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: var(--text-muted); margin-top: .7rem; }
+  .stats b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .stats .ok { color: var(--success); } .stats .bad { color: var(--danger); }
+
+  .qcard { text-align: center; padding: 1.4rem 1rem 1.2rem; }
+  .ask { color: var(--text-muted); font-size: .8rem; letter-spacing: .6px; text-transform: uppercase; }
+  .why { display: inline-block; margin-top: .4rem; font-size: .72rem; padding: .1rem .55rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+  .why.mistake { border-color: var(--danger); color: var(--danger); }
+  .why.new { border-color: var(--pinyin); color: var(--pinyin); }
+  .prompt { margin: .7rem 0 1.2rem; line-height: 1.3; }
+  .prompt.zh { font-size: 3.4rem; }
+  .prompt.en { font-size: 1.5rem; color: var(--english); }
+  .prompt.gap { font-size: 1.8rem; line-height: 1.5; }
+  .prompt.gap .blank { color: var(--accent); }
+  .hint { color: var(--english); margin: -.6rem 0 1rem; }
+  .hint.big { font-size: 1.25rem; margin: .5rem 0 1rem; }
+  .hear { font-size: 2.6rem; width: 6rem; height: 6rem; border-radius: 50%; border: 2px solid var(--accent); background: transparent; color: var(--text); cursor: pointer; }
+  .opts { display: grid; gap: .6rem; }
+  .opt { font: inherit; font-size: 1.15rem; padding: .95rem 1rem; border-radius: 14px; cursor: pointer; background: var(--bg); color: var(--text); border: 1px solid var(--border); position: relative; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .k { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); font-size: .7rem; color: var(--text-muted); }
+  .opt.zh { font-size: 1.7rem; } .opt.py { color: var(--pinyin); }
+  .opt.right { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--bg)); }
+  .opt.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 18%, var(--bg)); }
+  .opt:disabled { cursor: default; }
+  .opts.answered .opt:not(.right):not(.wrong) { display: none; }
+  .bline { min-height: 4rem; display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; align-content: flex-start; padding: .6rem; border-radius: 14px; border: 2px dashed var(--border); margin-bottom: .9rem; }
+  .bline.ok { border-style: solid; border-color: var(--success); } .bline.bad { border-style: solid; border-color: var(--danger); }
+  .bpool { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; min-height: 3.2rem; margin-bottom: .9rem; }
+  .btile { font: inherit; display: grid; padding: .45rem .75rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .btile .z { font-size: 1.5rem; } .btile .p { font-size: .75rem; color: var(--pinyin); }
+  .btn { font: inherit; font-size: 1rem; padding: .7rem 1.3rem; border-radius: 12px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.primary:disabled { opacity: .5; cursor: default; }
+  .btn.big { width: 100%; }
+
+  .feedback { text-align: center; padding: 1.1rem 1rem; border-radius: 16px; margin-top: 1rem; border: 1px solid var(--border); }
+  .feedback.ok { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--card)); }
+  .feedback.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--card)); }
+  .verdict { font-weight: 700; font-size: 1.1rem; }
+  .feedback.ok .verdict { color: var(--success); } .feedback.bad .verdict { color: var(--danger); }
+  .w-zh { font-size: 2.8rem; margin-top: .4rem; } .w-py { color: var(--pinyin); font-size: 1.2rem; } .w-en { color: var(--english); margin-top: .1rem; }
+  .w-sent { font-size: 1.5rem; line-height: 1.45; margin-top: .6rem; } .w-sent mark { background: none; color: var(--accent); font-weight: 600; }
+  .w-sent-py { color: var(--pinyin); font-size: .95rem; } .w-sent-en { color: var(--english); font-size: .95rem; }
+  .chose { color: var(--text-muted); font-size: .85rem; margin-top: .5rem; }
+  .from { display: block; margin-top: .9rem; font-size: .85rem; color: var(--text-muted); text-decoration: none; }
+  .from:hover { color: var(--text); }
+  .from .mbar-track { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; max-width: 16rem; margin: .35rem auto 0; }
+  .from .mbar-track span { display: block; height: 100%; background: var(--success); }
+  .feedback .btn { margin-top: .9rem; }
+
+  .foot { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; font-size: .85rem; }
+  .foot select { font: inherit; font-size: .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; max-width: 100%; }
+  .loading { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+  .levelup { text-align: center; color: var(--pinyin); font-weight: 600; font-size: .9rem; margin-top: .6rem; animation: pop .4s ease-out; }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>词汇 <span>Vocabulary</span></h1>
+  <p class="sub">Every word of HSK 1 to 3, from easy to hard. It never ends: it finds your level as you go, brings back the words you got wrong and counts towards each chapter's mastery.</p>
+  <div id="app"><div class="loading">Loading the HSK 1–3 words…</div></div>
+</main>
+
+<script src="../nav.js"></script>
+<script src="../progress.js"></script>
+<script src="../build.js"></script>
+<script>
+/*
+ * Vocabulary: endless practice of the HSK 1–3 words.
+ *
+ * The words of all 50 HSK lessons, in course order, make one ladder (easy → hard). Your level is a
+ * position on that ladder, estimated like a chess rating: a right answer on a word above your level
+ * moves you up more than one below it, and the other way round for wrong answers. Most questions
+ * come from around your level, preferring words you don't know yet; some are your mistakes (and a
+ * word you just got wrong comes back a few questions later); and now and then a question jumps far
+ * ahead or back to check the level quietly, which is how someone who knows HSK 1 gets out of it fast.
+ *
+ * Answers go to Progress.record with the word's lesson, so they count for that chapter's mastery
+ * on the class page and feed the mistakes list. The level is kept in localStorage (synced when
+ * signed in): chinesePractice.vocab.v1 = {pos, answered, right, wrong, best}.
+ */
+const LEVELS = [{ dir: "hsk1", name: "HSK 1" }, { dir: "hsk2", name: "HSK 2" }, { dir: "hsk3", name: "HSK 3" }];
+const WORD_SECTIONS = /^(生词|词汇|新词|教室词汇|专名|专有名词)/;
+const KEY = "chinesePractice.vocab.v1";
+const SPREAD = 14;      // how sharply "right" gets less likely above your level (in words)
+const WINDOW = 14;      // questions come from about this far around your level
+const JUMP_CHANCE = 0.1;
+const MISTAKE_CHANCE = 0.22;
+const ASK = {
+  zh_en: "What does it mean?", zh_py: "Choose the pinyin", en_zh: "Choose the character", en_py: "Choose the pinyin",
+  zh_tone: "Choose the right tones", au_zh: "Listen — which word is it?", au_en: "Listen — what does it mean?",
+  gap: "Fill the gap", order: "Put the words in order",
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const app = document.getElementById("app");
+const rnd = n => Math.floor(Math.random() * n);
+const pickOne = a => a[rnd(a.length)];
+function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let words = [];         // the ladder: {zh, py, en, dir, id, title, num, level, i}
+let lessons = [];       // {dir, id, title, num, level, start, end, data}
+const byZh = new Map();
+let st = load();
+let session = { right: 0, wrong: 0, streak: 0 };
+let recent = [];        // last words asked, not asked again right away
+let again = [];         // words you just got wrong: {zh, due}
+let q = null, answered = false;
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.pos === "number") return s; } catch (e) {}
+  return { pos: 0, answered: 0, right: 0, wrong: 0, best: 0 };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+// ---------- reading out loud ----------
+function speak(text) {
+  if (!text || typeof speechSynthesis === "undefined") return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = 0.8;
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
+
+// ---------- the words of HSK 1–3, in course order ----------
+async function loadAll() {
+  const perLevel = await Promise.all(LEVELS.map(async L => {
+    const html = await fetch(`../${L.dir}/`).then(r => r.text());
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const cards = [...doc.querySelectorAll("a.lesson-card")].map(a => ({
+      id: new URL(a.getAttribute("href"), location.origin + `/${L.dir}/`).searchParams.get("id"),
+      num: a.querySelector(".lesson-num")?.textContent.trim() || "",
+      title: a.querySelector("h3")?.textContent.trim() || "",
+    })).filter(c => c.id);
+    return Promise.all(cards.map(c => fetch(`../${L.dir}/data/${encodeURIComponent(c.id)}.json`).then(r => r.json())
+      .then(j => ({ ...c, dir: L.dir, level: L.name, data: j.data || [] })).catch(() => null)));
+  }));
+  perLevel.flat().filter(Boolean).forEach(l => {
+    l.start = words.length;
+    l.data.forEach(sec => {
+      if (!WORD_SECTIONS.test(sec.topic || "")) return;
+      sec.items.forEach(it => {
+        const zh = (it.zh || "").trim();
+        if (!zh || !it.py || !it.en || byZh.has(zh)) return;
+        const w = { zh, py: it.py.trim(), en: it.en.trim(), dir: l.dir, id: l.id, title: l.title, num: l.num, level: l.level, i: words.length };
+        byZh.set(zh, w);
+        words.push(w);
+      });
+    });
+    l.end = words.length;
+    if (l.end > l.start) lessons.push(l);
+  });
+  st.pos = Math.max(0, Math.min(words.length - 1, st.pos));
+}
+const lessonOf = w => lessons.find(l => l.dir === w.dir && l.id === w.id);
+const lessonAt = pos => lessons.find(l => pos < l.end) || lessons[lessons.length - 1];
+
+// The lesson's sentences, cut into words (build.js), for "fill the gap" and "build the sentence".
+const sentCache = new Map();
+function sentencesOf(l) {
+  if (!sentCache.has(l)) sentCache.set(l, Build.puzzles(l.data).filter(p => p.words.length <= 9));
+  return sentCache.get(l);
+}
+
+// ---------- what you know ----------
+function known(zh) {
+  const s = Progress.stats(zh);
+  return !!s && s.right > 0 && (s.wrong === 0 || s.pct > 75);
+}
+const isMistakeWord = zh => { const s = Progress.stats(zh); return !!s && s.wrong > 0 && s.pct <= 75; };
+
+// ---------- choosing the next word ----------
+function nextWord() {
+  const pos = Math.round(st.pos);
+  const due = again.find(a => a.due <= st.answered && !recent.includes(a.zh));
+  if (due) { again = again.filter(a => a !== due); return { w: byZh.get(due.zh), why: "mistake" }; }
+
+  const r = Math.random();
+  if (r < MISTAKE_CHANCE) {
+    const mis = Progress.list().map(m => byZh.get(m.zh)).filter(w => w && !recent.includes(w.zh) && w.i <= pos + WINDOW * 2);
+    if (mis.length) return { w: pickOne(mis.slice(0, 8)), why: "mistake" };
+  }
+  if (r > 1 - JUMP_CHANCE && st.answered >= 4) {
+    // A quiet level check: far ahead (more often) or back.
+    const ahead = Math.random() < 0.65;
+    const dist = ahead ? 40 + rnd(160) : 25 + rnd(110);
+    const at = Math.max(0, Math.min(words.length - 1, pos + (ahead ? dist : -dist)));
+    if (Math.abs(at - pos) >= 20) {
+      const near = words.slice(Math.max(0, at - 6), at + 7).filter(w => !recent.includes(w.zh));
+      const pick = near.filter(w => !known(w.zh));
+      if (near.length) return { w: pickOne(pick.length ? pick : near), why: "probe" };
+    }
+  }
+  // Around your level: unknown words first, known ones now and then.
+  const lo = Math.max(0, pos - WINDOW), hi = Math.min(words.length, pos + WINDOW + 1);
+  const pool = words.slice(lo, hi).filter(w => !recent.includes(w.zh));
+  const weighted = pool.flatMap(w => {
+    const s = Progress.stats(w.zh);
+    const weight = !s ? 4 : known(w.zh) ? (s.right >= 3 ? 0.3 : 1) : 3;
+    return Array(Math.max(1, Math.round(weight * 2))).fill(w).slice(0, weight < 1 && Math.random() > weight ? 0 : undefined);
+  });
+  const w = pickOne(weighted.length ? weighted : pool.length ? pool : words);
+  return { w, why: Progress.stats(w.zh) ? "" : "new" };
+}
+
+// ---------- making a question ----------
+const TONES = { a: "aāáǎà", e: "eēéěè", i: "iīíǐì", o: "oōóǒò", u: "uūúǔù", ü: "üǖǘǚǜ", A: "AĀÁǍÀ", E: "EĒÉĚÈ", O: "OŌÓǑÒ" };
+function toneOf(ch) {
+  for (const [base, forms] of Object.entries(TONES)) { const t = forms.indexOf(ch); if (t > 0) return [base, t]; }
+  return null;
+}
+/** The pinyin with other tones. Not for words with 不 or 一 (their tone changes with what follows). */
+function toneVariants(w) {
+  if (w.zh.length > 1 && /[不一]/.test(w.zh)) return [];
+  const chars = [...w.py];
+  const marks = chars.map((c, i) => toneOf(c) ? i : -1).filter(i => i >= 0);
+  if (!marks.length) return [];
+  const out = new Set();
+  for (let t = 0; t < 60 && out.size < 3; t++) {
+    const v = [...chars];
+    marks.forEach(i => { v[i] = TONES[toneOf(chars[i])[0]][1 + rnd(4)]; });
+    const s = v.join("");
+    if (s !== w.py) out.add(s);
+  }
+  return [...out];
+}
+/** Three wrong options from words near this one, all with a different answer. */
+function distractors(w, field, sameLength = false) {
+  const near = words.slice(Math.max(0, w.i - 60), w.i + 60).filter(x => x !== w);
+  let pool = shuffle(near.length >= 3 ? near : words.filter(x => x !== w));
+  if (sameLength) pool.sort((a, b) => Math.abs([...a.zh].length - [...w.zh].length) - Math.abs([...b.zh].length - [...w.zh].length));
+  const seen = new Set([w[field].toLowerCase()]);
+  const out = [];
+  for (const x of pool) {
+    const k = x[field].toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(x[field]);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+function makeQuestion({ w, why }) {
+  const fresh = !Progress.stats(w.zh);
+  const types = fresh ? ["zh_en", "zh_en", "en_zh", "au_en"]
+    : ["zh_en", "zh_py", "en_zh", "en_py", "zh_tone", "au_zh", "au_en", "gap", "gap", "order"];
+  let type = pickOne(types);
+  const l = lessonOf(w);
+
+  if (type === "gap" || type === "order") {
+    const sents = sentencesOf(l).filter(p => p.words.some(x => x.zh === w.zh));
+    if (sents.length) {
+      const p = pickOne(sents);
+      const base = { type, w, why, en: p.en, sentence: { zh: p.full, py: p.fullPy, en: p.en } };
+      if (type === "order") {
+        let order = shuffle(p.words.map((_, i) => i));
+        if (order.every((v, i) => v === i)) order = order.reverse();
+        return { ...base, tiles: order.map(i => p.words[i]), answer: p.words.map(x => x.zh).join("") };
+      }
+      const b = p.words.findIndex(x => x.zh === w.zh);
+      let k = 0, hanBefore = p.words.slice(0, b).map(x => x.zh).join("").length, text = "";
+      for (const ch of p.full) {
+        const han = /[㐀-鿿]/.test(ch);
+        if (han && k >= hanBefore && k < hanBefore + [...w.zh].length) { if (k === hanBefore) text += "＿＿"; }
+        else text += ch;
+        if (han) k++;
+      }
+      const options = shuffle([w.zh, ...distractors(w, "zh", true).filter(z => !p.words.some(x => x.zh === z))]).slice(0, 4);
+      if (!options.includes(w.zh)) options[0] = w.zh;
+      return { ...base, prompt: text, options: shuffle(options), right: w.zh };
+    }
+    type = "zh_py";
+  }
+  if (type === "zh_tone") {
+    const v = toneVariants(w);
+    if (v.length) return { type, w, why, prompt: w.zh, from: "zh", to: "py", options: shuffle([w.py, ...v]), right: w.py };
+    type = "zh_py";
+  }
+  const [from, to] = { zh_en: ["zh", "en"], zh_py: ["zh", "py"], en_zh: ["en", "zh"], en_py: ["en", "py"], au_zh: ["au", "zh"], au_en: ["au", "en"] }[type];
+  return { type, w, why, from, to, prompt: from === "au" ? w.zh : w[from], options: shuffle([w[to], ...distractors(w, to, to === "zh")]), right: w[to] };
+}
+
+// ---------- the level ----------
+/** Move the level like a rating: how surprising was this answer for a word at this place? */
+function updateLevel(w, ok, probe) {
+  const before = st.pos;
+  const expected = 1 / (1 + Math.exp((w.i - st.pos) / SPREAD));
+  const k = Math.max(5, 40 * Math.pow(0.95, st.answered)) * (probe ? 1.6 : 1);
+  let next = st.pos + k * ((ok ? 1 : 0) - expected);
+  // Learning: a new word you just got right nudges you on, so the ladder keeps moving.
+  if (ok && w.i >= st.pos - 2) next += 0.6;
+  st.pos = Math.max(0, Math.min(words.length - 1, next));
+  st.answered++;
+  st[ok ? "right" : "wrong"]++;
+  st.best = Math.max(st.best || 0, Math.round(st.pos));
+  save();
+  return lessonAt(Math.round(st.pos)) !== lessonAt(Math.round(before)) && st.pos > before;
+}
+
+// ---------- the page ----------
+function headerHtml() {
+  const total = words.length;
+  const knownCount = words.filter(w => known(w.zh)).length;
+  const cur = lessonAt(Math.round(st.pos));
+  const segs = LEVELS.map(L => {
+    const ws = words.filter(w => w.level === L.name);
+    const k = ws.filter(w => known(w.zh)).length;
+    return `<div class="seg" style="width:${ws.length / total * 100}%" title="${L.name}: ${k} of ${ws.length} known"><span style="width:${ws.length ? k / ws.length * 100 : 0}%"></span></div>`;
+  }).join("");
+  const labels = LEVELS.map(L => `<span style="width:${words.filter(w => w.level === L.name).length / total * 100}%">${L.name}</span>`).join("");
+  return `<div class="panel">
+    <div class="where"><span>You're at <b>${esc(cur.level)} · ${esc(cur.num || "")}</b> <span class="muted">${esc(cur.title)}</span></span>
+      <span class="muted"><b>${knownCount}</b> / ${total} words known</span></div>
+    <div class="ladder-wrap"><div class="ladder">${segs}</div><div class="marker" style="left:${st.pos / Math.max(1, total - 1) * 100}%"></div></div>
+    <div class="ladder-labels">${labels}</div>
+    <div class="stats"><span>Today: <b class="ok">✓ ${session.right}</b> · <b class="bad">✗ ${session.wrong}</b></span><span>In a row: <b>${session.streak}</b></span>
+      <span>Mistakes to practise: <b>${Progress.list().filter(m => byZh.has(m.zh)).length}</b></span></div>
+  </div>`;
+}
+
+function promptHtml(q) {
+  if (q.from === "au") return `<div class="prompt"><button type="button" class="hear" data-say="${esc(q.prompt)}" aria-label="Play again">🔊</button></div>`;
+  if (q.type === "gap") return `<div class="prompt gap">${esc(q.prompt).replace("＿＿", `<span class="blank">＿＿</span>`)}</div><div class="hint">${esc(q.en)}</div>`;
+  if (q.type === "order") return `<div class="hint big">${esc(q.en)}</div>`;
+  return `<div class="prompt ${q.from === "zh" ? "zh" : "en"}">${esc(q.prompt)}</div>`;
+}
+
+function render() {
+  q = makeQuestion(nextWord());
+  recent = [q.w.zh, ...recent].slice(0, 8);
+  answered = false;
+  const why = q.why === "mistake" ? `<span class="why mistake">From your mistakes</span>` : q.why === "new" ? `<span class="why new">New word</span>` : "";
+  const toCls = q.type === "gap" ? "zh" : q.to;
+  app.innerHTML = `${headerHtml()}
+    <div class="panel qcard">
+      <div class="ask">${esc(ASK[q.type])}</div>${why}
+      ${promptHtml(q)}
+      ${q.type === "order"
+        ? `<div class="bline" id="bline"></div><div class="bpool" id="bpool">${q.tiles.map((t, i) => `<button type="button" class="btile" data-i="${i}"><span class="z">${esc(t.zh)}</span><span class="p">${esc(t.py)}</span></button>`).join("")}</div>
+           <button class="btn primary big" id="bcheck" disabled>Check</button>`
+        : `<div class="opts">${q.options.map((o, i) => `<button class="opt ${toCls}" data-i="${i}"><span class="k">${i + 1}</span>${esc(o)}</button>`).join("")}</div>`}
+      <div id="fb"></div>
+    </div>
+    ${footHtml()}`;
+  if (q.type === "order") {
+    const line = app.querySelector("#bline"), pool = app.querySelector("#bpool"), check = app.querySelector("#bcheck");
+    app.querySelectorAll(".btile").forEach(b => b.onclick = () => {
+      if (answered) return;
+      (b.parentElement === pool ? line : pool).appendChild(b);
+      check.disabled = line.children.length !== q.tiles.length;
+    });
+    check.onclick = () => {
+      const got = [...line.children].map(b => q.tiles[Number(b.dataset.i)].zh).join("");
+      line.classList.add(got === q.answer ? "ok" : "bad");
+      check.hidden = true;
+      finish(got === q.answer, null);
+    };
+  } else {
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(b));
+  }
+  wireFoot();
+  if (q.from === "au") setTimeout(() => speak(q.prompt), 250);
+}
+
+function choose(btn) {
+  if (answered) return;
+  const text = q.options[Number(btn.dataset.i)];
+  const ok = text === q.right;
+  btn.classList.add(ok ? "right" : "wrong");
+  if (!ok) app.querySelectorAll(".opt").forEach(b => { if (q.options[Number(b.dataset.i)] === q.right) b.classList.add("right"); });
+  app.querySelector(".opts").classList.add("answered");
+  finish(ok, ok ? null : text);
+}
+
+function finish(ok, chose) {
+  answered = true;
+  app.querySelectorAll(".opt").forEach(b => (b.disabled = true));
+  const w = q.w, l = lessonOf(w);
+  Progress.record({ zh: w.zh, py: w.py, en: w.en }, ok, { dir: w.dir, lessonId: w.id, lessonTitle: `${w.num} ${w.title}`.trim(), topic: "生词 · Vocabulary" });
+  const levelUp = updateLevel(w, ok, q.why === "probe");
+  session[ok ? "right" : "wrong"]++;
+  session.streak = ok ? session.streak + 1 : 0;
+  if (!ok) again = again.filter(a => a.zh !== w.zh).concat({ zh: w.zh, due: st.answered + 3 + rnd(3) });
+  speak(q.sentence ? q.sentence.zh : w.zh);
+
+  const m = Progress.masteryOf(words.slice(l.start, l.end));
+  const chosen = chose && byZh.get(chose) && chose !== w.zh ? byZh.get(chose) : null;
+  let sent = "";
+  if (q.sentence) {
+    sent = `<div class="w-sent">${esc(q.sentence.zh).replace(esc(w.zh), `<mark>${esc(w.zh)}</mark>`)}</div>
+      <div class="w-sent-py">${esc(q.sentence.py)}</div><div class="w-sent-en">${esc(q.sentence.en)}</div>`;
+  }
+  app.querySelector("#fb").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}">
+    <div class="verdict">${ok ? "✓ Right" : "✗ Not quite"}</div>
+    <div class="w-zh">${esc(w.zh)}</div><div class="w-py">${esc(w.py)}</div><div class="w-en">${esc(w.en)}</div>
+    ${sent}
+    ${chosen ? `<div class="chose">You chose ${esc(chosen.zh)} · ${esc(chosen.py)} · ${esc(chosen.en)}</div>` : chose ? `<div class="chose">You chose ${esc(chose)}</div>` : ""}
+    <a class="from" href="../${w.dir}/lesson.html?id=${encodeURIComponent(w.id)}">${esc(w.level)} · ${esc(w.num)} ${esc(w.title)} — ${m.known} of ${m.total} words known
+      <div class="mbar-track"><span style="width:${m.pct}%"></span></div></a>
+    ${levelUp ? `<div class="levelup">⬆ On to ${esc(lessonAt(Math.round(st.pos)).level)} · ${esc(lessonAt(Math.round(st.pos)).num)}</div>` : ""}
+    <button class="btn" id="next">Next →</button></div>`;
+  app.querySelector(".panel").outerHTML = headerHtml();
+  app.querySelector("#next").onclick = next;
+  if (ok) timer = setTimeout(next, q.sentence ? 2600 : 1500);
+}
+let timer = null;
+function next() { clearTimeout(timer); render(); }
+
+document.addEventListener("keydown", e => {
+  if (e.target.closest("select, input")) return;
+  if (answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); return; }
+  const n = Number(e.key);
+  if (!answered && n >= 1 && n <= 4) app.querySelector(`.opt[data-i="${n - 1}"]`)?.click();
+});
+
+function footHtml() {
+  const cur = lessonAt(Math.round(st.pos));
+  return `<div class="foot"><label class="muted">Start somewhere else:
+    <select id="jump">${lessons.map((l, i) => `<option value="${i}" ${l === cur ? "selected" : ""}>${esc(l.level)} · ${esc(l.num)} ${esc(l.title)}</option>`).join("")}</select></label></div>`;
+}
+function wireFoot() {
+  app.querySelector("#jump").onchange = e => {
+    const l = lessons[Number(e.target.value)];
+    st.pos = l.start;
+    st.answered = Math.min(st.answered, 20); // move freely again for a while
+    save();
+    recent = []; again = [];
+    next();
+  };
+}
+
+loadAll().then(() => {
+  if (!words.length) throw new Error("no words");
+  render();
+}).catch(() => { app.innerHTML = `<div class="loading">Couldn't load the words. Open the site through a web server, not as a file.</div>`; });
+</script>
+</body>
+</html>
