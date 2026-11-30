@@ -13,6 +13,8 @@
  *
  * 0. Before all that: the redirect from GitHub Pages to xuexi.nl, and window.Account, which keeps
  *    the progress on the server for signed-in users (see "0b" below and server/lib.php).
+ *
+ * 3. Analytics: Google Tag Manager, only after the visitor says yes (see "3" below).
  */
 (function () {
   // ---------- 0. Move from GitHub Pages to xuexi.nl ----------
@@ -600,4 +602,63 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
+
+  // ---------- 3. Analytics: Google Tag Manager, with consent ----------
+  // Nothing from Google loads until the visitor accepts (the Dutch DPA wants consent for analytics
+  // cookies). The choice is kept in this browser under "consent" ("analytics" or "none"); the
+  // About section on the home page links to window.Consent.ask() to change it. Ads consent stays
+  // denied. Not on the admin and sign-in pages, nor anywhere but xuexi.nl.
+  const GTM_ID = "GTM-5TR66QQK";
+  const CONSENT_KEY = "consent";
+  const measured = location.hostname === "xuexi.nl" && !/^\/(admin|auth)(\/|$)/.test(location.pathname);
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+
+  let gtmLoaded = false;
+  function loadGtm() {
+    if (gtmLoaded || !measured) return;
+    gtmLoaded = true;
+    gtag("consent", "update", { analytics_storage: "granted" });
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+    document.head.appendChild(s);
+  }
+  const choice = () => { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } };
+  function setChoice(v) {
+    try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {}
+    document.querySelector(".consent-bar")?.remove();
+    if (v === "analytics") loadGtm();
+    else if (gtmLoaded) location.reload(); // withdrawing: reload so the tag is gone from this page
+  }
+  function askConsent() {
+    if (document.querySelector(".consent-bar")) return;
+    document.head.appendChild(el(`<style>
+      .consent-bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 2000; width: min(560px, calc(100% - 1.5rem));
+        background: var(--card, #1a1a2e); color: var(--text, #eee); border: 1px solid var(--border, #2a2a4a); border-radius: 14px;
+        box-shadow: 0 8px 28px rgba(0,0,0,.35); padding: .9rem 1rem; font: .9rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .consent-bar p { margin: 0 0 .7rem; }
+      .consent-bar .row { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
+      .consent-bar button { font: inherit; padding: .5rem 1rem; border-radius: 10px; cursor: pointer; border: 1px solid var(--border, #2a2a4a); background: transparent; color: inherit; }
+      .consent-bar button.yes { background: var(--accent, #e94560); border-color: var(--accent, #e94560); color: #fff; font-weight: 600; }
+    </style>`));
+    const bar = el(`<div class="consent-bar" role="dialog" aria-label="Cookies">
+      <p>May this site use Google Analytics cookies to see which pages and games are used? It helps me improve the site. Your practice data never goes to Google.</p>
+      <div class="row"><button type="button" class="no">No, thanks</button><button type="button" class="yes">OK</button></div></div>`);
+    bar.querySelector(".no").onclick = () => setChoice("none");
+    bar.querySelector(".yes").onclick = () => setChoice("analytics");
+    document.body.appendChild(bar);
+  }
+  window.Consent = { ask: askConsent, get: choice };
+  if (measured) {
+    if (choice() === "analytics") loadGtm();
+    else if (!choice()) {
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", askConsent);
+      else askConsent();
+    }
+  }
 })();

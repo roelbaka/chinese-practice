@@ -110,6 +110,7 @@
   .about .facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .2rem; }
   .about .facts span { padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--border); font-size: .82rem; color: var(--text-muted); }
   .about .facts b { color: var(--text); }
+  .about .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
   .about .updated { color: var(--text-muted); font-size: .82rem; margin: .8rem 0 0; }
 
   @media (max-width: 600px) {
@@ -177,6 +178,7 @@
 
   <h3>Made by a learner</h3>
   <p>I'm a student, not a teacher. I check what I put here, but if something looks wrong, trust your teacher and the textbook. Your progress (mistakes, mastery per chapter, your level) is kept in your own browser, and follows you to other devices only when you sign in.</p>
+  <p>If you say yes to cookies, Google Analytics counts which pages and games are used, so I can see what helps. Your answers and progress are never sent to Google. <button type="button" class="linkbtn" onclick="window.Consent && Consent.ask()">Cookie settings</button></p>
 
   <div class="facts"><span><b>90</b> lessons</span><span><b>1,355</b> HSK 1–4 words</span><span>notes after every class</span><span>free, no ads</span></div>
   <p class="updated">Last updated <time datetime="2026-11-29">29 November 2026</time></p>
