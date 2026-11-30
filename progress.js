@@ -28,7 +28,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
   }
 
-  const CLASS_NAMES = { beginners: "Beginners", improvers: "Improvers", hsk1: "HSK 1", hsk2: "HSK 2", hsk3: "HSK 3", proverbs: "Proverbs" };
+  const CLASS_NAMES = { beginners: "Beginners", improvers: "Improvers", hsk1: "HSK 1", hsk2: "HSK 2", hsk3: "HSK 3", hsk4: "HSK 4", proverbs: "Proverbs" };
 
   /** Where the current page's lesson lives: { dir, id, title }. Empty on the mistakes page itself. */
   function here() {

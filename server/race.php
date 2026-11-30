@@ -27,7 +27,7 @@ const RACE_FIELDS = ['zh_py' => ['zh', 'py'], 'zh_en' => ['zh', 'en'], 'en_zh' =
 const RACE_SENTENCE_TYPES = ['gap', 'order'];
 const RACE_TEAMS = ['红队 Red', '蓝队 Blue'];
 const RACE_TEAM_WRONG = 2; // points a wrong answer costs your team
-const RACE_CLASSES = ['beginners', 'improvers', 'hsk1', 'hsk2', 'hsk3'];
+const RACE_CLASSES = ['beginners', 'improvers', 'hsk1', 'hsk2', 'hsk3', 'hsk4'];
 const RACE_MAX_PLAYERS = 60;
 const RACE_WORD_SECTIONS = '/^(生词|词汇|新词|教室词汇|专名|专有名词)/u'; // same as nav.js "words"
 

@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>词汇 · Vocabulary · 学习</title>
-<meta name="description" content="Practise every HSK 1–3 word, from easy to hard: endless questions that find your level and bring back your mistakes.">
+<meta name="description" content="Practise every HSK 1–4 word, from easy to hard: endless questions that find your level and bring back your mistakes.">
 <style>
   :root {
     --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560;
@@ -96,8 +96,8 @@
 <body>
 <main>
   <h1>词汇 <span>Vocabulary</span></h1>
-  <p class="sub">Every word of HSK 1 to 3, from easy to hard. It never ends: it finds your level as you go, brings back the words you got wrong and counts towards each chapter's mastery.</p>
-  <div id="app"><div class="loading">Loading the HSK 1–3 words…</div></div>
+  <p class="sub">Every word of HSK 1 to 4, from easy to hard. It never ends: it finds your level as you go, brings back the words you got wrong and counts towards each chapter's mastery.</p>
+  <div id="app"><div class="loading">Loading the HSK 1–4 words…</div></div>
 </main>
 
 <script src="../nav.js"></script>
@@ -105,7 +105,7 @@
 <script src="../build.js"></script>
 <script>
 /*
- * Vocabulary: endless practice of the HSK 1–3 words. Silent: nothing is read out unless you tap 🔊.
+ * Vocabulary: endless practice of the HSK 1–4 words (HSK 4: the word sets in hsk4/, most common first). Silent: nothing is read out unless you tap 🔊.
  *
  * The words of all 50 HSK lessons, in course order, make one ladder (easy → hard). Your level is a
  * position on that ladder, estimated like a chess rating: a right answer on a word above your level
@@ -119,7 +119,7 @@
  * on the class page and feed the mistakes list. The level is kept in localStorage (synced when
  * signed in): chinesePractice.vocab.v1 = {pos, answered, right, wrong, best}.
  */
-const LEVELS = [{ dir: "hsk1", name: "HSK 1" }, { dir: "hsk2", name: "HSK 2" }, { dir: "hsk3", name: "HSK 3" }];
+const LEVELS = [{ dir: "hsk1", name: "HSK 1" }, { dir: "hsk2", name: "HSK 2" }, { dir: "hsk3", name: "HSK 3" }, { dir: "hsk4", name: "HSK 4" }];
 const WORD_SECTIONS = /^(生词|词汇|新词|教室词汇|专名|专有名词)/;
 const KEY = "chinesePractice.vocab.v1";
 const SPREAD = 14;      // how sharply "right" gets less likely above your level (in words)
@@ -168,7 +168,7 @@ function speak(text) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
 
-// ---------- the words of HSK 1–3, in course order ----------
+// ---------- the words of HSK 1–4, in course order ----------
 async function loadAll() {
   const perLevel = await Promise.all(LEVELS.map(async L => {
     const html = await fetch(`../${L.dir}/`).then(r => r.text());

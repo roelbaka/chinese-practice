@@ -269,6 +269,7 @@
     { dir: "hsk1",      zh: "HSK 1",  en: "Standard Course" },
     { dir: "hsk2",      zh: "HSK 2",  en: "Standard Course" },
     { dir: "hsk3",      zh: "HSK 3",  en: "Standard Course" },
+    { dir: "hsk4",      zh: "HSK 4",  en: "Vocabulary" },
     { dir: "proverbs",  zh: "成语谚语", en: "Proverbs" },
   ];
 

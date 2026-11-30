@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 
 SITE = 'https://xuexi.nl'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLASSES = ['beginners', 'improvers', 'hsk1', 'hsk2', 'hsk3', 'proverbs']
+CLASSES = ['beginners', 'improvers', 'hsk1', 'hsk2', 'hsk3', 'hsk4', 'proverbs']
 
 
 def changed(*paths):
