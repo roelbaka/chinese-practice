@@ -485,7 +485,7 @@
       <div class="snav-body"><div class="snav-inner">
         <div class="snav-quick">
           <a class="snav-tile t-daily" href="${esc(new URL("daily/" + (DAILY_CLASSES.includes(currentDir) ? `?class=${currentDir}` : ""), ROOT).href)}"><span class="ic">🔥</span><b>Daily challenge</b><span class="zh">每日挑战</span><span class="sm">10 questions · keep your streak</span></a>
-          <a class="snav-tile t-mistakes" href="${esc(new URL("mistakes/lesson.html?id=mistakes", ROOT).href)}"><span class="ic">🎯</span><b>Practise mistakes</b><span class="zh">错题</span><span class="sm"><span class="snav-count"></span></span></a>
+          <a class="snav-tile t-mistakes" href="${esc(new URL("review/", ROOT).href)}"><span class="ic">🎯</span><b>Practise mistakes</b><span class="zh">错题</span><span class="sm"><span class="snav-count"></span></span></a>
           <a class="snav-tile t-journal" href="${esc(new URL("journal/", ROOT).href)}"><span class="ic">📓</span><b>Class journal</b><span class="zh">课堂笔记</span><span class="sm">Notes from every class</span></a>
           <a class="snav-tile t-homework" href="${esc(new URL("homework/", ROOT).href)}"><span class="ic">📝</span><b>Homework</b><span class="zh">作业</span><span class="sm">What's due, per class</span></a>
         </div>

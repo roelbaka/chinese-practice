@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../theme.css">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>错题复习 · Mistakes review · 学习</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #0f0f0f; --card: #1a1a2e; --card-hover: #222244; --accent: #e94560;
+    --text: #eee; --text-muted: #999; --border: #2a2a4a; --pinyin: #f0c040; --english: #80d0ff; --success: #4caf50; --danger: #f44336;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  main { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-weight: 300; font-size: 2rem; letter-spacing: 2px; text-align: center; margin: .5rem 0 .3rem; }
+  h1 span { color: var(--accent); font-weight: 600; }
+  .sub { text-align: center; color: var(--text-muted); margin: 0 auto 1rem; max-width: 34rem; font-size: .95rem; }
+  .links { text-align: center; margin-bottom: 1.2rem; font-size: .85rem; }
+  .links a { color: var(--text-muted); }
+  .muted { color: var(--text-muted); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; }
+  .stats { display: flex; gap: .6rem 1.2rem; flex-wrap: wrap; justify-content: center; font-size: .88rem; color: var(--text-muted); }
+  .stats b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .stats .ok { color: var(--success); } .stats .bad { color: var(--danger); }
+  .extra { text-align: center; font-size: .82rem; color: var(--pinyin); margin-top: .5rem; }
+
+  .qcard { text-align: center; padding: 1.4rem 1rem 1.2rem; }
+  .ask { color: var(--text-muted); font-size: .8rem; letter-spacing: .6px; text-transform: uppercase; }
+  .kind { display: inline-block; margin-top: .4rem; font-size: .72rem; padding: .1rem .55rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+  .prompt { margin: .7rem 0 1.2rem; line-height: 1.3; }
+  .prompt.zh { font-size: 3.2rem; }
+  .prompt.zh.long { font-size: 1.8rem; line-height: 1.5; }
+  .prompt.en { font-size: 1.45rem; color: var(--english); }
+  .prompt.gap { font-size: 1.8rem; line-height: 1.5; }
+  .prompt.gap .blank { color: var(--accent); }
+  .hint { color: var(--english); margin: -.6rem 0 1rem; }
+  .hint.big { font-size: 1.25rem; margin: .5rem 0 1rem; }
+  .opts { display: grid; gap: .6rem; }
+  .opt { font: inherit; font-size: 1.1rem; padding: .9rem 1rem; border-radius: 14px; cursor: pointer; background: var(--bg); color: var(--text); border: 1px solid var(--border); position: relative; line-height: 1.4; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .k { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); font-size: .7rem; color: var(--text-muted); }
+  .opt.zh { font-size: 1.6rem; } .opt.zh.long { font-size: 1.15rem; } .opt.py { color: var(--pinyin); }
+  .opt.right { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--bg)); }
+  .opt.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 18%, var(--bg)); }
+  .opt:disabled { cursor: default; }
+  .opts.answered .opt:not(.right):not(.wrong) { display: none; }
+  .typed { display: flex; gap: .5rem; }
+  .typed input { flex: 1; font: inherit; font-size: 1.3rem; padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--pinyin); text-align: center; }
+  .typed input:focus { outline: none; border-color: var(--accent); }
+  .typed input.ok { border-color: var(--success); } .typed input.bad { border-color: var(--danger); }
+  .typenote { font-size: .78rem; color: var(--text-muted); margin-top: .5rem; }
+  .bline { min-height: 4rem; display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; align-content: flex-start; padding: .6rem; border-radius: 14px; border: 2px dashed var(--border); margin-bottom: .9rem; }
+  .bline.ok { border-style: solid; border-color: var(--success); } .bline.bad { border-style: solid; border-color: var(--danger); }
+  .bpool { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; min-height: 3.2rem; margin-bottom: .9rem; }
+  .btile { font: inherit; display: grid; padding: .45rem .75rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .btile .z { font-size: 1.5rem; } .btile .p { font-size: .75rem; color: var(--pinyin); }
+  .btn { font: inherit; font-size: 1rem; padding: .7rem 1.3rem; border-radius: 12px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.primary:disabled { opacity: .5; cursor: default; }
+  .btn.big { width: 100%; }
+
+  .feedback { text-align: center; padding: 1.1rem 1rem; border-radius: 16px; margin-top: 1rem; border: 1px solid var(--border); }
+  .feedback.ok { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--card)); }
+  .feedback.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--card)); }
+  .verdict { font-weight: 700; font-size: 1.1rem; }
+  .feedback.ok .verdict { color: var(--success); } .feedback.bad .verdict { color: var(--danger); }
+  .w-zh { font-size: 2.6rem; margin-top: .4rem; } .w-zh.long { font-size: 1.6rem; line-height: 1.45; }
+  .w-py { color: var(--pinyin); font-size: 1.15rem; } .w-en { color: var(--english); margin-top: .1rem; }
+  .w-sent { font-size: 1.4rem; line-height: 1.45; margin-top: .7rem; } .w-sent mark { background: none; color: var(--accent); font-weight: 600; }
+  .w-sent-py { color: var(--pinyin); font-size: .92rem; } .w-sent-en { color: var(--english); font-size: .92rem; }
+  .chose { color: var(--text-muted); font-size: .85rem; margin-top: .5rem; }
+  .from { display: block; margin-top: .7rem; font-size: .8rem; color: var(--text-muted); }
+  .say { font-size: .9rem; vertical-align: middle; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+  .feedback .btn { margin-top: .9rem; }
+  .feedback .pmeter { margin-top: .8rem; }
+
+  .empty { text-align: center; padding: 2.5rem 1rem; }
+  .empty .big { font-size: 2.6rem; margin-bottom: .6rem; }
+  .empty p { color: var(--text-muted); margin-bottom: 1rem; }
+  .loading { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>错题复习 <span>Mistakes review</span></h1>
+  <p class="sub">Your mistakes, every time in a different way: from English, to pinyin, typed, tones, in a sentence from the lessons, or building that sentence. The ones due for review come first.</p>
+  <p class="links"><a href="../mistakes/lesson.html?id=mistakes">📋 All mistakes as a list (browse, flashcards, quiz)</a></p>
+  <div id="app"><div class="loading">Loading your mistakes…</div></div>
+</main>
+
+<script src="../nav.js"></script>
+<script src="../progress.js"></script>
+<script src="../build.js"></script>
+<script>
+/*
+ * Mistakes review: the mistakes list (progress.js: spaced-repetition boxes) practised in varied ways.
+ *
+ * Every item comes back as a different kind of question than last time, and the kinds get harder as
+ * the item climbs the boxes:
+ *   box 0   recognise it:   character → meaning, English → character
+ *   box 1   recall details: character → pinyin, the right tones, fill the gap in a lesson sentence
+ *   box 2+  produce it:     type the pinyin, fill the gap, build a sentence with it, English → character
+ * Sentences (mistakes that are whole sentences, or lesson sentences containing a mistaken word) come
+ * from the lessons of the classes your mistakes are from, cut into words by build.js.
+ * Due items first; a wrong answer comes back three questions later. Answers go through
+ * Progress.record, so the boxes and the mistakes list move as usual.
+ */
+const WORD_SECTIONS = /^(生词|词汇|新词|教室词汇|专名|专有名词)/;
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pickOne = a => a[rnd(a.length)];
+function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isSentence = zh => /[，。？！,.?!：:]/.test(zh) || [...zh].length > 6;
+const plain = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ü/g, "v").replace(/ü/g, "v").toLowerCase().replace(/[^a-zv]/g, "");
+
+let words = [];            // word items of the loaded lessons {zh, py, en, dir, id}
+let sentences = [];        // lesson sentences, cut into words: {zh, py, en, words:[{zh,py}], dir, id}
+const lastKind = {};       // zh → the kind asked last time
+let again = [];            // {zh, due: answer count}
+let recent = [];
+let session = { right: 0, wrong: 0, learned: 0, n: 0 };
+let q = null, answered = false;
+
+// ---------- speech only on tap ----------
+function speak(text) {
+  if (!text || typeof speechSynthesis === "undefined") return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = 0.8;
+    const vs = speechSynthesis.getVoices(); const v = vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
+
+// ---------- the lessons your mistakes come from ----------
+async function loadCorpus() {
+  const dirs = [...new Set(Progress.list().map(m => m.dir).filter(Boolean))];
+  const lessonsOf = async dir => {
+    try {
+      const html = await fetch(`../${dir}/`).then(r => r.text());
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return [...doc.querySelectorAll("a.lesson-card")].map(a => new URL(a.getAttribute("href"), location.origin + `/${dir}/`).searchParams.get("id")).filter(Boolean);
+    } catch (e) { return []; }
+  };
+  const seenW = new Set(), seenS = new Set();
+  await Promise.all(dirs.map(async dir => {
+    const ids = await lessonsOf(dir);
+    await Promise.all(ids.map(async id => {
+      let j;
+      try { j = await fetch(`../${dir}/data/${encodeURIComponent(id)}.json`).then(r => r.json()); } catch (e) { return; }
+      const data = j.data || [];
+      data.forEach(sec => {
+        if (!WORD_SECTIONS.test(sec.topic || "")) return;
+        sec.items.forEach(it => {
+          if (!it.zh || !it.py || !it.en || seenW.has(it.zh)) return;
+          seenW.add(it.zh);
+          words.push({ zh: it.zh.trim(), py: it.py.trim(), en: it.en.trim(), dir, id });
+        });
+      });
+      Build.puzzles(data).forEach(p => {
+        if (seenS.has(p.full)) return;
+        seenS.add(p.full);
+        sentences.push({ zh: p.full, py: p.fullPy, en: p.en, words: p.words, dir, id });
+      });
+    }));
+  }));
+}
+
+// ---------- choosing the next item ----------
+function nextItem() {
+  const list = Progress.list();
+  if (!list.length) return null;
+  const due = again.find(a => a.due <= session.n && !recent.includes(a.zh) && list.some(m => m.zh === a.zh));
+  if (due) { again = again.filter(a => a !== due); return { m: list.find(m => m.zh === due.zh), extra: false }; }
+  const fresh = list.filter(m => !recent.includes(m.zh));
+  const pool = fresh.length ? fresh : list;
+  const dueNow = pool.filter(m => Progress.stats(m.zh)?.isDue);
+  if (dueNow.length) return { m: dueNow[0], extra: false };
+  // Nothing due: extra practice, lowest box first (right answers don't move them up yet).
+  const byBox = [...pool].sort((a, b) => (Progress.stats(a.zh)?.box ?? 0) - (Progress.stats(b.zh)?.box ?? 0));
+  return { m: pickOne(byBox.slice(0, 5)), extra: true };
+}
+
+// ---------- making a question ----------
+const TONES = { a: "aāáǎà", e: "eēéěè", i: "iīíǐì", o: "oōóǒò", u: "uūúǔù", ü: "üǖǘǚǜ", A: "AĀÁǍÀ", E: "EĒÉĚÈ", O: "OŌÓǑÒ" };
+function toneOf(ch) { for (const [b, f] of Object.entries(TONES)) { const t = f.indexOf(ch); if (t > 0) return [b, t]; } return null; }
+function toneVariants(m) {
+  if ([...m.zh].length > 1 && /[不一]/.test(m.zh)) return [];
+  const chars = [...m.py];
+  const marks = chars.map((c, i) => toneOf(c) ? i : -1).filter(i => i >= 0);
+  if (!marks.length) return [];
+  const out = new Set();
+  for (let t = 0; t < 60 && out.size < 3; t++) {
+    const v = [...chars];
+    marks.forEach(i => { v[i] = TONES[toneOf(chars[i])[0]][1 + rnd(4)]; });
+    const s = v.join("");
+    if (s !== m.py) out.add(s);
+  }
+  return [...out];
+}
+/** Three wrong options for field (zh/py/en): from the same lesson first, then the class, then everything. */
+function distractors(m, field, pool = words) {
+  const len = [...m.zh].length;
+  const sameLesson = shuffle(pool.filter(w => w.id === m.id && w.zh !== m.zh));
+  const sameClass = shuffle(pool.filter(w => w.dir === m.dir && w.id !== m.id && w.zh !== m.zh));
+  let rest = shuffle(pool.filter(w => w.dir !== m.dir && w.zh !== m.zh));
+  if (field === "zh") [sameLesson, sameClass, rest].forEach(a => a.sort((x, y) => Math.abs([...x.zh].length - len) - Math.abs([...y.zh].length - len)));
+  const seen = new Set([String(m[field]).toLowerCase()]);
+  const out = [];
+  for (const w of [...sameLesson, ...sameClass, ...rest]) {
+    const k = String(w[field]).toLowerCase();
+    if (!w[field] || seen.has(k)) continue;
+    seen.add(k); out.push(w[field]);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+function gapText(full, wordsArr, b) {
+  const before = wordsArr.slice(0, b).map(x => x.zh).join("").length, len = [...wordsArr[b].zh].length;
+  let k = 0, text = "";
+  for (const ch of full) {
+    const han = /[㐀-鿿]/.test(ch);
+    if (han && k >= before && k < before + len) { if (k === before) text += "＿＿"; } else text += ch;
+    if (han) k++;
+  }
+  return text;
+}
+
+const ASK = {
+  zh_en: "What does it mean?", en_zh: "Which is it in Chinese?", zh_py: "Choose the pinyin", tone: "Choose the right tones",
+  type_py: "Type the pinyin", gap: "Fill the gap", order: "Put the words in order", s_zh_en: "What does this sentence mean?",
+  s_en_zh: "Which sentence says this?",
+};
+const KIND = { zh_en: "Meaning", en_zh: "From English", zh_py: "Pinyin", tone: "Tones", type_py: "Typing", gap: "Fill the gap",
+  order: "Build the sentence", s_zh_en: "Sentence → meaning", s_en_zh: "English → sentence" };
+
+function kindsFor(m, box) {
+  if (isSentence(m.zh)) return box === 0 ? ["s_zh_en", "s_en_zh", "gap"] : ["order", "gap", "s_en_zh", "order"];
+  if (box === 0) return ["zh_en", "en_zh"];
+  if (box === 1) return ["zh_py", "tone", "gap", "en_zh"];
+  return ["type_py", "gap", "order", "en_zh", "tone"];
+}
+
+function makeQuestion({ m, extra }) {
+  const box = Progress.stats(m.zh)?.box ?? 0;
+  let kinds = kindsFor(m, box).filter(k => k !== lastKind[m.zh]);
+  kinds = shuffle(kinds);
+  for (const kind of [...kinds, "zh_en", "en_zh"]) {
+    const qq = build(kind, m);
+    if (qq) { lastKind[m.zh] = kind; return { ...qq, kind, m, extra }; }
+  }
+  return { kind: "zh_en", m, extra, prompt: m.zh, from: "zh", to: "en", options: shuffle([m.en, ...distractors(m, "en")]), right: m.en };
+}
+
+function build(kind, m) {
+  const pool = words.some(w => w.zh === m.zh) ? words : [m, ...words];
+  if (kind === "zh_en") return m.en ? { prompt: m.zh, from: "zh", to: "en", options: shuffle([m.en, ...distractors(m, "en", pool)]), right: m.en } : null;
+  if (kind === "en_zh") return m.en ? { prompt: m.en, from: "en", to: "zh", options: shuffle([m.zh, ...distractors(m, "zh", pool)]), right: m.zh } : null;
+  if (kind === "zh_py") return m.py ? { prompt: m.zh, from: "zh", to: "py", options: shuffle([m.py, ...distractors(m, "py", pool)]), right: m.py } : null;
+  if (kind === "tone") { const v = m.py ? toneVariants(m) : []; return v.length ? { prompt: m.zh, from: "zh", to: "py", options: shuffle([m.py, ...v]), right: m.py } : null; }
+  if (kind === "type_py") return m.py && /[a-zA-Z]/.test(m.py) ? { prompt: m.zh, from: "zh", typed: true, right: m.py } : null;
+
+  // sentence kinds
+  if (kind === "s_zh_en" || kind === "s_en_zh") {
+    if (!m.en) return null;
+    const others = shuffle(sentences.filter(s => s.zh !== m.zh && s.en));
+    if (others.length < 3) return null;
+    const near = [...others.filter(s => s.id === m.id), ...others.filter(s => s.id !== m.id)].slice(0, 3);
+    return kind === "s_zh_en"
+      ? { prompt: m.zh, from: "zh", to: "en", options: shuffle([m.en, ...near.map(s => s.en)]), right: m.en, long: true }
+      : { prompt: m.en, from: "en", to: "zh", options: shuffle([m.zh, ...near.map(s => s.zh)]), right: m.zh, long: true };
+  }
+  // the sentence to use: the mistake itself, or a lesson sentence with the mistaken word in it
+  let s = null, blank = -1;
+  if (isSentence(m.zh)) {
+    const ws = Build.segment(m);
+    if (ws && ws.length >= 3) s = { zh: m.zh, py: m.py, en: m.en, words: ws };
+    if (s && kind === "gap") {
+      const lessonWords = new Set(words.map(w => w.zh));
+      const cands = s.words.map((w, i) => i).filter(i => lessonWords.has(s.words[i].zh) && [...s.words[i].zh].length >= 1);
+      const longest = (cands.length ? cands : s.words.map((w, i) => i)).sort((a, b) => [...s.words[b].zh].length - [...s.words[a].zh].length);
+      blank = longest[rnd(Math.min(2, longest.length))];
+    }
+  } else {
+    const withWord = sentences.filter(x => x.words.some(w => w.zh === m.zh) && x.words.length <= 10);
+    if (withWord.length) {
+      s = pickOne([...withWord.filter(x => x.id === m.id), ...withWord].slice(0, 6));
+      blank = s.words.findIndex(w => w.zh === m.zh);
+    }
+  }
+  if (!s) return null;
+  if (kind === "order") {
+    let order = shuffle(s.words.map((_, i) => i));
+    if (order.every((v, i) => v === i)) order.reverse();
+    return { sentence: s, en: s.en, tiles: order.map(i => s.words[i]), right: s.words.map(w => w.zh).join("") };
+  }
+  if (kind === "gap" && blank >= 0) {
+    const word = s.words[blank].zh;
+    const fake = { zh: word, id: m.id, dir: m.dir };
+    const opts = distractors(fake, "zh", words).filter(z => !s.words.some(w => w.zh === z));
+    if (opts.length < 2) return null;
+    return { sentence: s, en: s.en, prompt: gapText(s.zh, s.words, blank), blankWord: word, options: shuffle([word, ...opts]), right: word, to: "zh" };
+  }
+  return null;
+}
+
+// ---------- the page ----------
+function statsHtml() {
+  const list = Progress.list();
+  const dueN = list.filter(m => Progress.stats(m.zh)?.isDue).length;
+  return `<div class="panel"><div class="stats">
+    <span><b>${list.length}</b> mistakes</span><span><b>${dueN}</b> due now</span>
+    <span>This session: <b class="ok">✓ ${session.right}</b> · <b class="bad">✗ ${session.wrong}</b></span>
+    ${session.learned ? `<span>🎉 <b>${session.learned}</b> learned</span>` : ""}</div>
+    ${q && q.extra ? `<div class="extra">Nothing due right now — this is extra practice. Items move up a step only when they're due.</div>` : ""}</div>`;
+}
+
+function promptHtml(q) {
+  if (q.kind === "gap") return `<div class="prompt gap">${esc(q.prompt).replace("＿＿", `<span class="blank">＿＿</span>`)}</div><div class="hint">${esc(q.en)}</div>`;
+  if (q.kind === "order") return `<div class="hint big">${esc(q.en)}</div>`;
+  const long = q.long || isSentence(q.prompt);
+  return `<div class="prompt ${q.from === "zh" ? "zh" : "en"} ${long ? "long" : ""}">${esc(q.prompt)}</div>`;
+}
+
+function render() {
+  const item = nextItem();
+  if (!item) {
+    app.innerHTML = `<div class="panel empty"><div class="big">🎉</div><h2 style="font-weight:500;margin-bottom:.4rem">No mistakes to practise</h2>
+      <p>Answer quizzes, games or Vocabulary questions — the ones you get wrong come back here, in all sorts of ways.</p>
+      <a class="btn primary" href="../vocabulary/" style="text-decoration:none;display:inline-block">Practise vocabulary</a></div>`;
+    return;
+  }
+  q = makeQuestion(item);
+  recent = [q.m.zh, ...recent].slice(0, Math.min(4, Math.max(1, Progress.list().length - 1)));
+  answered = false;
+  let body;
+  if (q.kind === "order") {
+    body = `<div class="bline" id="bline"></div><div class="bpool" id="bpool">${q.tiles.map((t, i) => `<button type="button" class="btile" data-i="${i}"><span class="z">${esc(t.zh)}</span><span class="p">${esc(t.py)}</span></button>`).join("")}</div>
+      <button class="btn primary big" id="bcheck" disabled>Check</button>`;
+  } else if (q.typed) {
+    body = `<form class="typed" id="tform"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. ni hao or nǐ hǎo"><button class="btn primary">Check</button></form>
+      <div class="typenote">Tone marks are optional; if you type them, they have to be right.</div>`;
+  } else {
+    const cls = q.to === "zh" ? "zh" : q.to === "py" ? "py" : "";
+    body = `<div class="opts">${q.options.map((o, i) => `<button class="opt ${cls} ${q.long || isSentence(o) ? "long" : ""}" data-i="${i}"><span class="k">${i + 1}</span>${esc(o)}</button>`).join("")}</div>`;
+  }
+  app.innerHTML = `${statsHtml()}
+    <div class="panel qcard"><div class="ask">${esc(ASK[q.kind])}</div><span class="kind">${esc(KIND[q.kind])}</span>
+      ${promptHtml(q)}${body}<div id="fb"></div></div>`;
+
+  if (q.kind === "order") {
+    const line = app.querySelector("#bline"), pool = app.querySelector("#bpool"), check = app.querySelector("#bcheck");
+    app.querySelectorAll(".btile").forEach(b => b.onclick = () => {
+      if (answered) return;
+      (b.parentElement === pool ? line : pool).appendChild(b);
+      check.disabled = line.children.length !== q.tiles.length;
+    });
+    check.onclick = () => {
+      const got = [...line.children].map(b => q.tiles[Number(b.dataset.i)].zh).join("");
+      const ok = got === q.right;
+      line.classList.add(ok ? "ok" : "bad");
+      check.hidden = true;
+      finish(ok, null);
+    };
+  } else if (q.typed) {
+    const input = app.querySelector("#tin");
+    app.querySelector("#tform").onsubmit = e => {
+      e.preventDefault();
+      if (answered || !input.value.trim()) return;
+      const typed = input.value.trim();
+      const hasMarks = /[̀-ͯāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(typed.normalize("NFC")) || /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(typed);
+      const strip = s => s.normalize("NFC").toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ]/g, "");
+      const ok = plain(typed) === plain(q.right) && (!hasMarks || strip(typed) === strip(q.right));
+      input.classList.add(ok ? "ok" : "bad");
+      input.disabled = true;
+      finish(ok, ok ? null : typed);
+    };
+    setTimeout(() => input.focus(), 50);
+  } else {
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      if (answered) return;
+      const text = q.options[Number(b.dataset.i)];
+      const ok = text === q.right;
+      b.classList.add(ok ? "right" : "wrong");
+      if (!ok) app.querySelectorAll(".opt").forEach(x => { if (q.options[Number(x.dataset.i)] === q.right) x.classList.add("right"); });
+      app.querySelector(".opts").classList.add("answered");
+      finish(ok, ok ? null : text);
+    });
+  }
+}
+
+function finish(ok, chose) {
+  answered = true;
+  app.querySelectorAll(".opt").forEach(b => (b.disabled = true));
+  const m = q.m;
+  const before = Progress.stats(m.zh);
+  Progress.record({ zh: m.zh, py: m.py, en: m.en }, ok);
+  const after = Progress.stats(m.zh);
+  session.n++;
+  session[ok ? "right" : "wrong"]++;
+  const learnedNow = before?.mistake && after && !after.mistake;
+  if (learnedNow) session.learned++;
+  if (!ok) again = again.filter(a => a.zh !== m.zh).concat({ zh: m.zh, due: session.n + 3 });
+
+  const long = isSentence(m.zh);
+  let sent = "";
+  if (q.sentence && q.sentence.zh !== m.zh) {
+    const mark = q.blankWord || m.zh;
+    sent = `<div class="w-sent">${esc(q.sentence.zh).replace(esc(mark), `<mark>${esc(mark)}</mark>`)}</div>
+      <div class="w-sent-py">${esc(q.sentence.py)}</div><div class="w-sent-en">${esc(q.sentence.en)}</div>`;
+  }
+  const blankNote = q.blankWord && q.blankWord !== m.zh && q.sentence.zh === m.zh ? `<div class="chose">Missing word: <b>${esc(q.blankWord)}</b></div>` : "";
+  app.querySelector("#fb").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}">
+    <div class="verdict">${ok ? (learnedNow ? "🎉 Learned — off your mistakes list" : "✓ Right") : "✗ Not quite"}</div>
+    <div class="w-zh ${long ? "long" : ""}">${esc(m.zh)} <button type="button" class="say" data-say="${esc(m.zh)}" aria-label="Hear it">🔊</button></div>
+    <div class="w-py">${esc(m.py)}</div><div class="w-en">${esc(m.en)}</div>
+    ${blankNote}${sent}
+    ${chose ? `<div class="chose">You answered: ${esc(chose)}</div>` : ""}
+    ${Progress.meterHtml(m.zh)}
+    ${m.dir && m.id ? `<a class="from" href="../${esc(m.dir)}/lesson.html?id=${encodeURIComponent(m.id)}">${esc(m.lesson || m.id)}</a>` : ""}
+    <button class="btn" id="next">Next →</button></div>`;
+  app.querySelector(".panel").outerHTML = statsHtml();
+  app.querySelector("#next").onclick = render;
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, select, textarea")) return;
+  if (answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); render(); return; }
+  const n = Number(e.key);
+  if (!answered && n >= 1 && n <= 4) app.querySelector(`.opt[data-i="${n - 1}"]`)?.click();
+});
+
+(async () => {
+  try { await loadCorpus(); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
