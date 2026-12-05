@@ -3,7 +3,7 @@
   "subtitle": "HSK 3 · Lesson 12 — 把重要的东西放在我这儿吧 · Leave the important items with me",
   "data": [
     {
-      "topic": "课上要点 · Class notes (14 + 21 Nov 2026)",
+      "topic": "课上要点 · Class notes (14 + 21 Nov + 5 Dec 2026)",
       "classNotesFirst": true,
       "browseOnly": true,
       "items": [
@@ -554,6 +554,86 @@
           "see": [
             "练习 · Practice (放学以后你干什么？)"
           ]
+        },
+        {
+          "zh": "──────── Part 3 · Lesson 12, text 4 · 短文 (5 Dec 2026)",
+          "py": "",
+          "en": "At the end of the 5 Dec class we read the last text of Lesson 12: an art teacher whose pupils keep forgetting their pencils."
+        },
+        {
+          "zh": "25 · 教, 教学 and words made of opposites",
+          "py": "",
+          "en": "教 (jiāo) = teach. 教学 = teaching: I teach (教), you learn (学), so they often go together — 教学工作, 教学计划 (teaching plan: e.g. finish HSK 3 this year). Chinese likes opposites together: 买卖 = buy + sell = business, 做买卖 = do business. Same pattern: 销售计划 = sales plan. Watch the pronunciation of 学: xué (x-ü-e), not 'xia'. 计划 = plan, not 机会 (chance).",
+          "see": [
+            "练习 · Practice (教学 · 习惯 · 总是 A teacher's complaint)",
+            "课文4 · 4. 短文 — A teacher's complaint"
+          ]
+        },
+        {
+          "zh": "我是一个中学老师，教学生画画儿。",
+          "py": "Wǒ shì yí ge zhōngxué lǎoshī, jiāo xuésheng huà huàr.",
+          "en": "I'm a secondary-school teacher; I teach pupils to draw."
+        },
+        {
+          "zh": "请大家讲一讲这学期的教学计划。",
+          "py": "Qǐng dàjiā jiǎng yi jiǎng zhè xuéqī de jiàoxué jìhuà.",
+          "en": "Everyone, please tell us your teaching plan for this term."
+        },
+        {
+          "zh": "今年的销售计划是什么？",
+          "py": "Jīnnián de xiāoshòu jìhuà shì shénme?",
+          "en": "What is this year's sales plan?"
+        },
+        {
+          "zh": "26 · 画画 · and all the 笔",
+          "py": "",
+          "en": "画画: the first 画 is the verb (to draw/paint), the second the noun (a painting). Chinese names say what a pen is made of: 铅笔 (铅 = lead, Pb — Dutch 'potlood'), 毛笔 (brush; 毛 = hair, from sheep or wolf), 圆珠笔 (ballpoint: a little round ball), 钢笔 (fountain pen), 粉笔 (chalk). 黑板 = blackboard; now it's a whiteboard, 白板.",
+          "see": [
+            "练习 · Practice (教学 · 习惯 · 总是 A teacher's complaint)"
+          ]
+        },
+        {
+          "zh": "铅笔、毛笔、圆珠笔、钢笔",
+          "py": "qiānbǐ, máobǐ, yuánzhūbǐ, gāngbǐ",
+          "en": "pencil, writing brush, ballpoint pen, fountain pen"
+        },
+        {
+          "zh": "27 · 需要 · 每次 · 忘记 · 总是/总会",
+          "py": "",
+          "en": "需要 = need: 第一天上课我需要带什么？— 什么也不需要带，带一支笔、一个本子就行. 每次 = every time. 忘记 / 忘了 = forget. 总是 and 总会 = always (all the time): 他总是忘记带东西 = 他总会忘记带东西.",
+          "see": [
+            "练习 · Practice (教学 · 习惯 · 总是 A teacher's complaint)",
+            "课文4 · 4. 短文 — A teacher's complaint"
+          ]
+        },
+        {
+          "zh": "第一天上课我需要带什么？",
+          "py": "Dì yī tiān shàng kè wǒ xūyào dài shénme?",
+          "en": "What do I need to bring on the first day of class?"
+        },
+        {
+          "zh": "他总是忘记带东西。",
+          "py": "Tā zǒngshì wàngjì dài dōngxi.",
+          "en": "He always forgets to bring things."
+        },
+        {
+          "zh": "28 · 生气 · 习惯",
+          "py": "",
+          "en": "生气 covers every level of angry (annoyed, upset, grumpy, furious); 有点儿生气 = a bit annoyed. 习惯 is a noun (habit): 我有每天看书的习惯. It's also a verb (be used to): 我习惯每个星期六去学中文.",
+          "see": [
+            "练习 · Practice (教学 · 习惯 · 总是 A teacher's complaint)",
+            "课文4 · 4. 短文 — A teacher's complaint"
+          ]
+        },
+        {
+          "zh": "我有每天看书的习惯。",
+          "py": "Wǒ yǒu měi tiān kàn shū de xíguàn.",
+          "en": "I have the habit of reading every day."
+        },
+        {
+          "zh": "我习惯每个星期六去学中文。",
+          "py": "Wǒ xíguàn měi ge xīngqīliù qù xué Zhōngwén.",
+          "en": "I'm used to going to Chinese class every Saturday."
         }
       ]
     },
@@ -1284,6 +1364,81 @@
           "zh": "下班",
           "py": "xià bān",
           "en": "to finish work"
+        },
+        {
+          "zh": "铅笔",
+          "py": "qiānbǐ",
+          "en": "pencil"
+        },
+        {
+          "zh": "毛笔",
+          "py": "máobǐ",
+          "en": "writing brush"
+        },
+        {
+          "zh": "圆珠笔",
+          "py": "yuánzhūbǐ",
+          "en": "ballpoint pen"
+        },
+        {
+          "zh": "钢笔",
+          "py": "gāngbǐ",
+          "en": "fountain pen"
+        },
+        {
+          "zh": "粉笔",
+          "py": "fěnbǐ",
+          "en": "chalk"
+        },
+        {
+          "zh": "白板",
+          "py": "báibǎn",
+          "en": "whiteboard"
+        },
+        {
+          "zh": "教学",
+          "py": "jiàoxué",
+          "en": "teaching"
+        },
+        {
+          "zh": "计划",
+          "py": "jìhuà",
+          "en": "plan"
+        },
+        {
+          "zh": "买卖",
+          "py": "mǎimai",
+          "en": "business (buying and selling)"
+        },
+        {
+          "zh": "销售",
+          "py": "xiāoshòu",
+          "en": "sales"
+        },
+        {
+          "zh": "每次",
+          "py": "měi cì",
+          "en": "every time"
+        },
+        {
+          "zh": "忘记",
+          "py": "wàngjì",
+          "en": "to forget"
+        },
+        {
+          "zh": "总是",
+          "py": "zǒngshì",
+          "en": "always"
+        },
+        {
+          "zh": "生气",
+          "py": "shēng qì",
+          "en": "to be angry"
+        },
+        {
+          "zh": "习惯",
+          "py": "xíguàn",
+          "en": "habit; to be used to"
         }
       ]
     },
@@ -1999,6 +2154,56 @@
           "zh": "荷兰人冬天喝豌豆汤。",
           "py": "Hélánrén dōngtiān hē wāndòu tāng.",
           "en": "Dutch people eat pea soup in winter."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (教学 · 习惯 · 总是 A teacher's complaint)",
+      "items": [
+        {
+          "zh": "我是一个中学老师，教学生画画儿。",
+          "py": "Wǒ shì yí ge zhōngxué lǎoshī, jiāo xuésheng huà huàr.",
+          "en": "I'm a secondary-school teacher; I teach pupils to draw."
+        },
+        {
+          "zh": "每次下课前，我都把学生需要带的东西写在黑板上。",
+          "py": "Měi cì xià kè qián, wǒ dōu bǎ xuésheng xūyào dài de dōngxi xiě zài hēibǎn shang.",
+          "en": "Before every class ends I write on the board what the pupils need to bring."
+        },
+        {
+          "zh": "总会有学生忘了带铅笔。",
+          "py": "Zǒng huì yǒu xuésheng wàng le dài qiānbǐ.",
+          "en": "There's always a pupil who forgets a pencil."
+        },
+        {
+          "zh": "我有点儿生气，因为他们没有好的学习习惯。",
+          "py": "Wǒ yǒudiǎnr shēng qì, yīnwèi tāmen méiyǒu hǎo de xuéxí xíguàn.",
+          "en": "I'm a bit annoyed, because they don't have good study habits."
+        },
+        {
+          "zh": "他总是忘记带东西。",
+          "py": "Tā zǒngshì wàngjì dài dōngxi.",
+          "en": "He always forgets to bring things."
+        },
+        {
+          "zh": "第一天上课你什么也不需要带，带一支笔就行。",
+          "py": "Dì yī tiān shàng kè nǐ shénme yě bù xūyào dài, dài yì zhī bǐ jiù xíng.",
+          "en": "On the first day you don't need to bring anything — just a pen."
+        },
+        {
+          "zh": "我有每天看书的习惯。",
+          "py": "Wǒ yǒu měi tiān kàn shū de xíguàn.",
+          "en": "I have the habit of reading every day."
+        },
+        {
+          "zh": "我习惯每个星期六去学中文。",
+          "py": "Wǒ xíguàn měi ge xīngqīliù qù xué Zhōngwén.",
+          "en": "I'm used to going to Chinese class every Saturday."
+        },
+        {
+          "zh": "他是做买卖的。",
+          "py": "Tā shì zuò mǎimai de.",
+          "en": "He's in business."
         }
       ]
     }

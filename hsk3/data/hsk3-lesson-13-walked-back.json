@@ -3,6 +3,371 @@
   "subtitle": "HSK 3 · Lesson 13 — 我是走回来的 · I walked back",
   "data": [
     {
+      "topic": "课上要点 · Class notes (5 Dec 2026)",
+      "classNotesFirst": true,
+      "browseOnly": true,
+      "items": [
+        {
+          "zh": "总览 · What this class was about (5 Dec 2026)",
+          "py": "",
+          "en": "Warm-up: everyone talked for a minute about their week (busy work, Sinterklaas, family worries, a new Chinese TV series). Then Lesson 13: 来 and 去 after a verb (买回来, 送过去, 拿出来) and why it depends on where the speaker stands, Text 1 (我是走回来的 — Xiaogang is the present), 终于, 是……的 to stress when/where/how, the rhetorical 不是……吗？, 一边……一边…… and 边V边V, 一边 vs 一遍, and 再 vs 又. At the end we read the last text of Lesson 12 (the art teacher and the forgotten pencils). Homework: a short text of 50–70 characters (the teacher sends the details). Next week: bring a home-made Chinese dish."
+        },
+        {
+          "zh": "──────── Part 1 · 一分钟口语 · Talk for a minute about your week",
+          "py": "",
+          "en": ""
+        },
+        {
+          "zh": "1 · 我的工作很忙 · 也",
+          "py": "",
+          "en": "One student: 我的工作很忙. The next one followed with 我的工作也很忙 — praised, because 也 (also) links your sentence to the one before. When it's your turn: 轮到你了 (轮 = take turns, 'it's your turn').",
+          "see": [
+            "练习 · Practice (我的一周 · 也 / 越来越)"
+          ]
+        },
+        {
+          "zh": "我的工作很忙。",
+          "py": "Wǒ de gōngzuò hěn máng.",
+          "en": "My work is very busy."
+        },
+        {
+          "zh": "我的工作也很忙。",
+          "py": "Wǒ de gōngzuò yě hěn máng.",
+          "en": "My work is busy too."
+        },
+        {
+          "zh": "轮到你了。",
+          "py": "Lún dào nǐ le.",
+          "en": "It's your turn."
+        },
+        {
+          "zh": "2 · 越来越 · more and more",
+          "py": "",
+          "en": "Review from last week: 越来越 is for something that changes gradually (越来越冷 = colder and colder). 'I use AI more and more at work' — not overnight, so 越来越多: 我在工作中越来越多地用到AI. 在……中 = in (the course of): 工作中, 生活中, 学习中.",
+          "see": [
+            "练习 · Practice (我的一周 · 也 / 越来越)"
+          ]
+        },
+        {
+          "zh": "我在工作中越来越多地用到AI。",
+          "py": "Wǒ zài gōngzuò zhōng yuè lái yuè duō de yòng dào AI.",
+          "en": "I use AI more and more in my work."
+        },
+        {
+          "zh": "我在学中文中发现了很多乐趣。",
+          "py": "Wǒ zài xué Zhōngwén zhōng fāxiàn le hěn duō lèqù.",
+          "en": "Learning Chinese, I have found a lot of fun."
+        },
+        {
+          "zh": "3 · More from the round",
+          "py": "",
+          "en": "我家里的事情有点压力 (family matters are a bit stressful) — 我有一点担心 (I'm a bit worried), e.g. about a grandmother's health. 没有什么特别的变化 = nothing special has changed. Someone is watching a Chinese TV series (电视剧): with Chinese and English subtitles you pick it up bit by bit (潜移默化). Someone works 从早上九点忙到晚上十二点, because the company is being taken over (公司正在被收购). 庆祝 = celebrate: this week it's Sinterklaas (圣尼古拉斯节), so: buying presents.",
+          "see": [
+            "练习 · Practice (我的一周 · 也 / 越来越)"
+          ]
+        },
+        {
+          "zh": "我家里的事情有点压力。",
+          "py": "Wǒ jiā li de shìqing yǒudiǎnr yālì.",
+          "en": "Things at home are a bit stressful."
+        },
+        {
+          "zh": "奶奶老了，我有一点担心她的身体。",
+          "py": "Nǎinai lǎo le, wǒ yǒu yìdiǎnr dānxīn tā de shēntǐ.",
+          "en": "Grandma is getting old; I'm a bit worried about her health."
+        },
+        {
+          "zh": "我的生活最近还好，没有什么特别的变化。",
+          "py": "Wǒ de shēnghuó zuìjìn hái hǎo, méiyǒu shénme tèbié de biànhuà.",
+          "en": "My life is fine lately, nothing special has changed."
+        },
+        {
+          "zh": "我们公司正在被收购，我每天从早上九点忙到晚上十二点。",
+          "py": "Wǒmen gōngsī zhèngzài bèi shōugòu, wǒ měi tiān cóng zǎoshang jiǔ diǎn máng dào wǎnshang shí'èr diǎn.",
+          "en": "Our company is being taken over; every day I'm busy from 9 in the morning till midnight."
+        },
+        {
+          "zh": "──────── Part 2 · Lesson 13 · 我是走回来的",
+          "py": "",
+          "en": ""
+        },
+        {
+          "zh": "4 · 来 and 去 after a verb: closer or further away",
+          "py": "",
+          "en": "Warm-up with pictures: 出来 (come out), 进来 (come in), 进去 (go in), 起来 (get up), 上去 (go up), 下来 (come down), 过来 (come over — the person faces us), 过去 (go over — walking away from us). Chinese verbs never change form, so direction and time are added with extra characters: 来 = towards the speaker (getting closer), 去 = away from the speaker (further away). 上去 is getting further, 下来 getting closer.",
+          "see": [
+            "练习 · Practice (来 or 去? Where are you standing?)",
+            "语法 · Grammar (复合趋向补语 V + 回/出/进… + 来/去)"
+          ]
+        },
+        {
+          "zh": "请你进来。",
+          "py": "Qǐng nǐ jìnlai.",
+          "en": "Please come in."
+        },
+        {
+          "zh": "他从教室里走出来了。",
+          "py": "Tā cóng jiàoshì li zǒu chulai le.",
+          "en": "He came out of the classroom."
+        },
+        {
+          "zh": "你过来一下。",
+          "py": "Nǐ guòlai yíxià.",
+          "en": "Come over here for a moment."
+        },
+        {
+          "zh": "5 · Text 1: 买回来, 送过去, 拿出来",
+          "py": "",
+          "en": "Xiaogang has been away. 你终于回来了 — he comes back home, closer. He 买回来 a lot: bought it out there and brought it back home. The wine is for Grandpa: 明天我们一起送过去 — the grandparents live somewhere else, so it goes away from home (过去, not 过来). Xiaoli: 快拿出来让我看看 — take it out (出来, never 拿进去 here). And the joke: 我不是已经回来了吗？ — 'Aren't I back already?' = I am your present.",
+          "see": [
+            "课文1 · 1. 在家 — At home",
+            "练习 · Practice (来 or 去? Where are you standing?)"
+          ]
+        },
+        {
+          "zh": "都是从那边的商店买回来的。",
+          "py": "Dōu shì cóng nàbian de shāngdiàn mǎi huilai de.",
+          "en": "I bought it all at the shop over there."
+        },
+        {
+          "zh": "明天我们一起把礼物送过去。",
+          "py": "Míngtiān wǒmen yìqǐ bǎ lǐwù sòng guoqu.",
+          "en": "Tomorrow we'll take the present over together."
+        },
+        {
+          "zh": "快把礼物拿出来让我看看！",
+          "py": "Kuài bǎ lǐwù ná chulai ràng wǒ kànkan!",
+          "en": "Quick, take the present out and let me see!"
+        },
+        {
+          "zh": "6 · 参照地点 · It depends on where you stand",
+          "py": "",
+          "en": "Like a coordinate system (坐标): you need a reference point (参照地点) before you can say east or west, near or far. Brussels is far for a daily drive to work but close for a holiday. For 来/去 the reference point is usually the speaker. The teacher upstairs says 请你上来 (come up to me); downstairs she says 请你下来 — both 来, because both come closer to her. If the headmaster is downstairs she tells you 你下去吧; if he's on the third floor, 你上去吧; in a classroom on the same floor, 你过去吧 — all away from her.",
+          "see": [
+            "练习 · Practice (来 or 去? Where are you standing?)"
+          ]
+        },
+        {
+          "zh": "我在楼上，请你上来。",
+          "py": "Wǒ zài lóu shang, qǐng nǐ shànglai.",
+          "en": "I'm upstairs, please come up."
+        },
+        {
+          "zh": "我在楼下，请你下来。",
+          "py": "Wǒ zài lóu xià, qǐng nǐ xiàlai.",
+          "en": "I'm downstairs, please come down."
+        },
+        {
+          "zh": "校长在楼下的休息室，你下去吧。",
+          "py": "Xiàozhǎng zài lóu xià de xiūxishì, nǐ xiàqu ba.",
+          "en": "The headmaster is in the staff room downstairs, go on down."
+        },
+        {
+          "zh": "校长在三零八教室，你上去吧。",
+          "py": "Xiàozhǎng zài sān líng bā jiàoshì, nǐ shàngqu ba.",
+          "en": "The headmaster is in room 308, go on up."
+        },
+        {
+          "zh": "请把书包放下去，请把书包拿上来。",
+          "py": "Qǐng bǎ shūbāo fàng xiaqu, qǐng bǎ shūbāo ná shanglai.",
+          "en": "Please put the schoolbag down (there); please bring the schoolbag up (here)."
+        },
+        {
+          "zh": "7 · 终于 · Finally",
+          "py": "",
+          "en": "终于 = finally, after a long wait or a lot of effort: 终于放假了, 终于帮妈妈搬完家了 (moving house takes a lot of work), 收购终于结束了.",
+          "see": [
+            "练习 · Practice (终于 Finally)",
+            "课文1 · 1. 在家 — At home"
+          ]
+        },
+        {
+          "zh": "我终于做完作业了。",
+          "py": "Wǒ zhōngyú zuò wán zuòyè le.",
+          "en": "I've finally finished my homework."
+        },
+        {
+          "zh": "我终于想到了一个非常好的句子。",
+          "py": "Wǒ zhōngyú xiǎng dào le yí ge fēicháng hǎo de jùzi.",
+          "en": "I've finally thought of a really good sentence."
+        },
+        {
+          "zh": "没有噪音了，终于安静下来了。",
+          "py": "Méiyǒu zàoyīn le, zhōngyú ānjìng xialai le.",
+          "en": "The noise has stopped; it's finally quiet."
+        },
+        {
+          "zh": "8 · 爷爷奶奶 · 外公外婆 · and three kinds of 酒",
+          "py": "",
+          "en": "Dad's parents are 爷爷 and 奶奶; Mum's parents are 外公 and 外婆 (or 姥爷 and 姥姥). 红酒 = red (grape) wine. But 白酒 is NOT white wine: it's Chinese liquor. White wine is 白葡萄酒. So: 红酒, 白葡萄酒, 白酒 — three different drinks.",
+          "see": [
+            "课文1 · 1. 在家 — At home"
+          ]
+        },
+        {
+          "zh": "这是给爷爷的礼物。",
+          "py": "Zhè shì gěi yéye de lǐwù.",
+          "en": "This is a present for Grandpa."
+        },
+        {
+          "zh": "中国人说的白酒不是白葡萄酒。",
+          "py": "Zhōngguórén shuō de báijiǔ bú shì bái pútaojiǔ.",
+          "en": "What Chinese call 白酒 is not white wine."
+        },
+        {
+          "zh": "9 · 是……的 · Stressing when, where or how",
+          "py": "",
+          "en": "我昨天回来的 is fine, but 我是昨天回来的 makes the listener pay attention to the time. Use it for something that already happened, to stress the time, place or way: 都是从那边的商店买回来的 (where). The teacher's friend: 你的记性这么差了吗？我是上个星期就回来了！",
+          "see": [
+            "练习 · Practice (是……的 · 不是……吗？)"
+          ]
+        },
+        {
+          "zh": "我是昨天回来的。",
+          "py": "Wǒ shì zuótiān huílai de.",
+          "en": "I came back yesterday (it was yesterday that I came back)."
+        },
+        {
+          "zh": "我是上个星期就回来了。",
+          "py": "Wǒ shì shàng ge xīngqī jiù huílai le.",
+          "en": "I came back as early as last week."
+        },
+        {
+          "zh": "10 · 不是……吗？ · A question that isn't a question",
+          "py": "",
+          "en": "我不是已经回来了吗？ doesn't want an answer — he is standing right there. It's a rhetorical question (反问句) and means exactly 我已经回来了, said with more feeling: 'you can see I'm back, can't you?' In class: 我不是已经回答了两个问题了吗？ = I've already answered two, ask someone else.",
+          "see": [
+            "练习 · Practice (是……的 · 不是……吗？)",
+            "课文1 · 1. 在家 — At home"
+          ]
+        },
+        {
+          "zh": "我不是已经回答了两个问题了吗？",
+          "py": "Wǒ bú shì yǐjīng huídá le liǎng ge wèntí le ma?",
+          "en": "Haven't I already answered two questions?"
+        },
+        {
+          "zh": "你不是已经做完作业了吗？",
+          "py": "Nǐ bú shì yǐjīng zuò wán zuòyè le ma?",
+          "en": "Haven't you already finished your homework?"
+        },
+        {
+          "zh": "11 · 一边……一边…… · Two things at the same time",
+          "py": "",
+          "en": "同时 = at the same time; 一边 A 一边 B says the same in a sentence. 看报纸的时候喝茶 → 一边看报纸一边喝茶. Better: put the more active thing first — 一边逛街一边等人 (though 一边等人一边逛街 is not wrong). Fine to say, but unusual: 一边做作业一边集中注意力 — homework already needs concentration. Watch the pronunciation: biān, not piàn (一片).",
+          "see": [
+            "练习 · Practice (一边……一边…… · 边V边V)",
+            "语法 · Grammar (一边……一边……)"
+          ]
+        },
+        {
+          "zh": "我一边做作业一边听音乐。",
+          "py": "Wǒ yìbiān zuò zuòyè yìbiān tīng yīnyuè.",
+          "en": "I listen to music while doing my homework."
+        },
+        {
+          "zh": "我一边逛街一边等人。",
+          "py": "Wǒ yìbiān guàng jiē yìbiān děng rén.",
+          "en": "I'm waiting for someone while I look around the shops."
+        },
+        {
+          "zh": "一边爬山一边看风景。",
+          "py": "Yìbiān pá shān yìbiān kàn fēngjǐng.",
+          "en": "Enjoy the view while climbing the mountain."
+        },
+        {
+          "zh": "很多人一边锻炼一边听音乐，这很普遍。",
+          "py": "Hěn duō rén yìbiān duànliàn yìbiān tīng yīnyuè, zhè hěn pǔbiàn.",
+          "en": "Lots of people listen to music while they work out — very common."
+        },
+        {
+          "zh": "12 · 边V边V · the short form",
+          "py": "",
+          "en": "边 + one verb + 边 + one verb, four characters: 边吃边说, 边说边笑, 边玩边看. 一边……一边…… is more like two little sentences (一边吃饭一边聊天). Next week everyone brings home-made Chinese food: 边吃边说 — eating and talking together, that's social life.",
+          "see": [
+            "练习 · Practice (一边……一边…… · 边V边V)"
+          ]
+        },
+        {
+          "zh": "边吃边说",
+          "py": "biān chī biān shuō",
+          "en": "talk while eating"
+        },
+        {
+          "zh": "边说边笑",
+          "py": "biān shuō biān xiào",
+          "en": "laugh while talking"
+        },
+        {
+          "zh": "13 · 一边 vs 一遍 · 边 biān, 扁 biǎn, 变 biàn, 遍 biàn",
+          "py": "",
+          "en": "一边 (yìbiān) = at the same time. 一遍 (yí biàn) = one time through: 一遍一遍, 一遍又一遍 = again and again. Tones: 边 biān (side), 扁 biǎn (flat), 变 biàn (change), 遍 biàn (time, go-round). The teacher practised the Dutch R of Rotterdam 一遍又一遍.",
+          "see": [
+            "练习 · Practice (一边 vs 一遍 · 再 vs 又)"
+          ]
+        },
+        {
+          "zh": "我一遍一遍地写中文。",
+          "py": "Wǒ yí biàn yí biàn de xiě Zhōngwén.",
+          "en": "I write Chinese again and again."
+        },
+        {
+          "zh": "我练了一遍又一遍。",
+          "py": "Wǒ liàn le yí biàn yòu yí biàn.",
+          "en": "I practised over and over again."
+        },
+        {
+          "zh": "14 · 再 vs 又 · again, before or after",
+          "py": "",
+          "en": "Both mean 'again', but: 再 is for the future (it hasn't happened yet): 你会再去巴黎吗？ 又 is for something that already happened (again): 你又去巴黎了！你又喝多了！",
+          "see": [
+            "练习 · Practice (一边 vs 一遍 · 再 vs 又)"
+          ]
+        },
+        {
+          "zh": "你会再去巴黎吗？",
+          "py": "Nǐ huì zài qù Bālí ma?",
+          "en": "Will you go to Paris again?"
+        },
+        {
+          "zh": "你又去巴黎了！",
+          "py": "Nǐ yòu qù Bālí le!",
+          "en": "You've been to Paris again!"
+        },
+        {
+          "zh": "15 · 买礼物 · Talk about buying presents",
+          "py": "",
+          "en": "With Sinterklaas and Christmas coming: who do you buy presents for? Black Friday (黑色星期五) was last week — too many people, too crowded (人太多了，太拥挤了). The teacher killed two hours (打发时间) in a perfume shop and tried to buy a lipstick (口红): every colour she picked was sold out.",
+          "see": [
+            "练习 · Practice (买礼物 Buying presents)"
+          ]
+        },
+        {
+          "zh": "你想给爷爷奶奶买什么礼物？",
+          "py": "Nǐ xiǎng gěi yéye nǎinai mǎi shénme lǐwù?",
+          "en": "What do you want to buy your grandparents?"
+        },
+        {
+          "zh": "我买了礼物，不过不是黑色星期五买的。",
+          "py": "Wǒ mǎi le lǐwù, búguò bú shì Hēisè Xīngqīwǔ mǎi de.",
+          "en": "I bought presents, but not on Black Friday."
+        },
+        {
+          "zh": "作业 · Homework",
+          "py": "",
+          "en": "Write a short text of about 50–70 characters — not one sentence but a few, like a puzzle: characters make words, words make sentences, sentences make a text. For example about your day after school or work (今天下班以后……). The teacher will send the details in the WeChat group.",
+          "see": [
+            "练习 · Practice (我的一周 · 也 / 越来越)"
+          ]
+        },
+        {
+          "zh": "下周 · Next week",
+          "py": "",
+          "en": "Everyone brings one home-made Chinese dish (自己做的中餐) and we eat together before Christmas: 边吃边说."
+        }
+      ]
+    },
+    {
       "topic": "课文1 · 1. 在家 — At home",
       "items": [
         {
@@ -404,6 +769,526 @@
           "zh": "遇到 + 看见 → 遇见",
           "py": "yùdào + kànjiàn → yùjiàn",
           "en": "run into + see → to meet (by chance)"
+        }
+      ]
+    },
+    {
+      "topic": "词汇 · Extra Words (Class discussion)",
+      "items": [
+        {
+          "zh": "庆祝",
+          "py": "qìngzhù",
+          "en": "to celebrate"
+        },
+        {
+          "zh": "圣尼古拉斯节",
+          "py": "Shèng Nígǔlāsī Jié",
+          "en": "Sinterklaas (St Nicholas)"
+        },
+        {
+          "zh": "轮到",
+          "py": "lún dào",
+          "en": "to be someone's turn"
+        },
+        {
+          "zh": "越来越",
+          "py": "yuè lái yuè",
+          "en": "more and more"
+        },
+        {
+          "zh": "乐趣",
+          "py": "lèqù",
+          "en": "fun, pleasure"
+        },
+        {
+          "zh": "压力",
+          "py": "yālì",
+          "en": "pressure, stress"
+        },
+        {
+          "zh": "担心",
+          "py": "dānxīn",
+          "en": "to worry"
+        },
+        {
+          "zh": "健康",
+          "py": "jiànkāng",
+          "en": "health; healthy"
+        },
+        {
+          "zh": "变化",
+          "py": "biànhuà",
+          "en": "change"
+        },
+        {
+          "zh": "电视剧",
+          "py": "diànshìjù",
+          "en": "TV series"
+        },
+        {
+          "zh": "演员",
+          "py": "yǎnyuán",
+          "en": "actor, actress"
+        },
+        {
+          "zh": "收购",
+          "py": "shōugòu",
+          "en": "to buy up, to take over (a company)"
+        },
+        {
+          "zh": "超级",
+          "py": "chāojí",
+          "en": "super"
+        },
+        {
+          "zh": "同时",
+          "py": "tóngshí",
+          "en": "at the same time"
+        },
+        {
+          "zh": "普遍",
+          "py": "pǔbiàn",
+          "en": "common, widespread"
+        },
+        {
+          "zh": "集中注意力",
+          "py": "jízhōng zhùyìlì",
+          "en": "to concentrate"
+        },
+        {
+          "zh": "锻炼",
+          "py": "duànliàn",
+          "en": "to work out, to exercise"
+        },
+        {
+          "zh": "逛街",
+          "py": "guàng jiē",
+          "en": "to go shopping, to stroll the streets"
+        },
+        {
+          "zh": "风景",
+          "py": "fēngjǐng",
+          "en": "scenery, view"
+        },
+        {
+          "zh": "聊天",
+          "py": "liáo tiān",
+          "en": "to chat"
+        },
+        {
+          "zh": "参照",
+          "py": "cānzhào",
+          "en": "reference"
+        },
+        {
+          "zh": "坐标",
+          "py": "zuòbiāo",
+          "en": "coordinate"
+        },
+        {
+          "zh": "休息室",
+          "py": "xiūxishì",
+          "en": "staff room, lounge"
+        },
+        {
+          "zh": "强调",
+          "py": "qiángdiào",
+          "en": "to stress, to emphasise"
+        },
+        {
+          "zh": "记性",
+          "py": "jìxing",
+          "en": "memory"
+        },
+        {
+          "zh": "反问句",
+          "py": "fǎnwènjù",
+          "en": "rhetorical question"
+        },
+        {
+          "zh": "红酒",
+          "py": "hóngjiǔ",
+          "en": "red wine"
+        },
+        {
+          "zh": "白葡萄酒",
+          "py": "bái pútaojiǔ",
+          "en": "white wine"
+        },
+        {
+          "zh": "白酒",
+          "py": "báijiǔ",
+          "en": "Chinese liquor (not white wine!)"
+        },
+        {
+          "zh": "外公",
+          "py": "wàigōng",
+          "en": "grandfather (mother's father)"
+        },
+        {
+          "zh": "外婆",
+          "py": "wàipó",
+          "en": "grandmother (mother's mother)"
+        },
+        {
+          "zh": "噪音",
+          "py": "zàoyīn",
+          "en": "noise"
+        },
+        {
+          "zh": "安静",
+          "py": "ānjìng",
+          "en": "quiet"
+        },
+        {
+          "zh": "搬家",
+          "py": "bān jiā",
+          "en": "to move house"
+        },
+        {
+          "zh": "一遍",
+          "py": "yí biàn",
+          "en": "once (through), one time"
+        },
+        {
+          "zh": "扁",
+          "py": "biǎn",
+          "en": "flat"
+        },
+        {
+          "zh": "再",
+          "py": "zài",
+          "en": "again (in the future)"
+        },
+        {
+          "zh": "又",
+          "py": "yòu",
+          "en": "again (already happened)"
+        },
+        {
+          "zh": "黑色星期五",
+          "py": "Hēisè Xīngqīwǔ",
+          "en": "Black Friday"
+        },
+        {
+          "zh": "拥挤",
+          "py": "yōngjǐ",
+          "en": "crowded"
+        },
+        {
+          "zh": "口红",
+          "py": "kǒuhóng",
+          "en": "lipstick"
+        },
+        {
+          "zh": "打发时间",
+          "py": "dǎfa shíjiān",
+          "en": "to kill time"
+        },
+        {
+          "zh": "中餐",
+          "py": "zhōngcān",
+          "en": "Chinese food"
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (来 or 去? Where are you standing?)",
+      "items": [
+        {
+          "zh": "我在教室里，请你进来。",
+          "py": "Wǒ zài jiàoshì li, qǐng nǐ jìnlai.",
+          "en": "I'm in the classroom, please come in."
+        },
+        {
+          "zh": "明天我们去爷爷家，把礼物送过去。",
+          "py": "Míngtiān wǒmen qù yéye jiā, bǎ lǐwù sòng guoqu.",
+          "en": "Tomorrow we'll go to Grandpa's and take the present over."
+        },
+        {
+          "zh": "请把书从书包里拿出来。",
+          "py": "Qǐng bǎ shū cóng shūbāo li ná chulai.",
+          "en": "Please take the book out of your schoolbag."
+        },
+        {
+          "zh": "妈妈从商店买回来很多水果。",
+          "py": "Māma cóng shāngdiàn mǎi huilai hěn duō shuǐguǒ.",
+          "en": "Mum bought lots of fruit at the shop and brought it home."
+        },
+        {
+          "zh": "我在楼下，请你下来。",
+          "py": "Wǒ zài lóu xià, qǐng nǐ xiàlai.",
+          "en": "I'm downstairs, please come down."
+        },
+        {
+          "zh": "我在楼上，请你上来。",
+          "py": "Wǒ zài lóu shang, qǐng nǐ shànglai.",
+          "en": "I'm upstairs, please come up."
+        },
+        {
+          "zh": "梁老师在一零二教室，你过去吧。",
+          "py": "Liáng lǎoshī zài yī líng èr jiàoshì, nǐ guòqu ba.",
+          "en": "Teacher Liang is in room 102, go on over."
+        },
+        {
+          "zh": "你终于回来了！",
+          "py": "Nǐ zhōngyú huílai le!",
+          "en": "You're finally back!"
+        },
+        {
+          "zh": "他从楼上跑下来了。",
+          "py": "Tā cóng lóu shang pǎo xialai le.",
+          "en": "He ran down from upstairs."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (一边……一边…… · 边V边V)",
+      "items": [
+        {
+          "zh": "我一边看报纸一边喝茶。",
+          "py": "Wǒ yìbiān kàn bàozhǐ yìbiān hē chá.",
+          "en": "I drink tea while reading the newspaper."
+        },
+        {
+          "zh": "我一边做作业一边听音乐。",
+          "py": "Wǒ yìbiān zuò zuòyè yìbiān tīng yīnyuè.",
+          "en": "I listen to music while doing my homework."
+        },
+        {
+          "zh": "我一边逛街一边等人。",
+          "py": "Wǒ yìbiān guàng jiē yìbiān děng rén.",
+          "en": "I look around the shops while I'm waiting for someone."
+        },
+        {
+          "zh": "等人的时候，我一边吃苹果一边玩手机。",
+          "py": "Děng rén de shíhou, wǒ yìbiān chī píngguǒ yìbiān wán shǒujī.",
+          "en": "When I'm waiting for someone, I eat an apple and play on my phone."
+        },
+        {
+          "zh": "我们一边爬山一边看风景。",
+          "py": "Wǒmen yìbiān pá shān yìbiān kàn fēngjǐng.",
+          "en": "We enjoy the view while climbing the mountain."
+        },
+        {
+          "zh": "他们一边看电视一边聊天。",
+          "py": "Tāmen yìbiān kàn diànshì yìbiān liáo tiān.",
+          "en": "They chat while watching TV."
+        },
+        {
+          "zh": "下周我们边吃边说。",
+          "py": "Xià zhōu wǒmen biān chī biān shuō.",
+          "en": "Next week we'll eat and talk."
+        },
+        {
+          "zh": "老师边说边笑。",
+          "py": "Lǎoshī biān shuō biān xiào.",
+          "en": "The teacher laughed as she talked."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (一边 vs 一遍 · 再 vs 又)",
+      "items": [
+        {
+          "zh": "我一遍一遍地写中文。",
+          "py": "Wǒ yí biàn yí biàn de xiě Zhōngwén.",
+          "en": "I write Chinese again and again."
+        },
+        {
+          "zh": "这个字我练了一遍又一遍。",
+          "py": "Zhège zì wǒ liàn le yí biàn yòu yí biàn.",
+          "en": "I practised this character over and over."
+        },
+        {
+          "zh": "请你再说一遍。",
+          "py": "Qǐng nǐ zài shuō yí biàn.",
+          "en": "Please say it again."
+        },
+        {
+          "zh": "你会再去巴黎吗？",
+          "py": "Nǐ huì zài qù Bālí ma?",
+          "en": "Will you go to Paris again?"
+        },
+        {
+          "zh": "你又去巴黎了！",
+          "py": "Nǐ yòu qù Bālí le!",
+          "en": "You've been to Paris again!"
+        },
+        {
+          "zh": "你昨天又喝多了。",
+          "py": "Nǐ zuótiān yòu hē duō le.",
+          "en": "You drank too much again yesterday."
+        },
+        {
+          "zh": "明天我再来。",
+          "py": "Míngtiān wǒ zài lái.",
+          "en": "I'll come again tomorrow."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (终于 Finally)",
+      "items": [
+        {
+          "zh": "我终于做完作业了。",
+          "py": "Wǒ zhōngyú zuò wán zuòyè le.",
+          "en": "I've finally finished my homework."
+        },
+        {
+          "zh": "我终于帮妈妈搬完家了。",
+          "py": "Wǒ zhōngyú bāng māma bān wán jiā le.",
+          "en": "I've finally helped Mum finish moving house."
+        },
+        {
+          "zh": "我们公司的收购终于结束了。",
+          "py": "Wǒmen gōngsī de shōugòu zhōngyú jiéshù le.",
+          "en": "Our company's takeover is finally over."
+        },
+        {
+          "zh": "终于放假了！",
+          "py": "Zhōngyú fàng jià le!",
+          "en": "Finally, it's the holidays!"
+        },
+        {
+          "zh": "我终于解决了这个问题。",
+          "py": "Wǒ zhōngyú jiějué le zhège wèntí.",
+          "en": "I've finally solved this problem."
+        },
+        {
+          "zh": "没有噪音了，终于安静下来了。",
+          "py": "Méiyǒu zàoyīn le, zhōngyú ānjìng xialai le.",
+          "en": "The noise has stopped; it's finally quiet."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (是……的 · 不是……吗？)",
+      "items": [
+        {
+          "zh": "我是昨天回来的。",
+          "py": "Wǒ shì zuótiān huílai de.",
+          "en": "It was yesterday that I came back."
+        },
+        {
+          "zh": "这些东西都是从那边的商店买回来的。",
+          "py": "Zhèxiē dōngxi dōu shì cóng nàbian de shāngdiàn mǎi huilai de.",
+          "en": "All these things were bought at the shop over there."
+        },
+        {
+          "zh": "你是哪天从西安回来的？",
+          "py": "Nǐ shì nǎ tiān cóng Xī'ān huílai de?",
+          "en": "Which day did you come back from Xi'an?"
+        },
+        {
+          "zh": "我是走回来的。",
+          "py": "Wǒ shì zǒu huilai de.",
+          "en": "I walked back."
+        },
+        {
+          "zh": "我不是已经回来了吗？",
+          "py": "Wǒ bú shì yǐjīng huílai le ma?",
+          "en": "Aren't I already back?"
+        },
+        {
+          "zh": "我不是已经回答了两个问题了吗？",
+          "py": "Wǒ bú shì yǐjīng huídá le liǎng ge wèntí le ma?",
+          "en": "Haven't I already answered two questions?"
+        },
+        {
+          "zh": "你不是已经做完作业了吗？",
+          "py": "Nǐ bú shì yǐjīng zuò wán zuòyè le ma?",
+          "en": "Haven't you already finished your homework?"
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (我的一周 · 也 / 越来越)",
+      "items": [
+        {
+          "zh": "这个星期我的工作很忙。",
+          "py": "Zhège xīngqī wǒ de gōngzuò hěn máng.",
+          "en": "My work was very busy this week."
+        },
+        {
+          "zh": "我的工作也很忙。",
+          "py": "Wǒ de gōngzuò yě hěn máng.",
+          "en": "My work is busy too."
+        },
+        {
+          "zh": "我的工作现在还好，没有什么特别的。",
+          "py": "Wǒ de gōngzuò xiànzài hái hǎo, méiyǒu shénme tèbié de.",
+          "en": "Work is OK now, nothing special."
+        },
+        {
+          "zh": "我在工作中越来越多地用到AI。",
+          "py": "Wǒ zài gōngzuò zhōng yuè lái yuè duō de yòng dào AI.",
+          "en": "I use AI more and more in my work."
+        },
+        {
+          "zh": "我家里的事情有点压力。",
+          "py": "Wǒ jiā li de shìqing yǒudiǎnr yālì.",
+          "en": "Things at home are a bit stressful."
+        },
+        {
+          "zh": "我昨天晚上跟朋友一起出去玩了。",
+          "py": "Wǒ zuótiān wǎnshang gēn péngyou yìqǐ chūqu wán le.",
+          "en": "Last night I went out with friends."
+        },
+        {
+          "zh": "我开始看一个新的中国电视剧。",
+          "py": "Wǒ kāishǐ kàn yí ge xīn de Zhōngguó diànshìjù.",
+          "en": "I've started watching a new Chinese TV series."
+        },
+        {
+          "zh": "这周我真的超级忙。",
+          "py": "Zhè zhōu wǒ zhēn de chāojí máng.",
+          "en": "This week I was really super busy."
+        },
+        {
+          "zh": "我们要跟孩子们一起庆祝圣尼古拉斯节。",
+          "py": "Wǒmen yào gēn háizimen yìqǐ qìngzhù Shèng Nígǔlāsī Jié.",
+          "en": "We're celebrating Sinterklaas with the children."
+        }
+      ]
+    },
+    {
+      "topic": "练习 · Practice (买礼物 Buying presents)",
+      "items": [
+        {
+          "zh": "这是给爷爷的礼物。",
+          "py": "Zhè shì gěi yéye de lǐwù.",
+          "en": "This is a present for Grandpa."
+        },
+        {
+          "zh": "你想给爷爷奶奶买什么礼物？",
+          "py": "Nǐ xiǎng gěi yéye nǎinai mǎi shénme lǐwù?",
+          "en": "What do you want to buy your grandparents?"
+        },
+        {
+          "zh": "我的圣诞节礼物已经买好了。",
+          "py": "Wǒ de Shèngdàn Jié lǐwù yǐjīng mǎi hǎo le.",
+          "en": "I've already bought my Christmas presents."
+        },
+        {
+          "zh": "黑色星期五人太多了，太拥挤了。",
+          "py": "Hēisè Xīngqīwǔ rén tài duō le, tài yōngjǐ le.",
+          "en": "On Black Friday there were too many people — too crowded."
+        },
+        {
+          "zh": "我买了礼物，不过不是黑色星期五买的。",
+          "py": "Wǒ mǎi le lǐwù, búguò bú shì Hēisè Xīngqīwǔ mǎi de.",
+          "en": "I bought presents, but not on Black Friday."
+        },
+        {
+          "zh": "我想买一支口红，可是那个颜色没有了。",
+          "py": "Wǒ xiǎng mǎi yì zhī kǒuhóng, kěshì nàge yánsè méiyǒu le.",
+          "en": "I wanted to buy a lipstick, but that colour was sold out."
+        },
+        {
+          "zh": "我有两个小时，不知道怎么打发时间。",
+          "py": "Wǒ yǒu liǎng ge xiǎoshí, bù zhīdào zěnme dǎfa shíjiān.",
+          "en": "I had two hours and didn't know how to kill the time."
         }
       ]
     }
