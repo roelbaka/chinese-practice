@@ -58,16 +58,32 @@
     .rp-end .score { font-size: 1.5rem; font-weight: 700; margin-bottom: .3rem; }
     .rp-end .btns { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
     .card.say.rp-new { animation: rpin .3s ease-out; }
+    .rp-nopy .rp-opt .p, .rp-nopy .card.say .pinyin { display: none; }
+    .rp-head .rp-tools { display: flex; gap: .4rem; }
+    .rp-head button.on { border-color: var(--accent, #e94560); color: var(--accent, #e94560); }
     @keyframes rpin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   `;
   let styled = false;
 
-  function start(box, section, { onClose }) {
+  /**
+   * pinyin: {get, set} for the lesson page's "Hide pinyin" setting, so the role play follows it and
+   * a change made here stays when you go back to the text.
+   */
+  function start(box, section, { onClose, pinyin = null }) {
     if (!styled) { document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`); styled = true; }
     const lines = linesOf(section);
     const speakers = [...new Set(lines.map(l => l.who))];
     const enName = Object.fromEntries(lines.map(l => [l.who, l.whoEn]));
     let me = null, pos = 0, right = 0, wrongs = 0, timer = null;
+    const app = box.closest("#app");
+    let hidePy = pinyin ? !!pinyin.get() : !!app?.classList.contains("hide-py");
+    const applyPy = () => {
+      box.classList.toggle("rp-nopy", hidePy);
+      app?.classList.toggle("hide-py", hidePy);
+      const tog = document.getElementById("togPy");
+      if (tog) tog.checked = hidePy;
+    };
+    applyPy();
 
     const bubble = (l, mine, fresh) => `
       <div class="who-line ${mine ? "right" : "left"}"><b>${esc(l.who)}</b>${l.whoEn ? ` · ${esc(l.whoEn)}` : ""}${mine ? " (you)" : ""}</div>
@@ -75,9 +91,18 @@
         <div class="chinese">${esc(l.zh)}</div><div class="pinyin">${esc(l.py)}</div><div class="english">${esc(l.en)}</div>
         <button type="button" class="speaker-icon" title="Listen">&#9654;</button>
       </div>`;
-    const head = () => `<div class="rp-head"><b>🎭 Role play${me ? ` · you are ${esc(me)}` : ""}</b><button type="button" data-rp="close">✕ Close</button></div>`;
+    const head = () => `<div class="rp-head"><b>🎭 Role play${me ? ` · you are ${esc(me)}` : ""}</b>
+      <span class="rp-tools"><button type="button" data-rp="py" class="${hidePy ? "on" : ""}">${hidePy ? "Show pinyin" : "Hide pinyin"}</button>
+      <button type="button" data-rp="close">✕ Close</button></span></div>`;
     const wire = () => {
-      box.querySelectorAll('[data-rp="close"]').forEach(b => b.onclick = () => { clearTimeout(timer); onClose(); });
+      box.querySelectorAll('[data-rp="close"]').forEach(b => b.onclick = () => { clearTimeout(timer); box.classList.remove("rp-nopy"); onClose(); });
+      box.querySelectorAll('[data-rp="py"]').forEach(b => b.onclick = () => {
+        hidePy = !hidePy;
+        if (pinyin) pinyin.set(hidePy);
+        applyPy();
+        b.classList.toggle("on", hidePy);
+        b.textContent = hidePy ? "Show pinyin" : "Hide pinyin";
+      });
       box.querySelectorAll(".card.say .speaker-icon").forEach(b => b.onclick = e => { e.stopPropagation(); say(b.closest(".card").dataset.zh); });
     };
 

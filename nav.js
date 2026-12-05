@@ -230,7 +230,28 @@
     return { cat: m[1], topic: pick ? pick.topic : "all" };
   }
 
-  window.Topics = { CATEGORIES, categoryOf, topicLabel, shortLabel, sectionLabel, allLabel, groups, hashFor, parseHash };
+  /**
+   * A line without who says it, for quizzes: "A：您好！B：你好！" → "您好！你好！", "A: Hello!" → "Hello!",
+   * "Wáng lǎoshī: Nǐ hǎo" → "Nǐ hǎo". A speaker counts at the start or right after a sentence ends.
+   * English also loses a leading "(Topic) " label, which would point at the right option.
+   */
+  function plainLine(text, field = "zh") {
+    let s = String(text || "");
+    if (field === "zh") {
+      // a name at the start (王老师：), or A/B/甲/乙 anywhere a new line of the dialogue begins
+      s = s.replace(/^\s*(?:[A-Za-z]{1,2}|[\u3400-\u9fff·]{1,4})[：:]\s*(?![“"「])/, "")
+        .replace(/(^|[。！？!?…”」]\s*|\s+)(?:[A-Za-z]|[甲乙丙])[：:]\s*/g, "$1");
+    } else {
+      if (field === "en") s = s.replace(/^\s*\([^)]{1,40}\)\s*/, "");
+      // English names are capitalised words; a pinyin name may go on in lower case (Wáng lǎoshī)
+      const name = field === "py" ? "[A-Z\\u00C0-\\u00DE][\\w\\u00C0-\\u024F'.]*(?: [\\w\\u00C0-\\u024F'.]+)?"
+        : "[A-Z][\\w'.]*(?: [A-Z][\\w'.]*){0,2}";
+      s = s.replace(new RegExp(`^\\s*${name}:\\s+`), "").replace(/(^|[.!?…"”]\s+)[A-Z]:\s+/g, "$1");
+    }
+    return s.trim();
+  }
+
+  window.Topics = { CATEGORIES, categoryOf, topicLabel, shortLabel, sectionLabel, allLabel, groups, hashFor, parseHash, plainLine };
 
   // ---------- 2. Hamburger menu ----------
 

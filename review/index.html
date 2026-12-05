@@ -117,6 +117,8 @@ const rnd = n => Math.floor(Math.random() * n);
 const pickOne = a => a[rnd(a.length)];
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const isSentence = zh => /[，。？！,.?!：:]/.test(zh) || [...zh].length > 6;
+// Without speaker labels ("A：", "B: "): they would give the answer away.
+const clean = (s, field = "zh") => Topics.plainLine(s, field);
 const plain = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ü/g, "v").replace(/ü/g, "v").toLowerCase().replace(/[^a-zv]/g, "");
 
 let words = [];            // word items of the loaded lessons {zh, py, en, dir, id}
@@ -257,32 +259,37 @@ function makeQuestion({ m, extra }) {
     const qq = build(kind, m);
     if (qq) { lastKind[m.zh] = kind; return { ...qq, kind, m, extra }; }
   }
-  return { kind: "zh_en", m, extra, prompt: m.zh, from: "zh", to: "en", options: shuffle([m.en, ...distractors(m, "en")]), right: m.en };
+  return { kind: "zh_en", m, extra, prompt: clean(m.zh), from: "zh", to: "en", options: shuffle([m.en, ...distractors(m, "en")]), right: m.en };
 }
 
 function build(kind, m) {
   const pool = words.some(w => w.zh === m.zh) ? words : [m, ...words];
-  if (kind === "zh_en") return m.en ? { prompt: m.zh, from: "zh", to: "en", options: shuffle([m.en, ...distractors(m, "en", pool)]), right: m.en } : null;
-  if (kind === "en_zh") return m.en ? { prompt: m.en, from: "en", to: "zh", options: shuffle([m.zh, ...distractors(m, "zh", pool)]), right: m.zh } : null;
+  if (kind === "zh_en") return m.en ? { prompt: clean(m.zh), from: "zh", to: "en", options: shuffle([m.en, ...distractors(m, "en", pool)]), right: m.en } : null;
+  if (kind === "en_zh") return m.en ? { prompt: clean(m.en, "en"), from: "en", to: "zh", options: shuffle([m.zh, ...distractors(m, "zh", pool)]), right: m.zh } : null;
   if (kind === "zh_py") return m.py ? { prompt: m.zh, from: "zh", to: "py", options: shuffle([m.py, ...distractors(m, "py", pool)]), right: m.py } : null;
   if (kind === "tone") { const v = m.py ? toneVariants(m) : []; return v.length ? { prompt: m.zh, from: "zh", to: "py", options: shuffle([m.py, ...v]), right: m.py } : null; }
-  if (kind === "type_py") return m.py && /[a-zA-Z]/.test(m.py) ? { prompt: m.zh, from: "zh", typed: true, right: m.py } : null;
+  if (kind === "type_py") return m.py && /[a-zA-Z]/.test(m.py) && !isSentence(m.zh) ? { prompt: clean(m.zh), from: "zh", typed: true, right: clean(m.py, "py") } : null;
 
   // sentence kinds
   if (kind === "s_zh_en" || kind === "s_en_zh") {
     if (!m.en) return null;
     const others = shuffle(sentences.filter(s => s.zh !== m.zh && s.en));
     if (others.length < 3) return null;
-    const near = [...others.filter(s => s.id === m.id), ...others.filter(s => s.id !== m.id)].slice(0, 3);
+    const field = kind === "s_zh_en" ? "en" : "zh";
+    const right = clean(m[field], field);
+    const seen = new Set([right]);
+    const near = [...others.filter(s => s.id === m.id), ...others.filter(s => s.id !== m.id)]
+      .map(s => clean(s[field], field)).filter(t => t && !seen.has(t) && seen.add(t)).slice(0, 3);
+    if (near.length < 3) return null;
     return kind === "s_zh_en"
-      ? { prompt: m.zh, from: "zh", to: "en", options: shuffle([m.en, ...near.map(s => s.en)]), right: m.en, long: true }
-      : { prompt: m.en, from: "en", to: "zh", options: shuffle([m.zh, ...near.map(s => s.zh)]), right: m.zh, long: true };
+      ? { prompt: clean(m.zh), from: "zh", to: "en", options: shuffle([right, ...near]), right, long: true }
+      : { prompt: clean(m.en, "en"), from: "en", to: "zh", options: shuffle([right, ...near]), right, long: true };
   }
   // the sentence to use: the mistake itself, or a lesson sentence with the mistaken word in it
   let s = null, blank = -1;
   if (isSentence(m.zh)) {
-    const ws = Build.segment(m);
-    if (ws && ws.length >= 3) s = { zh: m.zh, py: m.py, en: m.en, words: ws };
+    const ws = Build.segment({ zh: clean(m.zh), py: clean(m.py, "py") });
+    if (ws && ws.length >= 3) s = { zh: clean(m.zh), py: clean(m.py, "py"), en: clean(m.en, "en"), words: ws };
     if (s && kind === "gap") {
       const lessonWords = new Set(words.map(w => w.zh));
       const cands = s.words.map((w, i) => i).filter(i => lessonWords.has(s.words[i].zh) && [...s.words[i].zh].length >= 1);

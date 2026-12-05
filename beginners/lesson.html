@@ -741,7 +741,7 @@ function renderBrowse() {
   app.querySelectorAll(".play-role").forEach(btn => btn.addEventListener("click", e => {
     e.stopImmediatePropagation();
     const section = visibleSections().find(s => s.topic === btn.dataset.topic);
-    if (section) RolePlay.start(btn.parentElement, section, { onClose: render });
+    if (section) RolePlay.start(btn.parentElement, section, { onClose: render, pinyin: { get: () => hidePinyin, set: v => { hidePinyin = v; } } });
   }));
 
   // Read a whole text aloud: its sentences one after another, without the speakers' names.
@@ -856,10 +856,9 @@ let EXTRA_POOL = [];
  * Quiz only: drop a dialogue speaker label ("A：", "大卫：", "Xiǎolì: ", "Mary: ") so the answer
  * options are easy to compare. Only for items whose Chinese starts with a short "name：".
  */
+// Without who says it ("A：", "B: ", "王老师："): a speaker label would point at the right option.
 function quizText(item, field) {
-  const s = item[field] || "";
-  if (!/^[^：:，。？！\s]{1,6}[：:]/.test(item.zh || "")) return s;
-  return s.replace(/^[^：:]{1,20}[：:]\s*/, "");
+  return Topics.plainLine(item[field] || "", field);
 }
 
 function renderQuiz() {
